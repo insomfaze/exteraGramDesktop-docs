@@ -1,0 +1,16 @@
+title: exteraGram Desktop Plugin API
+description: Python SDK плагинов exteraGram Desktop
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+color_scheme: dark
+search_enabled: true
+heading_anchors: true
+aux_links:
+  "exteraGram Desktop": "https://t.me/exteraGramD"
+footer_content: "exteraGram Desktop Plugin API 1.12. Не является документацией Telegram или exteraGram Android."
+exclude:
+  - README.md
