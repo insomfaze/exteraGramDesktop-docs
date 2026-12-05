@@ -56,6 +56,8 @@ body { caret-color: $ex-red-bright; font-feature-settings: "cv11", "ss01"; -webk
 .main-header { position: relative; z-index: 20; background: $ex-bg; border-bottom: 0; }
 .search { z-index: 20; }
 .search-overlay { background-color: rgba(8, 8, 10, 0.72); }
+// While searching, the header must not paint its own band over the dimmed page.
+.search-active .main-header { background: transparent; }
 .search-input-wrap { background: transparent; box-shadow: none; }
 .search-input {
   background: $ex-raised !important;
