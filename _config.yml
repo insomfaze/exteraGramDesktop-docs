@@ -12,6 +12,10 @@ heading_anchors: true
 enable_copy_code_button: true
 back_to_top: true
 back_to_top_text: "Наверх"
+callouts:
+  warning:
+    title: Предварительная версия
+    color: red
 search:
   button: true
   heading_level: 3
