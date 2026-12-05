@@ -26,13 +26,14 @@ body { caret-color: $ex-red-bright; font-feature-settings: "cv11", "ss01"; -webk
 // ---------- Sidebar ----------
 .side-bar { background: $ex-panel; border-right: 1px solid $ex-line; }
 .site-header { border-bottom: 0; }
-.site-title { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.site-title { padding: 0.75rem 1rem 0.75rem calc(0.5rem + 0.85rem - 2px); }
+.site-nav { padding-top: 0.5rem; }
 .site-title:hover { background-image: none; }
-.ex-brand { display: flex; align-items: center; gap: 0.7rem; }
+.ex-brand { display: flex; align-items: center; gap: 0.65rem; }
 .ex-brand-logo { width: 32px; height: 32px; flex: none; }
 .ex-brand-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.2; }
-.ex-brand-name { font-family: $ex-display; font-weight: 800; font-size: 0.98rem; color: $ex-heading; letter-spacing: -0.01em; }
-.ex-brand-sub { font-size: 0.72rem; font-weight: 500; color: $ex-muted; letter-spacing: 0.02em; }
+.ex-brand-name { font-family: $ex-display; font-weight: 700; font-size: 0.95rem; color: $ex-heading; letter-spacing: -0.015em; }
+.ex-brand-sub { font-size: 0.72rem; font-weight: 500; color: $ex-pink-deep; opacity: 0.8; }
 
 .nav-list .nav-list-item .nav-list-link {
   border-radius: 8px;
