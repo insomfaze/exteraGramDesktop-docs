@@ -147,8 +147,10 @@ td { font-variant-numeric: tabular-nums; }
 .btn-outline:hover { border-color: $ex-pink-deep; color: $ex-pink; box-shadow: none; }
 
 // ---------- Home ----------
+.main { overflow-x: clip; }
 .ex-hero {
   position: relative;
+  overflow-wrap: anywhere;
   padding: 3.2rem 0 2.6rem;
   margin-bottom: 1rem;
   border-bottom: 1px solid $ex-line;
@@ -156,8 +158,9 @@ td { font-variant-numeric: tabular-nums; }
 .ex-hero::before {
   content: "";
   position: absolute;
-  inset: -2rem -2rem auto auto;
-  width: 420px;
+  top: -2rem;
+  right: 0;
+  width: min(420px, 80%);
   height: 320px;
   background: radial-gradient(closest-side, rgba($ex-red, 0.22), transparent);
   filter: blur(20px);
@@ -194,7 +197,8 @@ td { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 50rem) {
   .ex-hero { padding-top: 1.6rem; }
-  .ex-hero::before { width: 260px; height: 220px; }
+  .ex-hero::before { height: 220px; }
+  .main-content .ex-hero h1 { font-size: 2.1rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
