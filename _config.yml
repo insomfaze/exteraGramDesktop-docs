@@ -6,9 +6,16 @@ plugins:
   - jekyll-relative-links
 relative_links:
   enabled: true
-color_scheme: dark
+color_scheme: extera
 search_enabled: true
 heading_anchors: true
+enable_copy_code_button: true
+back_to_top: true
+back_to_top_text: "Наверх"
+search:
+  button: true
+  heading_level: 3
+  previews: 2
 aux_links:
   "exteraGram Desktop": "https://t.me/exteraGramD"
 footer_content: "exteraGram Desktop Plugin API 1.12. Не является документацией Telegram или exteraGram Android."

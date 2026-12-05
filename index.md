@@ -4,30 +4,60 @@ nav_order: 1
 permalink: /
 ---
 
-# exteraGram Desktop Plugin API 1.12
+<div class="ex-hero" markdown="0">
+  <img class="ex-hero-logo" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="68" height="68">
+  <h1>exteraGram Desktop <span>Plugin API</span></h1>
+  <p class="ex-lead">Python SDK для плагинов exteraGram Desktop: хуки отправки и обновлений, MTProto, нативный интерфейс, перехват функций клиента и Qt-мост.</p>
+  <div class="ex-hero-actions">
+    <a class="btn btn-primary" href="{{ 'getting-started.html' | relative_url }}">Первый плагин</a>
+    <a class="btn btn-outline" href="{{ 'api-reference.html' | relative_url }}">Справочник API</a>
+  </div>
+  <div class="ex-meta"><span>SDK <b>1.12</b></span><span>Python <b>3.11</b></span><span>Windows x64</span></div>
+</div>
 
-Документация описывает Python SDK плагинов exteraGram Desktop и его нативный мост C++/Qt.
-Это Python 3.11 SDK для Windows-версии клиента. Это не Android runtime: Java, Xposed и Android View в него не встроены.
+Это Python 3.11 SDK для Windows-версии клиента, а не Android runtime: Java, Xposed и Android View в него не встроены. Плагины для Android нужно адаптировать.
 
-- [exteraHook C++ — движок хуков Desktop](hook-engine.md)
-- [Встроенные объекты в тексте сообщений (extera.text)](text-decorations.md)
-- [Qt-мост: объекты, сигналы, события, рисование (extera.qt)](qt-bridge.md)
-- [Нативные расширения: DLL плагина со стабильным C ABI (extera.extensions)](native-extensions.md)
-- [Доверенный доступ к памяти (extera.memory)](memory-api.md)
-- [Plugin Inspector, профилирование и hot reload (extera.diagnostics)](plugin-inspector.md)
-- [exteraHook Android → Desktop: путь вызова и соответствие](exterahook-analysis.md)
-- [Platform SDK: данные, наблюдатели, хранилище и карта покрытия](platform-sdk.md)
-- [Namespace extera: ядро расширений и план развития](extensibility.md)
-- [Первый плагин и установка](getting-started.md)
-- [Хуки, результаты и жизненный цикл](hooks.md)
-- [Аккаунты, сообщения, файлы и форматирование](client.md)
-- [MTProto: полная схема, запросы и ответы](mtproto.md)
-- [Нативные данные, меню, события, файлы и URL](native-services.md)
-- [Настройки и нативный интерфейс](settings-and-ui.md)
-- [Файлы, логи и вспомогательные модули](utilities.md)
-- [Локальные закрепления и UnlimPinnedChats](local-pins.md)
-- [Полный справочник публичных определений Desktop](api-reference.md)
-- [Нативный мост и ограничения](native-bridge.md)
+<div class="ex-index" markdown="0">
+  <div>
+    <h3>Начало</h3>
+    <ul>
+      <li><a href="{{ 'getting-started.html' | relative_url }}">Первый плагин<small>Формат .plugin, metainfo и установка</small></a></li>
+      <li><a href="{{ 'hooks.html' | relative_url }}">Хуки и жизненный цикл<small>Отправка, обновления, запросы, результаты</small></a></li>
+      <li><a href="{{ 'client.html' | relative_url }}">Аккаунты и сообщения<small>Сообщения, файлы, форматирование</small></a></li>
+      <li><a href="{{ 'settings-and-ui.html' | relative_url }}">Настройки и интерфейс<small>Экран настроек, диалоги, меню</small></a></li>
+      <li><a href="{{ 'utilities.html' | relative_url }}">Вспомогательные модули<small>Файлы, логи, очереди</small></a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Данные и сеть</h3>
+    <ul>
+      <li><a href="{{ 'mtproto.html' | relative_url }}">MTProto<small>Полная схема, запросы и ответы</small></a></li>
+      <li><a href="{{ 'native-services.html' | relative_url }}">Нативные сервисы<small>Модель данных, события, файлы, URL</small></a></li>
+      <li><a href="{{ 'platform-sdk.html' | relative_url }}">Platform SDK<small>Наблюдатели и хранилище</small></a></li>
+      <li><a href="{{ 'local-pins.html' | relative_url }}">Локальные закрепления<small>UnlimPinnedChats на Desktop</small></a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Платформа 1.12</h3>
+    <ul>
+      <li><a href="{{ 'hook-engine.html' | relative_url }}">exteraHook C++<small>Перехват функций клиента</small></a></li>
+      <li><a href="{{ 'qt-bridge.html' | relative_url }}">extera.qt<small>Виджеты, сигналы, рисование</small></a></li>
+      <li><a href="{{ 'text-decorations.html' | relative_url }}">extera.text<small>Элементы в тексте сообщений</small></a></li>
+      <li><a href="{{ 'native-extensions.html' | relative_url }}">extera.extensions<small>DLL-расширения с C ABI</small></a></li>
+      <li><a href="{{ 'memory-api.html' | relative_url }}">extera.memory<small>Доверенный доступ к памяти</small></a></li>
+      <li><a href="{{ 'plugin-inspector.html' | relative_url }}">Plugin Inspector<small>Профилирование и hot reload</small></a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Справка</h3>
+    <ul>
+      <li><a href="{{ 'api-reference.html' | relative_url }}">Справочник API<small>Все публичные определения SDK</small></a></li>
+      <li><a href="{{ 'extensibility.html' | relative_url }}">Namespace extera<small>Ядро расширений и панели</small></a></li>
+      <li><a href="{{ 'native-bridge.html' | relative_url }}">Нативный мост<small>Граница Python и C++</small></a></li>
+      <li><a href="{{ 'exterahook-analysis.html' | relative_url }}">exteraHook Android → Desktop<small>Что совпадает и что нет</small></a></li>
+    </ul>
+  </div>
+</div>
 
 ## Что перенесено
 

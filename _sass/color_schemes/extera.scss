@@ -1,0 +1,24 @@
+// exteraGram Desktop docs: warm near-black, brand red #e83030, icon pink #fad6d6 / #f7b6b6.
+@import "./color_schemes/dark";
+
+$color-scheme: dark;
+
+$body-background-color: #111113;
+$sidebar-color: #151518;
+$search-background-color: #1b1b1f;
+$table-background-color: #151518;
+$code-background-color: #18181c;
+$feedback-color: #1b1b1f;
+
+$body-text-color: #d9d6dc;
+$body-heading-color: #f5f3f6;
+$search-result-preview-color: #a19ca7;
+$nav-child-link-color: #a19ca7;
+$link-color: #ff6b6b;
+$btn-primary-color: #d62a2a;
+$base-button-color: #1f1f24;
+$border-color: #26252b;
+
+$body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$mono-font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+$root-font-size: 16px;
