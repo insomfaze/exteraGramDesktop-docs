@@ -1,13 +1,12 @@
 ---
 title: "Справочник API"
-nav_order: 20
+nav_order: 17
 ---
 
 # Полный справочник Desktop SDK
 
-Генерируется из исходников командой `python tools/generate_api_docs.py`. Список охватывает публичные определения модулей SDK: классы, методы, конструкторы и поля. Служебные `_...` и внутренний загрузчик Android `elyxcore` не являются API плагинов.
 
-**Наличие имени не означает работу Android-функции.** Статус указан у каждого определения. Общая модель и примеры: [README](index.md). Значения констант/enum определены в связанных исходниках.
+**Наличие имени не означает работу Android-функции.** Статус указан у каждого определения. Общая модель и примеры — на [главной странице](index.md). Значения констант/enum определены в связанных исходниках.
 
 ## android_utils
 
@@ -17,7 +16,7 @@ nav_order: 20
 log(msg)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/android_utils.py:7`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `android_utils.run_on_ui_thread`
 
@@ -25,7 +24,7 @@ log(msg)
 run_on_ui_thread(fn, delay=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/android_utils.py:15`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `android_utils.copy_to_clipboard`
 
@@ -33,7 +32,7 @@ run_on_ui_thread(fn, delay=0)
 copy_to_clipboard(text)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/android_utils.py:27`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `android_utils.OnClickListener`
 
@@ -41,7 +40,7 @@ copy_to_clipboard(text)
 class OnClickListener
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:32`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.OnClickListener.__init__`
 
@@ -49,7 +48,7 @@ class OnClickListener
 __init__(self, fn)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:33`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.OnClickListener.onClick`
 
@@ -57,7 +56,7 @@ __init__(self, fn)
 onClick(self, view)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:34`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.OnLongClickListener`
 
@@ -65,7 +64,7 @@ onClick(self, view)
 class OnLongClickListener
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:37`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.OnLongClickListener.__init__`
 
@@ -73,7 +72,7 @@ class OnLongClickListener
 __init__(self, fn)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:38`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.OnLongClickListener.onLongClick`
 
@@ -81,7 +80,7 @@ __init__(self, fn)
 onLongClick(self, view)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:39`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.R`
 
@@ -89,7 +88,7 @@ onLongClick(self, view)
 class R
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:41`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.R.__init__`
 
@@ -97,7 +96,7 @@ class R
 __init__(self, fn)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:43`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `android_utils.R.run`
 
@@ -105,7 +104,7 @@ __init__(self, fn)
 run(self)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/android_utils.py:45`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ## base_plugin
 
@@ -115,7 +114,7 @@ run(self)
 class PluginError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:15`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.PluginError.__init__`
 
@@ -123,7 +122,7 @@ class PluginError
 __init__(self, message, plugin_id=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:16`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.IntentHookType`
 
@@ -131,7 +130,7 @@ __init__(self, message, plugin_id=None)
 class IntentHookType
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:21`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -146,7 +145,7 @@ AFTER = 1
 class HookParams
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:26`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.HookStrategy`
 
@@ -154,7 +153,7 @@ class HookParams
 class HookStrategy
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:40`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -171,7 +170,7 @@ MODIFY_FINAL = 3
 class HookResult
 ```
 
-**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API. `sdk/base_plugin.py:47`.
+**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API.
 
 Поля:
 
@@ -192,7 +191,7 @@ params
 __init__(self, strategy=HookStrategy.DEFAULT, data=None, *, request=None, response=None, update=None, updates=None, error=None, params=None)
 ```
 
-**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API. `sdk/base_plugin.py:49`.
+**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API.
 
 ### `base_plugin.AppEvent`
 
@@ -200,7 +199,7 @@ __init__(self, strategy=HookStrategy.DEFAULT, data=None, *, request=None, respon
 class AppEvent
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:59`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -217,7 +216,7 @@ RESUME = 3
 class MenuItemType
 ```
 
-**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click. `sdk/base_plugin.py:66`.
+**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click.
 
 Поля:
 
@@ -235,7 +234,7 @@ PROFILE_ACTION_MENU = 4
 class MenuItemData
 ```
 
-**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click. `sdk/base_plugin.py:74`.
+**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click.
 
 Поля:
 
@@ -257,7 +256,7 @@ on_long_click
 __init__(self, menu_type, text, on_click, item_id=None, icon=None, subtext=None, condition=None, priority=0, on_long_click=None)
 ```
 
-**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click. `sdk/base_plugin.py:76`.
+**С отличиями.** Рабочие нативные меню; callable condition вместо Android MVEL, без Android drawable и long-click.
 
 ### `base_plugin.PluginMetadata`
 
@@ -265,7 +264,7 @@ __init__(self, menu_type, text, on_click, item_id=None, icon=None, subtext=None,
 class PluginMetadata
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -286,7 +285,7 @@ requirements
 __init__(self, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:92`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.SwitchSetting`
 
@@ -294,7 +293,7 @@ __init__(self, **kwargs)
 class SwitchSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:99`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -308,7 +307,7 @@ type_name = 'switch'
 __init__(self, key, title, description='', default=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:101`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.InputSetting`
 
@@ -316,7 +315,7 @@ __init__(self, key, title, description='', default=False)
 class InputSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:108`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -330,7 +329,7 @@ type_name = 'input'
 __init__(self, key, title, description='', default='', placeholder='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:110`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.SelectorSetting`
 
@@ -338,7 +337,7 @@ __init__(self, key, title, description='', default='', placeholder='')
 class SelectorSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:118`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -352,7 +351,7 @@ type_name = 'selector'
 __init__(self, key, title, options, description='', default=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:120`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.TextSetting`
 
@@ -360,7 +359,7 @@ __init__(self, key, title, options, description='', default=0)
 class TextSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:128`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -374,7 +373,7 @@ type_name = 'text'
 __init__(self, title, description='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:130`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.HeaderSetting`
 
@@ -382,7 +381,7 @@ __init__(self, title, description='')
 class HeaderSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:136`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -396,7 +395,7 @@ type_name = 'header'
 __init__(self, title)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:138`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.DividerSetting`
 
@@ -404,7 +403,7 @@ __init__(self, title)
 class DividerSetting
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:144`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -418,15 +417,7 @@ type_name = 'divider'
 __init__(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:146`.
-
-### `base_plugin.BaseHook`
-
-```python
-class BaseHook
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:152`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.MethodHook`
 
@@ -434,7 +425,7 @@ class BaseHook
 class MethodHook
 ```
 
-**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook. `sdk/base_plugin.py:156`.
+**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook.
 
 ### `base_plugin.MethodHook.__init__`
 
@@ -442,7 +433,7 @@ class MethodHook
 __init__(self, before=None, after=None)
 ```
 
-**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook. `sdk/base_plugin.py:159`.
+**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook.
 
 ### `base_plugin.MethodHook.before_hooked_method`
 
@@ -450,7 +441,7 @@ __init__(self, before=None, after=None)
 before_hooked_method(self, param)
 ```
 
-**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook. `sdk/base_plugin.py:163`.
+**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook.
 
 ### `base_plugin.MethodHook.after_hooked_method`
 
@@ -458,7 +449,7 @@ before_hooked_method(self, param)
 after_hooked_method(self, param)
 ```
 
-**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook. `sdk/base_plugin.py:166`.
+**С отличиями.** Работает в Desktop hook_method: before/after или Android-подкласс before_hooked_method/after_hooked_method(MethodHookParam); это не Java XC_MethodHook.
 
 ### `base_plugin.MethodReplacement`
 
@@ -466,7 +457,7 @@ after_hooked_method(self, param)
 class MethodReplacement
 ```
 
-**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement. `sdk/base_plugin.py:170`.
+**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement.
 
 ### `base_plugin.MethodReplacement.__init__`
 
@@ -474,7 +465,7 @@ class MethodReplacement
 __init__(self, replacement=None)
 ```
 
-**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement. `sdk/base_plugin.py:171`.
+**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement.
 
 ### `base_plugin.MethodReplacement.replace_hooked_method`
 
@@ -482,116 +473,7 @@ __init__(self, replacement=None)
 replace_hooked_method(self, param)
 ```
 
-**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement. `sdk/base_plugin.py:174`.
-
-### `base_plugin.MethodHookParam`
-
-```python
-class MethodHookParam
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:178`.
-
-### `base_plugin.MethodHookParam.__init__`
-
-```python
-__init__(self, call, phase)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:185`.
-
-### `base_plugin.MethodHookParam.args`
-
-```python
-args(self)
-args(self, value)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:197`.
-
-Декораторы: `@property`, `@args.setter`.
-
-### `base_plugin.MethodHookParam.returnEarly`
-
-```python
-returnEarly(self)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:201`.
-
-Декораторы: `@property`.
-
-### `base_plugin.MethodHookParam.getResult`
-
-```python
-getResult(self)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:204`.
-
-### `base_plugin.MethodHookParam.setResult`
-
-```python
-setResult(self, result)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:207`.
-
-### `base_plugin.MethodHookParam.getThrowable`
-
-```python
-getThrowable(self)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:213`.
-
-### `base_plugin.MethodHookParam.hasThrowable`
-
-```python
-hasThrowable(self)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:216`.
-
-### `base_plugin.MethodHookParam.setThrowable`
-
-```python
-setThrowable(self, throwable)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:219`.
-
-### `base_plugin.MethodHookParam.getResultOrThrowable`
-
-```python
-getResultOrThrowable(self)
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:225`.
-
-### `base_plugin.PartialChain`
-
-```python
-class PartialChain
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:262`.
-
-### `base_plugin.HookFilterData`
-
-```python
-class HookFilterData
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:266`.
-
-### `base_plugin.HookFilter`
-
-```python
-class HookFilter
-```
-
-**Недоступно.** Java/Xposed hook runtime отсутствует; эти имена не дают доступ к C++ памяти. `sdk/base_plugin.py:270`.
+**С отличиями.** Работает в Desktop hook_method: replacement(call) или Android-подкласс replace_hooked_method(MethodHookParam); это не Java XC_MethodReplacement.
 
 ### `base_plugin.BasePlugin`
 
@@ -599,7 +481,7 @@ class HookFilter
 class BasePlugin
 ```
 
-**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API. `sdk/base_plugin.py:274`.
+**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API.
 
 ### `base_plugin.BasePlugin.__init__`
 
@@ -607,7 +489,7 @@ class BasePlugin
 __init__(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:277`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.on_plugin_load`
 
@@ -615,7 +497,7 @@ __init__(self)
 on_plugin_load(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:331`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.on_plugin_unload`
 
@@ -623,7 +505,7 @@ on_plugin_load(self)
 on_plugin_unload(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:334`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.register_cleanup`
 
@@ -631,7 +513,7 @@ on_plugin_unload(self)
 register_cleanup(self, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:358`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.create_settings`
 
@@ -639,7 +521,7 @@ register_cleanup(self, fn)
 create_settings(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:370`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.get_setting`
 
@@ -647,7 +529,7 @@ create_settings(self)
 get_setting(self, key, default=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:393`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.set_setting`
 
@@ -655,7 +537,7 @@ get_setting(self, key, default=None)
 set_setting(self, key, value, reload_settings=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:397`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.export_settings`
 
@@ -663,7 +545,7 @@ set_setting(self, key, value, reload_settings=False)
 export_settings(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:401`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.import_settings`
 
@@ -671,7 +553,7 @@ export_settings(self)
 import_settings(self, settings, reload_settings=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:405`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.pre_request_hook`
 
@@ -679,7 +561,7 @@ import_settings(self, settings, reload_settings=True)
 pre_request_hook(self, name, account, request)
 ```
 
-**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md. `sdk/base_plugin.py:411`.
+**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md.
 
 ### `base_plugin.BasePlugin.post_request_hook`
 
@@ -687,7 +569,7 @@ pre_request_hook(self, name, account, request)
 post_request_hook(self, name, account, response, error)
 ```
 
-**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md. `sdk/base_plugin.py:414`.
+**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md.
 
 ### `base_plugin.BasePlugin.on_update_hook`
 
@@ -695,7 +577,7 @@ post_request_hook(self, name, account, response, error)
 on_update_hook(self, name, account, update)
 ```
 
-**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API. `sdk/base_plugin.py:417`.
+**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API.
 
 ### `base_plugin.BasePlugin.on_updates_hook`
 
@@ -703,7 +585,7 @@ on_update_hook(self, name, account, update)
 on_updates_hook(self, account, updates)
 ```
 
-**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md. `sdk/base_plugin.py:420`.
+**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md.
 
 ### `base_plugin.BasePlugin.on_send_message_hook`
 
@@ -711,7 +593,7 @@ on_updates_hook(self, account, updates)
 on_send_message_hook(self, account, params)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:423`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.add_on_send_message_hook`
 
@@ -719,7 +601,7 @@ on_send_message_hook(self, account, params)
 add_on_send_message_hook(self, priority=0)
 ```
 
-**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API. `sdk/base_plugin.py:426`.
+**С отличиями.** См. форматы хуков и ограничения в hooks.md; это не Java TLObject API.
 
 ### `base_plugin.BasePlugin.add_hook`
 
@@ -727,7 +609,7 @@ add_on_send_message_hook(self, priority=0)
 add_hook(self, name, match_substring=False, priority=0)
 ```
 
-**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md. `sdk/base_plugin.py:431`.
+**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md.
 
 ### `base_plugin.BasePlugin.remove_hook`
 
@@ -735,7 +617,7 @@ add_hook(self, name, match_substring=False, priority=0)
 remove_hook(self, name)
 ```
 
-**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md. `sdk/base_plugin.py:435`.
+**С отличиями.** Нативная TL-граница Desktop; словари/TLObject вместо Java TLObject. См. mtproto.md и hooks.md.
 
 ### `base_plugin.BasePlugin.hook_method`
 
@@ -743,23 +625,7 @@ remove_hook(self, name)
 hook_method(self, method_or_constructor, xposed_hook=None, priority=None, *, before=None, after=None, before_filters=None, after_filters=None)
 ```
 
-**С отличиями.** Desktop Target/name, в т.ч. native:* (extera.native.find_method), + before/after, MethodHook или MethodReplacement; Java reflection, XC_MethodHook и Java filters не поддержаны. См. hook-engine.md. `sdk/base_plugin.py:441`.
-
-### `base_plugin.BasePlugin.hook_all_methods`
-
-```python
-hook_all_methods(self, hook_class, method_name, xposed_hook=None, priority=None, *, before=None, after=None, before_filters=None, after_filters=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:464`.
-
-### `base_plugin.BasePlugin.hook_all_constructors`
-
-```python
-hook_all_constructors(self, hook_class, xposed_hook=None, priority=None, *, before=None, after=None, before_filters=None, after_filters=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:467`.
+**С отличиями.** Desktop Target/name, в т.ч. native:* (extera.native.find_method), + before/after, MethodHook или MethodReplacement; Java reflection, XC_MethodHook и Java filters не поддержаны. См. hook-engine.md.
 
 ### `base_plugin.BasePlugin.unhook_method`
 
@@ -767,47 +633,7 @@ hook_all_constructors(self, hook_class, xposed_hook=None, priority=None, *, befo
 unhook_method(self, unhook)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:470`.
-
-### `base_plugin.BasePlugin.hook_call_site`
-
-```python
-hook_call_site(self, in_method, callee, callback, occurrence=-1, priority=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:478`.
-
-### `base_plugin.BasePlugin.hook_field_read`
-
-```python
-hook_field_read(self, in_method, field, callback, occurrence=-1, priority=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:481`.
-
-### `base_plugin.BasePlugin.hook_field_write`
-
-```python
-hook_field_write(self, in_method, field, callback, occurrence=-1, priority=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:484`.
-
-### `base_plugin.BasePlugin.hook_string_constant`
-
-```python
-hook_string_constant(self, in_method, text, callback, occurrence=-1, priority=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:487`.
-
-### `base_plugin.BasePlugin.hook_return_value`
-
-```python
-hook_return_value(self, in_method, callback, occurrence=-1, priority=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/base_plugin.py:490`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.on_app_event`
 
@@ -815,7 +641,7 @@ hook_return_value(self, in_method, callback, occurrence=-1, priority=None)
 on_app_event(self, event)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:495`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.add_menu_item`
 
@@ -823,7 +649,7 @@ on_app_event(self, event)
 add_menu_item(self, menu_item_data)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:500`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.remove_menu_item`
 
@@ -831,7 +657,7 @@ add_menu_item(self, menu_item_data)
 remove_menu_item(self, item_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:504`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.add_file_hook`
 
@@ -839,7 +665,7 @@ remove_menu_item(self, item_id)
 add_file_hook(self, file_info)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:510`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.remove_file_hook`
 
@@ -847,7 +673,7 @@ add_file_hook(self, file_info)
 remove_file_hook(self, ext, secret)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:521`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.add_intent_hook`
 
@@ -855,7 +681,7 @@ remove_file_hook(self, ext, secret)
 add_intent_hook(self, info, type)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:527`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.remove_intent_hook`
 
@@ -863,7 +689,7 @@ add_intent_hook(self, info, type)
 remove_intent_hook(self, handler_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:537`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.client`
 
@@ -871,7 +697,7 @@ remove_intent_hook(self, handler_id)
 client(self, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:543`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.log`
 
@@ -879,7 +705,7 @@ client(self, account=None)
 log(self, msg)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:549`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `base_plugin.BasePlugin.logger`
 
@@ -888,7 +714,7 @@ logger(self)
 logger(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/base_plugin.py:558`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`, `@logger.setter`.
 
@@ -900,7 +726,7 @@ logger(self, value)
 STAGE_QUEUE = 'stageQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.GLOBAL_QUEUE`
 
@@ -908,7 +734,7 @@ STAGE_QUEUE = 'stageQueue'
 GLOBAL_QUEUE = 'globalQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.CACHE_CLEAR_QUEUE`
 
@@ -916,7 +742,7 @@ GLOBAL_QUEUE = 'globalQueue'
 CACHE_CLEAR_QUEUE = 'cacheClearQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:19`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.SEARCH_QUEUE`
 
@@ -924,7 +750,7 @@ CACHE_CLEAR_QUEUE = 'cacheClearQueue'
 SEARCH_QUEUE = 'searchQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:20`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.PHONE_BOOK_QUEUE`
 
@@ -932,7 +758,7 @@ SEARCH_QUEUE = 'searchQueue'
 PHONE_BOOK_QUEUE = 'phoneBookQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:21`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.THEME_QUEUE`
 
@@ -940,7 +766,7 @@ PHONE_BOOK_QUEUE = 'phoneBookQueue'
 THEME_QUEUE = 'themeQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:22`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.EXTERNAL_NETWORK_QUEUE`
 
@@ -948,7 +774,7 @@ THEME_QUEUE = 'themeQueue'
 EXTERNAL_NETWORK_QUEUE = 'externalNetworkQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:23`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.PLUGINS_QUEUE`
 
@@ -956,7 +782,7 @@ EXTERNAL_NETWORK_QUEUE = 'externalNetworkQueue'
 PLUGINS_QUEUE = 'pluginsQueue'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:24`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.get_queue_by_name`
 
@@ -964,7 +790,7 @@ PLUGINS_QUEUE = 'pluginsQueue'
 get_queue_by_name(queue_name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:81`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.run_on_queue`
 
@@ -972,7 +798,7 @@ get_queue_by_name(queue_name)
 run_on_queue(fn, queue_name=PLUGINS_QUEUE, delay=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:92`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.RequestCallback`
 
@@ -980,7 +806,7 @@ run_on_queue(fn, queue_name=PLUGINS_QUEUE, delay=0)
 class RequestCallback
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/client_utils.py:99`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `client_utils.RequestCallback.__init__`
 
@@ -988,7 +814,7 @@ class RequestCallback
 __init__(self, fn, account=None)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/client_utils.py:100`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `client_utils.RequestCallback.run`
 
@@ -996,7 +822,7 @@ __init__(self, fn, account=None)
 run(self, response, error)
 ```
 
-**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy. `sdk/client_utils.py:103`.
+**С отличиями.** Python callable adapter; не реализует Java interface и не возвращает Java proxy.
 
 ### `client_utils.NotificationCenterDelegate`
 
@@ -1004,7 +830,7 @@ run(self, response, error)
 class NotificationCenterDelegate
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:108`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.NotificationCenterDelegate.__init__`
 
@@ -1012,7 +838,7 @@ class NotificationCenterDelegate
 __init__(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:109`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.NotificationCenterDelegate.didReceivedNotification`
 
@@ -1020,7 +846,7 @@ __init__(self)
 didReceivedNotification(self, id, account, args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:112`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.get_selected_account`
 
@@ -1028,7 +854,7 @@ didReceivedNotification(self, id, account, args)
 get_selected_account()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:118`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.get_hook_account`
 
@@ -1036,7 +862,7 @@ get_selected_account()
 get_hook_account()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:126`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.account_scope`
 
@@ -1044,7 +870,7 @@ get_hook_account()
 account_scope(account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:131`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@contextlib.contextmanager`.
 
@@ -1054,7 +880,7 @@ account_scope(account)
 send_request(request, fn, *, account=None)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:150`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_text`
 
@@ -1062,7 +888,7 @@ send_request(request, fn, *, account=None)
 send_text(peer, text, *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:195`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_photo`
 
@@ -1070,7 +896,7 @@ send_text(peer, text, *, account=None, parse_mode=None, **kwargs)
 send_photo(peer, file_path, caption='', high_quality=False, *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:223`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_document`
 
@@ -1078,7 +904,7 @@ send_photo(peer, file_path, caption='', high_quality=False, *, account=None, par
 send_document(peer, file_path, caption='', *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:229`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_video`
 
@@ -1086,7 +912,7 @@ send_document(peer, file_path, caption='', *, account=None, parse_mode=None, **k
 send_video(peer, file_path, caption='', *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:233`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_audio`
 
@@ -1094,7 +920,7 @@ send_video(peer, file_path, caption='', *, account=None, parse_mode=None, **kwar
 send_audio(peer, file_path, caption='', *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:237`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.send_message`
 
@@ -1102,7 +928,7 @@ send_audio(peer, file_path, caption='', *, account=None, parse_mode=None, **kwar
 send_message(params, parse_mode=None, *, account=None)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:241`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.edit_message`
 
@@ -1110,7 +936,7 @@ send_message(params, parse_mode=None, *, account=None)
 edit_message(message_obj, text=None, file_path=None, with_spoiler=False, *, account=None, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Desktop message dict, loaded message, native text/media edit; media callback = queued. См. native-services.md. `sdk/client_utils.py:252`.
+**С отличиями.** Desktop message dict, loaded message, native text/media edit; media callback = queued. См. native-services.md.
 
 ### `client_utils.get_messages_controller`
 
@@ -1118,7 +944,7 @@ edit_message(message_obj, text=None, file_path=None, with_spoiler=False, *, acco
 get_messages_controller(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:257`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_contacts_controller`
 
@@ -1126,7 +952,7 @@ get_messages_controller(account=None)
 get_contacts_controller(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:262`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_connections_manager`
 
@@ -1134,7 +960,7 @@ get_contacts_controller(account=None)
 get_connections_manager(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:267`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_notification_center`
 
@@ -1142,7 +968,7 @@ get_connections_manager(account=None)
 get_notification_center(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:272`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_user_config`
 
@@ -1150,23 +976,7 @@ get_notification_center(account=None)
 get_user_config(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:277`.
-
-### `client_utils.get_last_fragment`
-
-```python
-get_last_fragment()
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:282`.
-
-### `client_utils.get_media_controller`
-
-```python
-get_media_controller()
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:286`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient`
 
@@ -1174,7 +984,7 @@ get_media_controller()
 class AccountClient
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:290`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -1188,7 +998,7 @@ account
 __init__(self, account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:293`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.AccountClient.send_request`
 
@@ -1196,7 +1006,7 @@ __init__(self, account)
 send_request(self, request, fn)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:307`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_text`
 
@@ -1204,7 +1014,7 @@ send_request(self, request, fn)
 send_text(self, peer, text, *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:310`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_photo`
 
@@ -1212,7 +1022,7 @@ send_text(self, peer, text, *, parse_mode=None, **kwargs)
 send_photo(self, peer, file_path, caption='', high_quality=False, *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:313`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_document`
 
@@ -1220,7 +1030,7 @@ send_photo(self, peer, file_path, caption='', high_quality=False, *, parse_mode=
 send_document(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:316`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_video`
 
@@ -1228,7 +1038,7 @@ send_document(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 send_video(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:319`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_audio`
 
@@ -1236,7 +1046,7 @@ send_video(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 send_audio(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:322`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.send_message`
 
@@ -1244,7 +1054,7 @@ send_audio(self, peer, file_path, caption='', *, parse_mode=None, **kwargs)
 send_message(self, params, parse_mode=None)
 ```
 
-**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md. `sdk/client_utils.py:325`.
+**С отличиями.** Только известные Desktop peer_id, явный account и поддержанные параметры; см. client.md.
 
 ### `client_utils.AccountClient.edit_message`
 
@@ -1252,7 +1062,7 @@ send_message(self, params, parse_mode=None)
 edit_message(self, message_obj, text=None, file_path=None, with_spoiler=False, *, parse_mode=None, **kwargs)
 ```
 
-**С отличиями.** Desktop message dict, loaded message, native text/media edit; media callback = queued. См. native-services.md. `sdk/client_utils.py:328`.
+**С отличиями.** Desktop message dict, loaded message, native text/media edit; media callback = queued. См. native-services.md.
 
 ### `client_utils.AccountClient.get_account_instance`
 
@@ -1260,31 +1070,7 @@ edit_message(self, message_obj, text=None, file_path=None, with_spoiler=False, *
 get_account_instance(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:332`.
-
-### `client_utils.AccountClient.get_media_data_controller`
-
-```python
-get_media_data_controller(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:335`.
-
-### `client_utils.AccountClient.get_location_controller`
-
-```python
-get_location_controller(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:338`.
-
-### `client_utils.AccountClient.get_notifications_controller`
-
-```python
-get_notifications_controller(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:341`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_messages_storage`
 
@@ -1292,47 +1078,7 @@ get_notifications_controller(self)
 get_messages_storage(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:344`.
-
-### `client_utils.AccountClient.get_send_messages_helper`
-
-```python
-get_send_messages_helper(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:347`.
-
-### `client_utils.AccountClient.get_file_loader`
-
-```python
-get_file_loader(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:350`.
-
-### `client_utils.AccountClient.get_secret_chat_helper`
-
-```python
-get_secret_chat_helper(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:353`.
-
-### `client_utils.AccountClient.get_download_controller`
-
-```python
-get_download_controller(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:356`.
-
-### `client_utils.AccountClient.get_notifications_settings`
-
-```python
-get_notifications_settings(self)
-```
-
-**Недоступно.** Account-bound adapter. Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:359`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_messages_controller`
 
@@ -1340,7 +1086,7 @@ get_notifications_settings(self)
 get_messages_controller(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:362`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_contacts_controller`
 
@@ -1348,7 +1094,7 @@ get_messages_controller(self)
 get_contacts_controller(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:365`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_connections_manager`
 
@@ -1356,7 +1102,7 @@ get_contacts_controller(self)
 get_connections_manager(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:368`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_notification_center`
 
@@ -1364,7 +1110,7 @@ get_connections_manager(self)
 get_notification_center(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:371`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.AccountClient.get_user_config`
 
@@ -1372,7 +1118,7 @@ get_notification_center(self)
 get_user_config(self)
 ```
 
-**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:374`.
+**С отличиями.** Account-bound adapter. Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_client`
 
@@ -1380,7 +1126,7 @@ get_user_config(self)
 get_client(account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/client_utils.py:377`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `client_utils.get_account_instance`
 
@@ -1388,31 +1134,7 @@ get_client(account=None)
 get_account_instance(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:385`.
-
-### `client_utils.get_media_data_controller`
-
-```python
-get_media_data_controller(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:390`.
-
-### `client_utils.get_location_controller`
-
-```python
-get_location_controller(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:394`.
-
-### `client_utils.get_notifications_controller`
-
-```python
-get_notifications_controller(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:398`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ### `client_utils.get_messages_storage`
 
@@ -1420,47 +1142,7 @@ get_notifications_controller(account=None)
 get_messages_storage(account=None)
 ```
 
-**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md. `sdk/client_utils.py:402`.
-
-### `client_utils.get_send_messages_helper`
-
-```python
-get_send_messages_helper(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:407`.
-
-### `client_utils.get_file_loader`
-
-```python
-get_file_loader(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:411`.
-
-### `client_utils.get_secret_chat_helper`
-
-```python
-get_secret_chat_helper(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:415`.
-
-### `client_utils.get_download_controller`
-
-```python
-get_download_controller(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:419`.
-
-### `client_utils.get_notifications_settings`
-
-```python
-get_notifications_settings(account=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/client_utils.py:423`.
+**С отличиями.** Desktop-сервисы с асинхронными callbacks; не копия методов Java controller. См. native-services.md.
 
 ## desktop_api
 
@@ -1470,7 +1152,7 @@ get_notifications_settings(account=None)
 class UnsupportedAPIError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_api.py:3`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_api.require_bridge`
 
@@ -1478,7 +1160,7 @@ class UnsupportedAPIError
 require_bridge()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_api.py:7`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_api.unsupported`
 
@@ -1486,7 +1168,7 @@ require_bridge()
 unsupported(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_api.py:15`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_api.get_capabilities`
 
@@ -1494,7 +1176,7 @@ unsupported(name)
 get_capabilities()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_api.py:22`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## desktop_client
 
@@ -1504,7 +1186,7 @@ get_capabilities()
 query(operation, parameters, fn, *, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:13`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.get_accounts`
 
@@ -1512,7 +1194,7 @@ query(operation, parameters, fn, *, account=None)
 get_accounts(fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:39`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.get_account`
 
@@ -1520,7 +1202,7 @@ get_accounts(fn)
 get_account(fn, *, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:43`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.get_peer`
 
@@ -1528,7 +1210,7 @@ get_account(fn, *, account=None)
 get_peer(peer_id, fn, *, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:47`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.get_message`
 
@@ -1536,7 +1218,7 @@ get_peer(peer_id, fn, *, account=None)
 get_message(peer_id, message_id, fn, *, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:52`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.open_chat`
 
@@ -1544,7 +1226,7 @@ get_message(peer_id, message_id, fn, *, account=None)
 open_chat(peer_id, fn=lambda *_: None, *, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:56`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.edit_message`
 
@@ -1552,7 +1234,7 @@ open_chat(peer_id, fn=lambda *_: None, *, account=None)
 edit_message(message, text=None, file_path=None, with_spoiler=False, *, account=None, parse_mode=None, callback=lambda *_: None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:68`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient`
 
@@ -1560,7 +1242,7 @@ edit_message(message, text=None, file_path=None, with_spoiler=False, *, account=
 class DesktopClient
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:87`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -1575,7 +1257,7 @@ cancelRequest = cancel_request
 __init__(self, account=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_account`
 
@@ -1583,7 +1265,7 @@ __init__(self, account=None)
 get_account(self, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:93`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_peer`
 
@@ -1591,7 +1273,7 @@ get_account(self, fn)
 get_peer(self, peer_id, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:94`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_message`
 
@@ -1599,7 +1281,7 @@ get_peer(self, peer_id, fn)
 get_message(self, peer_id, message_id, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:95`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.open_chat`
 
@@ -1607,7 +1289,7 @@ get_message(self, peer_id, message_id, fn)
 open_chat(self, peer_id, fn=lambda *_: None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:96`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.send_request`
 
@@ -1615,7 +1297,7 @@ open_chat(self, peer_id, fn=lambda *_: None)
 send_request(self, request, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:97`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.cancel_request`
 
@@ -1623,7 +1305,7 @@ send_request(self, request, fn)
 cancel_request(self, token, notify_server=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:100`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.edit_message`
 
@@ -1631,7 +1313,7 @@ cancel_request(self, token, notify_server=True)
 edit_message(self, message, text=None, file_path=None, with_spoiler=False, **options)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:103`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_me`
 
@@ -1639,7 +1321,7 @@ edit_message(self, message, text=None, file_path=None, with_spoiler=False, **opt
 get_me(self, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:106`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_contacts`
 
@@ -1647,7 +1329,7 @@ get_me(self, fn)
 get_contacts(self, fn, hash=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:109`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.resolve_username`
 
@@ -1655,7 +1337,7 @@ get_contacts(self, fn, hash=0)
 resolve_username(self, username, fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:112`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.get_history`
 
@@ -1663,7 +1345,7 @@ resolve_username(self, username, fn)
 get_history(self, peer_id, fn, *, limit=50, offset_id=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:116`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getCurrentTime`
 
@@ -1671,7 +1353,7 @@ get_history(self, peer_id, fn, *, limit=50, offset_id=0)
 getCurrentTime(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:128`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getCurrentTimeMillis`
 
@@ -1679,7 +1361,7 @@ getCurrentTime(self)
 getCurrentTimeMillis(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:131`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getMessagesController`
 
@@ -1687,7 +1369,7 @@ getCurrentTimeMillis(self)
 getMessagesController(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:134`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getContactsController`
 
@@ -1695,7 +1377,7 @@ getMessagesController(self)
 getContactsController(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:135`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getConnectionsManager`
 
@@ -1703,7 +1385,7 @@ getContactsController(self)
 getConnectionsManager(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:136`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getUserConfig`
 
@@ -1711,7 +1393,7 @@ getConnectionsManager(self)
 getUserConfig(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:137`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getMessagesStorage`
 
@@ -1719,7 +1401,7 @@ getUserConfig(self)
 getMessagesStorage(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:138`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `desktop_client.DesktopClient.getNotificationCenter`
 
@@ -1727,57 +1409,7 @@ getMessagesStorage(self)
 getNotificationCenter(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/desktop_client.py:139`.
-
-## dev_server
-
-### `dev_server.DevServer`
-
-```python
-class DevServer
-```
-
-**Недоступно.** Зависит от Android/Java/Dex; среда JVM не встроена в Qt-клиент. `sdk/dev_server.py:5`.
-
-### `dev_server.DevServer.start_server`
-
-```python
-start_server(cls)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/dev_server.py:7`.
-
-Декораторы: `@classmethod`.
-
-### `dev_server.DevServer.stop_server`
-
-```python
-stop_server(cls)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/dev_server.py:9`.
-
-Декораторы: `@classmethod`.
-
-### `dev_server.DevServer.setup_remote_debugging`
-
-```python
-setup_remote_debugging(cls, host, port, platform)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/dev_server.py:11`.
-
-Декораторы: `@classmethod`.
-
-### `dev_server.DevServer.stop_remote_debugging`
-
-```python
-stop_remote_debugging(cls, platform)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/dev_server.py:13`.
-
-Декораторы: `@classmethod`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.client
 
@@ -1787,7 +1419,7 @@ stop_remote_debugging(cls, platform)
 class Peer
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:25`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -1804,7 +1436,7 @@ id: int
 native_id(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:33`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -1814,7 +1446,7 @@ native_id(self)
 telegram_id(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -1824,7 +1456,7 @@ telegram_id(self)
 from_native(cls, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:38`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@classmethod`.
 
@@ -1834,7 +1466,7 @@ from_native(cls, value)
 from_telegram(cls, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:44`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@classmethod`.
 
@@ -1844,7 +1476,7 @@ from_telegram(cls, value)
 class Message
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:56`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -1867,7 +1499,7 @@ service: bool
 from_tl(cls, value, *, fallback_peer=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:66`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@classmethod`.
 
@@ -1877,7 +1509,7 @@ from_tl(cls, value, *, fallback_peer=None)
 class Update
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:72`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -1898,7 +1530,7 @@ message_ids: tuple = ()
 data(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:81`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -1908,7 +1540,7 @@ data(self)
 class Subscription
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:114`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -1922,7 +1554,7 @@ cancel = close
 __init__(self, account, callback, kinds, peer)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:115`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Subscription.active`
 
@@ -1930,7 +1562,7 @@ __init__(self, account, callback, kinds, peer)
 active(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:133`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -1940,7 +1572,7 @@ active(self)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:167`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client`
 
@@ -1948,7 +1580,7 @@ close(self)
 class Client
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:182`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.__init__`
 
@@ -1956,7 +1588,7 @@ class Client
 __init__(self, account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:184`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.observe`
 
@@ -1964,7 +1596,7 @@ __init__(self, account)
 observe(self, callback, *, kinds=(), peer=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:187`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.request`
 
@@ -1972,7 +1604,7 @@ observe(self, callback, *, kinds=(), peer=None)
 request(self, request, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:194`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.account_info`
 
@@ -1980,7 +1612,7 @@ request(self, request, callback)
 account_info(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:195`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.me`
 
@@ -1988,7 +1620,7 @@ account_info(self, callback)
 me(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:196`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.contacts`
 
@@ -1996,7 +1628,7 @@ me(self, callback)
 contacts(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:197`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.resolve`
 
@@ -2004,7 +1636,7 @@ contacts(self, callback)
 resolve(self, username, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:198`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.peer`
 
@@ -2012,7 +1644,7 @@ resolve(self, username, callback)
 peer(self, peer, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:199`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.message`
 
@@ -2020,7 +1652,7 @@ peer(self, peer, callback)
 message(self, peer, message_id, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:200`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.open_chat`
 
@@ -2028,7 +1660,7 @@ message(self, peer, message_id, callback)
 open_chat(self, peer, callback=lambda *_: None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:201`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.history`
 
@@ -2036,7 +1668,7 @@ open_chat(self, peer, callback=lambda *_: None)
 history(self, peer, callback, *, limit=50, offset_id=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:202`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.send_text`
 
@@ -2044,7 +1676,7 @@ history(self, peer, callback, *, limit=50, offset_id=0)
 send_text(self, peer, text, **options)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:209`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.Client.send_file`
 
@@ -2052,7 +1684,7 @@ send_text(self, peer, text, **options)
 send_file(self, peer, path, caption='', **options)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:212`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.client.accounts`
 
@@ -2060,7 +1692,7 @@ send_file(self, peer, path, caption='', **options)
 accounts(callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/client.py:222`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.commands
 
@@ -2070,7 +1702,7 @@ accounts(callback)
 register(name, callback, *, description='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/commands.py:5`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.commands.execute`
 
@@ -2078,7 +1710,7 @@ register(name, callback, *, description='')
 execute(name, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/commands.py:9`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.commands.list_commands`
 
@@ -2086,7 +1718,7 @@ execute(name, *args, **kwargs)
 list_commands()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/commands.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.compose
 
@@ -2096,7 +1728,7 @@ list_commands()
 class Context
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:10`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -2117,7 +1749,7 @@ has_formatting: bool
 replace_text(self, text, callback=None, *, discard_formatting=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.compose.DraftEdit`
 
@@ -2125,7 +1757,7 @@ replace_text(self, text, callback=None, *, discard_formatting=False)
 class DraftEdit
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:26`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -2139,7 +1771,7 @@ close = cancel
 __init__(self, lease, text, callback, account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:27`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.compose.DraftEdit.cancel`
 
@@ -2147,7 +1779,7 @@ __init__(self, lease, text, callback, account)
 cancel(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:44`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.compose.register`
 
@@ -2155,7 +1787,7 @@ cancel(self)
 register(name, title, callback, *, condition=None, priority=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/compose.py:53`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.events
 
@@ -2165,7 +1797,7 @@ register(name, title, callback, *, condition=None, priority=0)
 class Delivery
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/events.py:12`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -2182,7 +1814,7 @@ errors: tuple
 subscribe(name, callback, *, priority=0, once=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/events.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.events.emit`
 
@@ -2190,7 +1822,7 @@ subscribe(name, callback, *, priority=0, once=False)
 emit(name, payload=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/events.py:21`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.events.list_subscriptions`
 
@@ -2198,7 +1830,7 @@ emit(name, payload=None)
 list_subscriptions()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/events.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.extensions
 
@@ -2208,7 +1840,7 @@ list_subscriptions()
 class Extension
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:54`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -2225,7 +1857,7 @@ unload = close
 __init__(self, info)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:57`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.extensions.Extension.call`
 
@@ -2233,7 +1865,7 @@ __init__(self, info)
 call(self, function, **arguments)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:66`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.extensions.Extension.close`
 
@@ -2241,7 +1873,7 @@ call(self, function, **arguments)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:72`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.extensions.load`
 
@@ -2249,7 +1881,7 @@ close(self)
 load(filename)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:82`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.extensions.loaded`
 
@@ -2257,7 +1889,7 @@ load(filename)
 loaded()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/extensions.py:94`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.hooks
 
@@ -2267,7 +1899,7 @@ loaded()
 ISOLATE = 'isolate'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.PROPAGATE`
 
@@ -2275,7 +1907,7 @@ ISOLATE = 'isolate'
 PROPAGATE = 'propagate'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookError`
 
@@ -2283,7 +1915,7 @@ PROPAGATE = 'propagate'
 class HookError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:26`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.UnknownTargetError`
 
@@ -2291,7 +1923,7 @@ class HookError
 class UnknownTargetError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:27`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.RepeatedOriginalError`
 
@@ -2299,7 +1931,7 @@ class UnknownTargetError
 class RepeatedOriginalError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:28`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.ExpiredChainError`
 
@@ -2307,7 +1939,7 @@ class RepeatedOriginalError
 class ExpiredChainError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:29`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.TargetInfo`
 
@@ -2315,7 +1947,7 @@ class ExpiredChainError
 class TargetInfo
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:32`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -2339,7 +1971,7 @@ editable_arguments: tuple = ()
 class Call
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:46`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Call.__init__`
 
@@ -2347,7 +1979,7 @@ class Call
 __init__(self, chain)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:47`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Call.return_early`
 
@@ -2355,7 +1987,7 @@ __init__(self, chain)
 return_early(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:54`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Call.throw_early`
 
@@ -2363,7 +1995,7 @@ return_early(self, value)
 throw_early(self, error)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:55`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Call.set_result`
 
@@ -2371,7 +2003,7 @@ throw_early(self, error)
 set_result(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:58`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Call.set_throwable`
 
@@ -2379,7 +2011,7 @@ set_result(self, value)
 set_throwable(self, error)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:59`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain`
 
@@ -2387,7 +2019,7 @@ set_throwable(self, error)
 class Chain
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:75`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.__init__`
 
@@ -2395,7 +2027,7 @@ class Chain
 __init__(self, frame, entries, index, args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:76`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.proceed`
 
@@ -2403,7 +2035,7 @@ __init__(self, frame, entries, index, args)
 proceed(self, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:86`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.proceed_with`
 
@@ -2411,7 +2043,7 @@ proceed(self, *args)
 proceed_with(self, args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.original`
 
@@ -2419,7 +2051,7 @@ proceed_with(self, args)
 original(self, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:100`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.original_with`
 
@@ -2427,7 +2059,7 @@ original(self, *args)
 original_with(self, args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:103`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Chain.throw_to_caller`
 
@@ -2435,7 +2067,7 @@ original_with(self, args)
 throw_to_caller(self, error)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:112`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Target`
 
@@ -2443,7 +2075,7 @@ throw_to_caller(self, error)
 class Target
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:156`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -2457,7 +2089,7 @@ cancel = close
 __init__(self, name, generation, repeatable, description, registration=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:157`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Target.active`
 
@@ -2465,7 +2097,7 @@ __init__(self, name, generation, repeatable, description, registration=None)
 active(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:163`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -2475,7 +2107,7 @@ active(self)
 call(self, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:165`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.Target.close`
 
@@ -2483,7 +2115,7 @@ call(self, *args)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:171`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.define`
 
@@ -2491,7 +2123,7 @@ close(self)
 define(name, original, *, repeatable=False, description='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:183`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.target`
 
@@ -2499,7 +2131,7 @@ define(name, original, *, repeatable=False, description='')
 target(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:206`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.targets`
 
@@ -2507,7 +2139,7 @@ target(name)
 targets()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:221`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.diagnostics`
 
@@ -2515,7 +2147,7 @@ targets()
 diagnostics()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:250`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookHandle`
 
@@ -2523,7 +2155,7 @@ diagnostics()
 class HookHandle
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:260`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -2538,7 +2170,7 @@ cancel = unhook
 __init__(self, target, registration, priority)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:261`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookHandle.active`
 
@@ -2546,7 +2178,7 @@ __init__(self, target, registration, priority)
 active(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:276`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -2556,7 +2188,7 @@ active(self)
 unhook(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:277`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder`
 
@@ -2564,7 +2196,7 @@ unhook(self)
 class HookBuilder
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:295`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.__init__`
 
@@ -2572,7 +2204,7 @@ class HookBuilder
 __init__(self, target)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:296`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.priority`
 
@@ -2580,7 +2212,7 @@ __init__(self, target)
 priority(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:297`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.error_policy`
 
@@ -2588,7 +2220,7 @@ priority(self, value)
 error_policy(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:300`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.intercept`
 
@@ -2596,7 +2228,7 @@ error_policy(self, value)
 intercept(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:303`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.before`
 
@@ -2604,7 +2236,7 @@ intercept(self, callback)
 before(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:311`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.after`
 
@@ -2612,7 +2244,7 @@ before(self, callback)
 after(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:320`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.method`
 
@@ -2620,7 +2252,7 @@ after(self, callback)
 method(self, *, before=None, after=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:330`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.HookBuilder.replace`
 
@@ -2628,7 +2260,7 @@ method(self, *, before=None, after=None)
 replace(self, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:358`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.hook`
 
@@ -2636,7 +2268,7 @@ replace(self, callback)
 hook(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:363`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.hooks.invoke_original`
 
@@ -2644,7 +2276,7 @@ hook(name)
 invoke_original(*args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/hooks.py:366`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.inspector
 
@@ -2654,7 +2286,7 @@ invoke_original(*args)
 SCOPE = '__plugin_inspector__'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/inspector.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.inspector.summary`
 
@@ -2662,7 +2294,7 @@ SCOPE = '__plugin_inspector__'
 summary(info)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/inspector.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.inspector.report`
 
@@ -2670,7 +2302,7 @@ summary(info)
 report(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/inspector.py:106`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.inspector.open`
 
@@ -2678,7 +2310,7 @@ report(plugin_id)
 open()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/inspector.py:157`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.inspector.details`
 
@@ -2686,7 +2318,7 @@ open()
 details(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/inspector.py:181`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.memory
 
@@ -2696,7 +2328,7 @@ details(plugin_id)
 read(address, size)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:63`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.write`
 
@@ -2704,7 +2336,7 @@ read(address, size)
 write(address, data)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:68`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.read_value`
 
@@ -2712,7 +2344,7 @@ write(address, data)
 read_value(address, kind)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:75`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.write_value`
 
@@ -2720,7 +2352,7 @@ read_value(address, kind)
 write_value(address, kind, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:83`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.read_cstring`
 
@@ -2728,7 +2360,7 @@ write_value(address, kind, value)
 read_cstring(address, limit=4096, encoding='utf-8')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:111`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.read_utf16`
 
@@ -2736,7 +2368,7 @@ read_cstring(address, limit=4096, encoding='utf-8')
 read_utf16(address, limit=4096)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:118`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.query`
 
@@ -2744,7 +2376,7 @@ read_utf16(address, limit=4096)
 query(address)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:130`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.modules`
 
@@ -2752,7 +2384,7 @@ query(address)
 modules()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:136`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.main_module`
 
@@ -2760,7 +2392,7 @@ modules()
 main_module()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:141`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.module`
 
@@ -2768,7 +2400,7 @@ main_module()
 module(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:148`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.find`
 
@@ -2776,7 +2408,7 @@ module(name)
 find(pattern, *, module=None, base=None, size=None, limit=64)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:157`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.symbol`
 
@@ -2784,7 +2416,7 @@ find(pattern, *, module=None, base=None, size=None, limit=64)
 symbol(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:179`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.address_of`
 
@@ -2792,7 +2424,7 @@ symbol(name)
 address_of(handle)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:186`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.memory.object`
 
@@ -2800,7 +2432,7 @@ address_of(handle)
 object(address, type_name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/memory.py:194`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.native
 
@@ -2810,7 +2442,7 @@ object(address, type_name)
 PREFIX = 'native:'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:44`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.NativeMethod`
 
@@ -2818,7 +2450,7 @@ PREFIX = 'native:'
 class NativeMethod
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:51`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -2849,7 +2481,7 @@ passed_through: int = 0
 class Opaque
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:70`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -2863,7 +2495,7 @@ type
 __init__(self, type_name, token)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:74`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.Opaque.alive`
 
@@ -2871,7 +2503,7 @@ __init__(self, type_name, token)
 alive(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:79`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -2881,7 +2513,7 @@ alive(self)
 fields(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:86`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.Opaque.get`
 
@@ -2889,7 +2521,7 @@ fields(self)
 get(self, field)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:90`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.Opaque.set`
 
@@ -2897,7 +2529,7 @@ get(self, field)
 set(self, field, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:95`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.Opaque.cast`
 
@@ -2905,7 +2537,7 @@ set(self, field, value)
 cast(self, class_name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:99`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.Opaque.call`
 
@@ -2913,7 +2545,7 @@ cast(self, class_name)
 call(self, method, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:103`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.layout`
 
@@ -2921,7 +2553,7 @@ call(self, method, *args)
 layout(class_name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:157`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.methods`
 
@@ -2929,7 +2561,7 @@ layout(class_name)
 methods(pattern='*', *, include_index=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:200`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.index_status`
 
@@ -2937,7 +2569,7 @@ methods(pattern='*', *, include_index=True)
 index_status()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:207`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.call`
 
@@ -2945,7 +2577,7 @@ index_status()
 call(method, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:217`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.native.find_method`
 
@@ -2953,7 +2585,7 @@ call(method, *args)
 find_method(name, signature=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/native.py:241`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.panels
 
@@ -2963,7 +2595,7 @@ find_method(name, signature=None)
 class Component
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:14`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -2984,7 +2616,7 @@ callback: object = None
 Text(id, text)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:23`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Heading`
 
@@ -2992,7 +2624,7 @@ Text(id, text)
 Heading(id, text)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:24`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Button`
 
@@ -3000,7 +2632,7 @@ Heading(id, text)
 Button(id, text, on_click, *, enabled=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:25`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Toggle`
 
@@ -3008,7 +2640,7 @@ Button(id, text, on_click, *, enabled=True)
 Toggle(id, text, value=False, on_change=None, *, enabled=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:27`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Input`
 
@@ -3016,7 +2648,7 @@ Toggle(id, text, value=False, on_change=None, *, enabled=True)
 Input(id, label, value='', on_change=None, *, enabled=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:29`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Divider`
 
@@ -3024,7 +2656,7 @@ Input(id, label, value='', on_change=None, *, enabled=True)
 Divider(id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:31`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Field`
 
@@ -3032,7 +2664,7 @@ Divider(id)
 Field(id, label, value='', on_click=None, *, enabled=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:32`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Detail`
 
@@ -3040,7 +2672,7 @@ Field(id, label, value='', on_click=None, *, enabled=True)
 Detail(id, text, subtitle='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Action`
 
@@ -3048,7 +2680,7 @@ Detail(id, text, subtitle='')
 Action(id, text, on_click, *, danger=False, enabled=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:38`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel`
 
@@ -3056,7 +2688,7 @@ Action(id, text, on_click, *, danger=False, enabled=True)
 class Panel
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:51`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.__init__`
 
@@ -3064,7 +2696,7 @@ class Panel
 __init__(self, title, components)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:52`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.closed`
 
@@ -3072,7 +2704,7 @@ __init__(self, title, components)
 closed(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:79`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3082,7 +2714,7 @@ closed(self)
 open(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:81`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.patch`
 
@@ -3090,7 +2722,7 @@ open(self)
 patch(self, changes)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:114`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.bind`
 
@@ -3098,7 +2730,7 @@ patch(self, changes)
 bind(self, store, render)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:135`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.own`
 
@@ -3106,7 +2738,7 @@ bind(self, store, render)
 own(self, resource)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:154`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.panels.Panel.close`
 
@@ -3114,7 +2746,7 @@ own(self, resource)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/panels.py:161`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.profiles
 
@@ -3124,7 +2756,7 @@ close(self)
 class Context
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:15`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3146,7 +2778,7 @@ is_self: bool
 class Row
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:25`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3164,7 +2796,7 @@ on_click: object = None
 class Section
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:31`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3181,7 +2813,7 @@ rows: tuple
 refresh()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:36`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.profiles.ProfileRegistration`
 
@@ -3189,7 +2821,7 @@ refresh()
 class ProfileRegistration
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:40`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -3203,7 +2835,7 @@ cancel = close
 __init__(self, registration)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:41`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.profiles.ProfileRegistration.active`
 
@@ -3211,7 +2843,7 @@ __init__(self, registration)
 active(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:46`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3221,7 +2853,7 @@ active(self)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:47`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.profiles.register`
 
@@ -3229,7 +2861,7 @@ close(self)
 register(name, provider, *, priority=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/profiles.py:63`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.qt
 
@@ -3239,7 +2871,7 @@ register(name, provider, *, priority=0)
 class Attachment
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:83`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -3253,7 +2885,7 @@ disconnect = close
 __init__(self, attachment_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:87`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Attachment.close`
 
@@ -3261,7 +2893,7 @@ __init__(self, attachment_id)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:90`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter`
 
@@ -3269,7 +2901,7 @@ close(self)
 class Painter
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:98`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.__init__`
 
@@ -3277,7 +2909,7 @@ class Painter
 __init__(self, width, height)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:101`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.rect`
 
@@ -3285,7 +2917,7 @@ __init__(self, width, height)
 rect(self, x, y, w, h, *, fill=None, stroke=None, stroke_width=1.0, radius=0.0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:106`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.rounded_rect`
 
@@ -3293,7 +2925,7 @@ rect(self, x, y, w, h, *, fill=None, stroke=None, stroke_width=1.0, radius=0.0)
 rounded_rect(self, x, y, w, h, *, radius=6.0, fill=None, stroke=None, stroke_width=1.0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:109`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.ellipse`
 
@@ -3301,7 +2933,7 @@ rounded_rect(self, x, y, w, h, *, radius=6.0, fill=None, stroke=None, stroke_wid
 ellipse(self, x, y, w, h, *, fill=None, stroke=None, stroke_width=1.0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:112`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.line`
 
@@ -3309,7 +2941,7 @@ ellipse(self, x, y, w, h, *, fill=None, stroke=None, stroke_width=1.0)
 line(self, x1, y1, x2, y2, *, color='#000000', width=1.0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:115`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.text`
 
@@ -3317,7 +2949,7 @@ line(self, x1, y1, x2, y2, *, color='#000000', width=1.0)
 text(self, x, y, w, h, text, *, color='#000000', size=13, bold=False, align='left')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:118`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.image`
 
@@ -3325,7 +2957,7 @@ text(self, x, y, w, h, text, *, color='#000000', size=13, bold=False, align='lef
 image(self, x, y, w, h, data)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:123`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Painter.opacity`
 
@@ -3333,7 +2965,7 @@ image(self, x, y, w, h, data)
 opacity(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:128`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object`
 
@@ -3341,7 +2973,7 @@ opacity(self, value)
 class Object
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:132`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.__init__`
 
@@ -3349,7 +2981,7 @@ class Object
 __init__(self, object_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:136`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.alive`
 
@@ -3357,7 +2989,7 @@ __init__(self, object_id)
 alive(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:151`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3367,7 +2999,7 @@ alive(self)
 info(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:154`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.class_name`
 
@@ -3375,7 +3007,7 @@ info(self)
 class_name(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:159`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3385,7 +3017,7 @@ class_name(self)
 object_name(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:163`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3395,7 +3027,7 @@ object_name(self)
 inherits(self, class_name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:166`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.native_classes`
 
@@ -3403,7 +3035,7 @@ inherits(self, class_name)
 native_classes(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:170`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3413,7 +3045,7 @@ native_classes(self)
 native_class(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:176`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3423,7 +3055,7 @@ native_class(self)
 to_native(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:180`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.parent`
 
@@ -3431,7 +3063,7 @@ to_native(self)
 parent(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:184`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.children`
 
@@ -3439,7 +3071,7 @@ parent(self)
 children(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:187`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.find_children`
 
@@ -3447,7 +3079,7 @@ children(self)
 find_children(self, class_name='', object_name='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:190`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.properties`
 
@@ -3455,7 +3087,7 @@ find_children(self, class_name='', object_name='')
 properties(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:202`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.get`
 
@@ -3463,7 +3095,7 @@ properties(self)
 get(self, name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:205`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.set`
 
@@ -3471,7 +3103,7 @@ get(self, name)
 set(self, name, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:208`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.methods`
 
@@ -3479,7 +3111,7 @@ set(self, name, value)
 methods(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:214`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.invoke`
 
@@ -3487,7 +3119,7 @@ methods(self)
 invoke(self, method, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:218`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.connect`
 
@@ -3495,7 +3127,7 @@ invoke(self, method, *args)
 connect(self, signal, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:223`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.filter`
 
@@ -3503,7 +3135,7 @@ connect(self, signal, callback)
 filter(self, events, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:227`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.overlay`
 
@@ -3511,7 +3143,7 @@ filter(self, events, callback)
 overlay(self, paint, *, interactive=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:233`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.update`
 
@@ -3519,7 +3151,7 @@ overlay(self, paint, *, interactive=False)
 update(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:244`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.set_layout`
 
@@ -3527,7 +3159,7 @@ update(self)
 set_layout(self, layout)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:248`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.add`
 
@@ -3535,7 +3167,7 @@ set_layout(self, layout)
 add(self, item, stretch=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:251`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.Object.delete`
 
@@ -3543,7 +3175,7 @@ add(self, item, stretch=0)
 delete(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:255`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.on_widget`
 
@@ -3551,7 +3183,7 @@ delete(self)
 on_widget(class_name, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:266`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.find`
 
@@ -3559,7 +3191,7 @@ on_widget(class_name, callback)
 find(class_name='', object_name='', *, scope='all')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:278`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.top_level`
 
@@ -3567,7 +3199,7 @@ find(class_name='', object_name='', *, scope='all')
 top_level()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:283`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.active_window`
 
@@ -3575,7 +3207,7 @@ top_level()
 active_window()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:287`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.focus_widget`
 
@@ -3583,7 +3215,7 @@ active_window()
 focus_widget()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:292`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.create`
 
@@ -3591,7 +3223,7 @@ focus_widget()
 create(class_name, parent=None, **properties)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:297`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.layout`
 
@@ -3599,7 +3231,7 @@ create(class_name, parent=None, **properties)
 layout(kind='vbox')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:306`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.text_width`
 
@@ -3607,7 +3239,7 @@ layout(kind='vbox')
 text_width(text, size=13, bold=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:312`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.qt.from_native`
 
@@ -3615,7 +3247,7 @@ text_width(text, size=13, bold=False)
 from_native(handle)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/qt.py:316`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.services
 
@@ -3625,7 +3257,7 @@ from_native(handle)
 provide(name, callback, *, description='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/services.py:9`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.services.call`
 
@@ -3633,7 +3265,7 @@ provide(name, callback, *, description='')
 call(name, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/services.py:13`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.services.available`
 
@@ -3641,7 +3273,7 @@ call(name, *args, **kwargs)
 available(name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/services.py:21`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.services.list_services`
 
@@ -3649,7 +3281,7 @@ available(name)
 list_services()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/services.py:26`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.state
 
@@ -3659,7 +3291,7 @@ list_services()
 class Snapshot
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:13`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3676,7 +3308,7 @@ value: object
 class Subscription
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -3690,7 +3322,7 @@ cancel = close
 __init__(self, store, token, callback)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:19`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Subscription.close`
 
@@ -3698,7 +3330,7 @@ __init__(self, store, token, callback)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:23`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Store`
 
@@ -3706,7 +3338,7 @@ close(self)
 class Store
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:34`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Store.__init__`
 
@@ -3714,7 +3346,7 @@ class Store
 __init__(self, initial)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Store.get`
 
@@ -3722,7 +3354,7 @@ __init__(self, initial)
 get(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:42`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Store.set`
 
@@ -3730,7 +3362,7 @@ get(self)
 set(self, value, *, expected_version=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:46`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.state.Store.subscribe`
 
@@ -3738,7 +3370,7 @@ set(self, value, *, expected_version=None)
 subscribe(self, callback, *, immediate=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/state.py:63`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.storage
 
@@ -3748,7 +3380,7 @@ subscribe(self, callback, *, immediate=True)
 class StorageError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:21`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.ConflictError`
 
@@ -3756,7 +3388,7 @@ class StorageError
 class ConflictError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:22`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.Snapshot`
 
@@ -3764,7 +3396,7 @@ class ConflictError
 class Snapshot
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:25`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3781,7 +3413,7 @@ value: object
 class Document
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:34`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.Document.__init__`
 
@@ -3789,7 +3421,7 @@ class Document
 __init__(self, name, *, account_id=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.Document.read`
 
@@ -3797,7 +3429,7 @@ __init__(self, name, *, account_id=None)
 read(self, default=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:59`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.Document.write`
 
@@ -3805,7 +3437,7 @@ read(self, default=None)
 write(self, value, *, expected_revision=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:62`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.storage.Document.update`
 
@@ -3813,7 +3445,7 @@ write(self, value, *, expected_revision=None)
 update(self, transform, *, default=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/storage.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.text
 
@@ -3823,7 +3455,7 @@ update(self, transform, *, default=None)
 KIND = 'text.decorations'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:34`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.text.MAX_PER_TEXT`
 
@@ -3831,7 +3463,7 @@ KIND = 'text.decorations'
 MAX_PER_TEXT = 256
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.text.SHAPES`
 
@@ -3839,7 +3471,7 @@ MAX_PER_TEXT = 256
 SHAPES = ('rounded', 'circle', 'square')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:37`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.text.parse_color`
 
@@ -3847,7 +3479,7 @@ SHAPES = ('rounded', 'circle', 'square')
 parse_color(value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:41`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.text.Swatch`
 
@@ -3855,7 +3487,7 @@ parse_color(value)
 class Swatch
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:61`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@dataclass(frozen=True)`.
 
@@ -3875,7 +3507,7 @@ data: str = None
 decorate(name, decorator, *, priority=0, trigger=None, on_click=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:87`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.text.refresh`
 
@@ -3883,7 +3515,7 @@ decorate(name, decorator, *, priority=0, trigger=None, on_click=None)
 refresh()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/text.py:120`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera.ui
 
@@ -3893,7 +3525,7 @@ refresh()
 run(callback, delay_ms=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/ui.py:14`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.ui.command_palette`
 
@@ -3901,7 +3533,7 @@ run(callback, delay_ms=0)
 command_palette(*, title='Plugin commands', prefix='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/ui.py:26`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera.ui.alert`
 
@@ -3909,7 +3541,7 @@ command_palette(*, title='Plugin commands', prefix='')
 alert(title, message)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera/ui.py:45`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera_utils.get_caller
 
@@ -3919,7 +3551,7 @@ alert(title, message)
 ELYX_PLUGIN_NAMESPACE = 'ElyxPlugins'
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/get_caller.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.get_caller.get_plugin_id`
 
@@ -3927,7 +3559,7 @@ ELYX_PLUGIN_NAMESPACE = 'ElyxPlugins'
 get_plugin_id(fn=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/get_caller.py:74`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera_utils.lifecycle
 
@@ -3937,7 +3569,7 @@ get_plugin_id(fn=None)
 class PluginScope
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:38`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.PluginScope.__init__`
 
@@ -3945,7 +3577,7 @@ class PluginScope
 __init__(self, plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:39`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.PluginScope.close`
 
@@ -3953,7 +3585,7 @@ __init__(self, plugin_id)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:46`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.PluginScope.register_cleanup`
 
@@ -3961,7 +3593,7 @@ close(self)
 register_cleanup(self, cleanup)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:55`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.ManagedCallback`
 
@@ -3969,7 +3601,7 @@ register_cleanup(self, cleanup)
 class ManagedCallback
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:67`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.ManagedCallback.__init__`
 
@@ -3977,7 +3609,7 @@ class ManagedCallback
 __init__(self, fn, scope=None, once=False, allow_stopped=False, cleanup_task=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:68`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.ManagedCallback.cancelled`
 
@@ -3985,7 +3617,7 @@ __init__(self, fn, scope=None, once=False, allow_stopped=False, cleanup_task=Fal
 cancelled(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:87`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -3995,7 +3627,7 @@ cancelled(self)
 set_cancel(self, cancel)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:91`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.ManagedCallback.cancel`
 
@@ -4003,7 +3635,7 @@ set_cancel(self, cancel)
 cancel(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:111`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.begin`
 
@@ -4011,7 +3643,7 @@ cancel(self)
 begin(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:153`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.stop`
 
@@ -4019,7 +3651,7 @@ begin(plugin_id)
 stop(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:159`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.stop_all`
 
@@ -4027,7 +3659,7 @@ stop(plugin_id)
 stop_all()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:166`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.capture_scope`
 
@@ -4035,7 +3667,7 @@ stop_all()
 capture_scope(fn=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:216`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.bind`
 
@@ -4043,7 +3675,7 @@ capture_scope(fn=None)
 bind(fn, *, once=False)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:264`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.plugin_context`
 
@@ -4051,7 +3683,7 @@ bind(fn, *, once=False)
 plugin_context(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:269`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@contextlib.contextmanager`.
 
@@ -4061,7 +3693,7 @@ plugin_context(plugin_id)
 cleanup_context(scope)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:292`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@contextlib.contextmanager`.
 
@@ -4071,7 +3703,7 @@ cleanup_context(scope)
 bind_task(fn, *, once=False, scope=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:304`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.lifecycle.bind_request`
 
@@ -4079,7 +3711,7 @@ bind_task(fn, *, once=False, scope=None)
 bind_request(fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/lifecycle.py:311`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera_utils.metadata_parser
 
@@ -4089,7 +3721,7 @@ bind_request(fn)
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/metadata_parser.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.metadata_parser.MAX_STATEMENT_CHARS`
 
@@ -4097,7 +3729,7 @@ MAX_SOURCE_BYTES = 64 * 1024 * 1024
 MAX_STATEMENT_CHARS = 64 * 1024
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/metadata_parser.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.metadata_parser.ALLOWED_KEYS`
 
@@ -4105,7 +3737,7 @@ MAX_STATEMENT_CHARS = 64 * 1024
 ALLOWED_KEYS = {'__id__', '__name__', '__description__', '__author__', '__version__', '__icon__', '__min_version__', '__requirements__', '__app_version__', '__sdk_version__', '__category__'}
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/metadata_parser.py:20`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.metadata_parser.get_metadata`
 
@@ -4113,7 +3745,7 @@ ALLOWED_KEYS = {'__id__', '__name__', '__description__', '__author__', '__versio
 get_metadata(file_path)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/metadata_parser.py:61`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera_utils.profiling
 
@@ -4123,7 +3755,7 @@ get_metadata(file_path)
 SLOW_MS = 50.0
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:22`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.measure`
 
@@ -4131,7 +3763,7 @@ SLOW_MS = 50.0
 measure(plugin_id, label)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:106`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.label_of`
 
@@ -4139,7 +3771,7 @@ measure(plugin_id, label)
 label_of(fn)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:110`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.record_error`
 
@@ -4147,7 +3779,7 @@ label_of(fn)
 record_error(plugin_id, label, error, trace=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:118`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.plugins`
 
@@ -4155,7 +3787,7 @@ record_error(plugin_id, label, error, trace=None)
 plugins()
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:133`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.snapshot`
 
@@ -4163,7 +3795,7 @@ plugins()
 snapshot(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:138`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.reset`
 
@@ -4171,7 +3803,7 @@ snapshot(plugin_id)
 reset(plugin_id=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:156`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `extera_utils.profiling.report`
 
@@ -4179,7 +3811,7 @@ reset(plugin_id=None)
 report(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/extera_utils/profiling.py:164`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## extera_utils.text_formatting
 
@@ -4189,7 +3821,7 @@ report(plugin_id)
 BOLD_DELIM = '*'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:313`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.ITALIC_DELIM`
 
@@ -4197,7 +3829,7 @@ BOLD_DELIM = '*'
 ITALIC_DELIM = '_'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:314`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.UNDERLINE_DELIM`
 
@@ -4205,7 +3837,7 @@ ITALIC_DELIM = '_'
 UNDERLINE_DELIM = '__'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:315`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.STRIKE_DELIM`
 
@@ -4213,7 +3845,7 @@ UNDERLINE_DELIM = '__'
 STRIKE_DELIM = '~'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:316`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.SPOILER_DELIM`
 
@@ -4221,7 +3853,7 @@ STRIKE_DELIM = '~'
 SPOILER_DELIM = '||'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:317`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.CODE_DELIM`
 
@@ -4229,7 +3861,7 @@ SPOILER_DELIM = '||'
 CODE_DELIM = '`'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:318`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.PRE_DELIM`
 
@@ -4237,7 +3869,7 @@ CODE_DELIM = '`'
 PRE_DELIM = '```'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:319`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.BLOCKQUOTE_DELIM`
 
@@ -4245,7 +3877,7 @@ PRE_DELIM = '```'
 BLOCKQUOTE_DELIM = '>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:320`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.BLOCKQUOTE_EXPANDABLE_DELIM`
 
@@ -4253,7 +3885,7 @@ BLOCKQUOTE_DELIM = '>'
 BLOCKQUOTE_EXPANDABLE_DELIM = '**>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:321`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.BLOCKQUOTE_EXPANDABLE_END_DELIM`
 
@@ -4261,7 +3893,7 @@ BLOCKQUOTE_EXPANDABLE_DELIM = '**>'
 BLOCKQUOTE_EXPANDABLE_END_DELIM = '||'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:322`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.MARKDOWN_RE`
 
@@ -4269,7 +3901,7 @@ BLOCKQUOTE_EXPANDABLE_END_DELIM = '||'
 MARKDOWN_RE = re.compile('({d})|(!?)\\[(.+?)]\\((.+?)\\)'.format(d='|'.join([''.join(i) for i in [[f'\\{j}' for j in i] for i in [PRE_DELIM, CODE_DELIM, STRIKE_DELIM, UNDERLINE_DELIM, ITALIC_DELIM, BOLD_DELIM, SPOILER_DELIM]]])))
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:324`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.OPENING_TAG`
 
@@ -4277,7 +3909,7 @@ MARKDOWN_RE = re.compile('({d})|(!?)\\[(.+?)]\\((.+?)\\)'.format(d='|'.join([''.
 OPENING_TAG = '<{}>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:340`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.CLOSING_TAG`
 
@@ -4285,7 +3917,7 @@ OPENING_TAG = '<{}>'
 CLOSING_TAG = '</{}>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:341`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.URL_MARKUP`
 
@@ -4293,7 +3925,7 @@ CLOSING_TAG = '</{}>'
 URL_MARKUP = '<a href="{}">{}</a>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:342`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.EMOJI_MARKUP`
 
@@ -4301,7 +3933,7 @@ URL_MARKUP = '<a href="{}">{}</a>'
 EMOJI_MARKUP = '<emoji id={}>{}</emoji>'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:343`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.FIXED_WIDTH_DELIMS`
 
@@ -4309,7 +3941,7 @@ EMOJI_MARKUP = '<emoji id={}>{}</emoji>'
 FIXED_WIDTH_DELIMS = [CODE_DELIM, PRE_DELIM]
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:344`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.MARKDOWN_ESCAPABLE_CHARS`
 
@@ -4317,7 +3949,7 @@ FIXED_WIDTH_DELIMS = [CODE_DELIM, PRE_DELIM]
 MARKDOWN_ESCAPABLE_CHARS = '\\_*[]()~`|>!'
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:345`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.ESCAPED_MARKDOWN_RE`
 
@@ -4325,7 +3957,7 @@ MARKDOWN_ESCAPABLE_CHARS = '\\_*[]()~`|>!'
 ESCAPED_MARKDOWN_RE = re.compile('\\\\([{}])'.format(re.escape(MARKDOWN_ESCAPABLE_CHARS)))
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:346`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.add_surrogates`
 
@@ -4333,7 +3965,7 @@ ESCAPED_MARKDOWN_RE = re.compile('\\\\([{}])'.format(re.escape(MARKDOWN_ESCAPABL
 add_surrogates(text: str) -> str
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:27`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.remove_surrogates`
 
@@ -4341,7 +3973,7 @@ add_surrogates(text: str) -> str
 remove_surrogates(text: str) -> str
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:35`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.TLEntityType`
 
@@ -4349,7 +3981,7 @@ remove_surrogates(text: str) -> str
 class TLEntityType
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:39`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Поля:
 
@@ -4372,7 +4004,7 @@ BLOCKQUOTE = 'blockquote'
 from_(cls, entity)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:52`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@classmethod`.
 
@@ -4382,7 +4014,7 @@ from_(cls, entity)
 class RawEntity
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:79`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@dataclass`.
 
@@ -4404,7 +4036,7 @@ collapsed: Optional[bool] = None
 TLRPC_ENTITIES_MAP(self)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:81`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@property`.
 
@@ -4414,7 +4046,7 @@ TLRPC_ENTITIES_MAP(self)
 to_tlrpc_object(self)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:103`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Parser`
 
@@ -4422,7 +4054,7 @@ to_tlrpc_object(self)
 class Parser
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:120`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Parser.__init__`
 
@@ -4430,7 +4062,7 @@ class Parser
 __init__(self)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:121`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Parser.handle_starttag`
 
@@ -4438,7 +4070,7 @@ __init__(self)
 handle_starttag(self, tag, attrs)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:127`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Parser.handle_data`
 
@@ -4446,7 +4078,7 @@ handle_starttag(self, tag, attrs)
 handle_data(self, data)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:173`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Parser.handle_endtag`
 
@@ -4454,7 +4086,7 @@ handle_data(self, data)
 handle_endtag(self, tag)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:182`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.HTML`
 
@@ -4462,7 +4094,7 @@ handle_endtag(self, tag)
 class HTML
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:192`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.HTML.parse`
 
@@ -4470,7 +4102,7 @@ class HTML
 parse(text: str) -> dict
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:194`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4480,7 +4112,7 @@ parse(text: str) -> dict
 unparse(text: str, entities: list) -> str
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:224`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4490,7 +4122,7 @@ unparse(text: str, entities: list) -> str
 replace_once(source: str, old: str, new: str, start: int)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:351`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Markdown`
 
@@ -4498,7 +4130,7 @@ replace_once(source: str, old: str, new: str, start: int)
 class Markdown
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:355`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `extera_utils.text_formatting.Markdown.protect_escaped_chars`
 
@@ -4506,7 +4138,7 @@ class Markdown
 protect_escaped_chars(text: str) -> Tuple[str, Dict[str, str]]
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:357`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4516,7 +4148,7 @@ protect_escaped_chars(text: str) -> Tuple[str, Dict[str, str]]
 restore_escaped_chars(text: str, escaped_chars: Dict[str, str]) -> str
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:368`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4526,7 +4158,7 @@ restore_escaped_chars(text: str, escaped_chars: Dict[str, str]) -> str
 escape_and_create_quotes(text: str, strict: bool)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:375`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4536,7 +4168,7 @@ escape_and_create_quotes(text: str, strict: bool)
 parse(cls, text: str, strict: bool=False)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:474`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@classmethod`.
 
@@ -4546,7 +4178,7 @@ parse(cls, text: str, strict: bool=False)
 unparse(text: str, entities: list)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:537`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@staticmethod`.
 
@@ -4556,7 +4188,7 @@ unparse(text: str, entities: list)
 parse_text(text: str, parse_mode: Optional[str]='HTML', is_caption: bool=False) -> Dict[str, Any]
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/extera_utils/text_formatting.py:609`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ## file_utils
 
@@ -4566,7 +4198,7 @@ parse_text(text: str, parse_mode: Optional[str]='HTML', is_caption: bool=False) 
 get_plugins_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:16`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_cache_dir`
 
@@ -4574,7 +4206,7 @@ get_plugins_dir()
 get_cache_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:17`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_files_dir`
 
@@ -4582,7 +4214,7 @@ get_cache_dir()
 get_files_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:18`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_images_dir`
 
@@ -4590,7 +4222,7 @@ get_files_dir()
 get_images_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:19`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_videos_dir`
 
@@ -4598,7 +4230,7 @@ get_images_dir()
 get_videos_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:20`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_audios_dir`
 
@@ -4606,7 +4238,7 @@ get_videos_dir()
 get_audios_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:21`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.get_documents_dir`
 
@@ -4614,7 +4246,7 @@ get_audios_dir()
 get_documents_dir()
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:22`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.read_file`
 
@@ -4622,7 +4254,7 @@ get_documents_dir()
 read_file(file_path)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:25`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.read_file_bytes`
 
@@ -4630,7 +4262,7 @@ read_file(file_path)
 read_file_bytes(file_path)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:29`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.write_file`
 
@@ -4638,7 +4270,7 @@ read_file_bytes(file_path)
 write_file(file_path, content)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:33`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.write_file_bytes`
 
@@ -4646,7 +4278,7 @@ write_file(file_path, content)
 write_file_bytes(file_path, content)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:37`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.delete_file`
 
@@ -4654,7 +4286,7 @@ write_file_bytes(file_path, content)
 delete_file(file_path)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:41`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.ensure_dir_exists`
 
@@ -4662,7 +4294,7 @@ delete_file(file_path)
 ensure_dir_exists(dir_path)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:49`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.list_dir`
 
@@ -4670,7 +4302,7 @@ ensure_dir_exists(dir_path)
 list_dir(path, recursive=False, include_files=True, include_dirs=False, extensions=None)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:53`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.staticproperty`
 
@@ -4678,7 +4310,7 @@ list_dir(path, recursive=False, include_files=True, include_dirs=False, extensio
 class staticproperty
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:64`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.staticproperty.__init__`
 
@@ -4686,7 +4318,7 @@ class staticproperty
 __init__(self, function)
 ```
 
-**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются. `sdk/file_utils.py:65`.
+**С отличиями.** Нативные пути и Python I/O; ошибки чтения/записи выбрасываются, не скрываются.
 
 ### `file_utils.FilesController`
 
@@ -4694,7 +4326,7 @@ __init__(self, function)
 class FilesController
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:71`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Поля:
 
@@ -4709,7 +4341,7 @@ DIRECT_FILE_ICONS = False
 class Place
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:75`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Поля:
 
@@ -4728,7 +4360,7 @@ ChannelAdminLogActivity = 6
 class FileInfo
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:84`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Декораторы: `@dataclass`.
 
@@ -4748,7 +4380,7 @@ get_icon: object = None
 class OnClickArgs
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:96`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Декораторы: `@dataclass`.
 
@@ -4769,7 +4401,7 @@ parent_fragment: object = None
 class ExtensionAlreadyRegistered
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:104`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.ExtensionAlreadyRegistered.__init__`
 
@@ -4777,7 +4409,7 @@ class ExtensionAlreadyRegistered
 __init__(self, ext)
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:105`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.ExtensionNotRegistered`
 
@@ -4785,7 +4417,7 @@ __init__(self, ext)
 class ExtensionNotRegistered
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:106`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.ExtensionNotRegistered.__init__`
 
@@ -4793,7 +4425,7 @@ class ExtensionNotRegistered
 __init__(self, ext)
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:107`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.SecretInvalid`
 
@@ -4801,7 +4433,7 @@ __init__(self, ext)
 class SecretInvalid
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:108`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.SecretInvalid.__init__`
 
@@ -4809,7 +4441,7 @@ class SecretInvalid
 __init__(self, ext, secret=None)
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:109`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 ### `file_utils.FilesController.register`
 
@@ -4817,7 +4449,7 @@ __init__(self, ext, secret=None)
 register(cls, file_info)
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:114`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Декораторы: `@classmethod`.
 
@@ -4827,83 +4459,9 @@ register(cls, file_info)
 unregister(cls, ext, secret)
 ```
 
-**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters. `sdk/file_utils.py:134`.
+**С отличиями.** Открытия через ResolveDocument; pathlib.Path, без Java activity/drawable и Android screen filters.
 
 Декораторы: `@classmethod`.
-
-## hook_utils
-
-### `hook_utils.find_class`
-
-```python
-find_class(class_name)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:5`.
-
-### `hook_utils.get_private_field`
-
-```python
-get_private_field(obj, field_name)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:8`.
-
-### `hook_utils.set_private_field`
-
-```python
-set_private_field(obj, field_name, new_value)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:11`.
-
-### `hook_utils.java_class`
-
-```python
-java_class(clazz)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:14`.
-
-### `hook_utils.get_method`
-
-```python
-get_method(clazz, method_name, *param_types)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:17`.
-
-### `hook_utils.get_constructor`
-
-```python
-get_constructor(clazz, *param_types)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:20`.
-
-### `hook_utils.get_field`
-
-```python
-get_field(clazz, field_name)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:23`.
-
-### `hook_utils.get_static_private_field`
-
-```python
-get_static_private_field(clazz, field_name)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:26`.
-
-### `hook_utils.set_static_private_field`
-
-```python
-set_static_private_field(clazz, field_name, new_value)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/hook_utils.py:29`.
 
 ## intents
 
@@ -4913,7 +4471,7 @@ set_static_private_field(clazz, field_name, new_value)
 class IntentsManager
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:12`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 ### `intents.IntentsManager.HandlerInfo`
 
@@ -4921,7 +4479,7 @@ class IntentsManager
 class HandlerInfo
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:14`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@dataclass`.
 
@@ -4947,7 +4505,7 @@ categories: object = None
 class HandlerHandle
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:28`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@dataclass`.
 
@@ -4963,7 +4521,7 @@ handler_id: str
 unhandle(self)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:30`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 ### `intents.IntentsManager.HandlerNotRegistered`
 
@@ -4971,7 +4529,7 @@ unhandle(self)
 class HandlerNotRegistered
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:32`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 ### `intents.IntentsManager.HandlerNotRegistered.__init__`
 
@@ -4979,7 +4537,7 @@ class HandlerNotRegistered
 __init__(self, handler_id)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:33`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 ### `intents.IntentsManager.parse`
 
@@ -4987,7 +4545,7 @@ __init__(self, handler_id)
 parse(url)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:36`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@staticmethod`.
 
@@ -4997,7 +4555,7 @@ parse(url)
 new_global_before_handler(cls, info)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:48`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@classmethod`.
 
@@ -5007,7 +4565,7 @@ new_global_before_handler(cls, info)
 new_global_after_handler(cls, info)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:50`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@classmethod`.
 
@@ -5017,7 +4575,7 @@ new_global_after_handler(cls, info)
 unhandle(cls, handler_id)
 ```
 
-**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны. `sdk/intents.py:52`.
+**С отличиями.** Рабочие before/after URL hooks tg/internal; Android Intent action/flags/categories не поддержаны.
 
 Декораторы: `@classmethod`.
 
@@ -5029,7 +4587,7 @@ unhandle(cls, handler_id)
 class LocalPinsHandle
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/local_pins.py:6`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `local_pins.LocalPinsHandle.__init__`
 
@@ -5037,7 +4595,7 @@ class LocalPinsHandle
 __init__(self, plugin, limit=1000)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/local_pins.py:7`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `local_pins.LocalPinsHandle.set_limit`
 
@@ -5045,7 +4603,7 @@ __init__(self, plugin, limit=1000)
 set_limit(self, limit)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/local_pins.py:16`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `local_pins.LocalPinsHandle.close`
 
@@ -5053,7 +4611,7 @@ set_limit(self, limit)
 close(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/local_pins.py:24`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `local_pins.enable`
 
@@ -5061,7 +4619,7 @@ close(self)
 enable(plugin, limit=1000)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/local_pins.py:30`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## log_utils
 
@@ -5071,7 +4629,7 @@ enable(plugin, limit=1000)
 class LogLevel
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Поля:
 
@@ -5090,7 +4648,7 @@ OFF = 100
 class LogRecord
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:39`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.LogRecord.__init__`
 
@@ -5098,7 +4656,7 @@ class LogRecord
 __init__(self, level, tag, message, location=None, tb=None, created=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:40`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.LogRecord.text`
 
@@ -5106,7 +4664,7 @@ __init__(self, level, tag, message, location=None, tb=None, created=None)
 text(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:45`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger`
 
@@ -5114,7 +4672,7 @@ text(self)
 class Logger
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:49`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.__init__`
 
@@ -5122,7 +4680,7 @@ class Logger
 __init__(self, tag, *, show_location=True)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:50`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.tag`
 
@@ -5130,7 +4688,7 @@ __init__(self, tag, *, show_location=True)
 tag(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:64`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -5141,7 +4699,7 @@ level(self)
 level(self, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:68`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`, `@level.setter`.
 
@@ -5151,7 +4709,7 @@ level(self, value)
 effective_level(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:72`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@property`.
 
@@ -5161,7 +4719,7 @@ effective_level(self)
 is_enabled_for(self, level)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:74`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.child`
 
@@ -5169,7 +4727,7 @@ is_enabled_for(self, level)
 child(self, name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:77`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.log`
 
@@ -5177,7 +4735,7 @@ child(self, name)
 log(self, level, msg, *args, exc_info=None, stacklevel=1)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:82`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.verbose`
 
@@ -5185,7 +4743,7 @@ log(self, level, msg, *args, exc_info=None, stacklevel=1)
 verbose(self, msg, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:86`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.debug`
 
@@ -5193,7 +4751,7 @@ verbose(self, msg, *args, **kwargs)
 debug(self, msg, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:87`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.info`
 
@@ -5201,7 +4759,7 @@ debug(self, msg, *args, **kwargs)
 info(self, msg, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:88`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.warning`
 
@@ -5209,7 +4767,7 @@ info(self, msg, *args, **kwargs)
 warning(self, msg, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:89`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.error`
 
@@ -5217,7 +4775,7 @@ warning(self, msg, *args, **kwargs)
 error(self, msg, *args, **kwargs)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:90`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.exception`
 
@@ -5225,7 +4783,7 @@ error(self, msg, *args, **kwargs)
 exception(self, msg, *args, stacklevel=1)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:91`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.dump`
 
@@ -5233,7 +4791,7 @@ exception(self, msg, *args, stacklevel=1)
 dump(self, obj, label=None, *, level=LogLevel.DEBUG, depth=2, max_items=20, stacklevel=1)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:94`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.timed`
 
@@ -5241,7 +4799,7 @@ dump(self, obj, label=None, *, level=LogLevel.DEBUG, depth=2, max_items=20, stac
 timed(self, label, level=LogLevel.DEBUG)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:99`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 Декораторы: `@contextlib.contextmanager`.
 
@@ -5251,7 +4809,7 @@ timed(self, label, level=LogLevel.DEBUG)
 add_handler(self, handler)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:106`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.Logger.remove_handler`
 
@@ -5259,7 +4817,7 @@ add_handler(self, handler)
 remove_handler(self, handler)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:130`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.get_logger`
 
@@ -5267,7 +4825,7 @@ remove_handler(self, handler)
 get_logger(name=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:138`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `log_utils.dump`
 
@@ -5275,7 +4833,7 @@ get_logger(name=None)
 dump(obj, depth=2, max_items=20)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/log_utils.py:145`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## markdown_utils
 
@@ -5285,7 +4843,7 @@ dump(obj, depth=2, max_items=20)
 TLRPC_ENTITIES_MAP = {TLEntityType.CODE: TLRPC.TL_messageEntityCode, TLEntityType.PRE: TLRPC.TL_messageEntityPre, TLEntityType.STRIKETHROUGH: TLRPC.TL_messageEntityStrike, TLEntityType.TEXT_LINK: TLRPC.TL_messageEntityTextUrl, TLEntityType.BOLD: TLRPC.TL_messageEntityBold, TLEntityType.ITALIC: TLRPC.TL_messageEntityItalic, TLEntityType.UNDERLINE: TLRPC.TL_messageEntityUnderline, TLEntityType.SPOILER: TLRPC.TL_messageEntitySpoiler, TLEntityType.CUSTOM_EMOJI: TLRPC.TL_messageEntityCustomEmoji}
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:307`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `markdown_utils.TLEntityType`
 
@@ -5293,7 +4851,7 @@ TLRPC_ENTITIES_MAP = {TLEntityType.CODE: TLRPC.TL_messageEntityCode, TLEntityTyp
 class TLEntityType
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:24`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Поля:
 
@@ -5315,7 +4873,7 @@ CUSTOM_EMOJI = 'custom_emoji'
 class RawEntity
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:37`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@dataclass`.
 
@@ -5336,7 +4894,7 @@ document_id: Optional[int] = None
 to_tlrpc_object(self)
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:50`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `markdown_utils.ParsedMessage`
 
@@ -5344,7 +4902,7 @@ to_tlrpc_object(self)
 class ParsedMessage
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:61`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 Декораторы: `@dataclass`.
 
@@ -5361,7 +4919,7 @@ entities: Tuple[RawEntity, ...]
 count_chars_until(string: str, stop_chars: str, start_index: int=0) -> int
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:69`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `markdown_utils.to_utf16_len`
 
@@ -5369,7 +4927,7 @@ count_chars_until(string: str, stop_chars: str, start_index: int=0) -> int
 to_utf16_len(s: str) -> int
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:80`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ### `markdown_utils.parse_markdown`
 
@@ -5377,7 +4935,7 @@ to_utf16_len(s: str) -> int
 parse_markdown(markdown: str) -> ParsedMessage
 ```
 
-**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами. `sdk/markdown_utils.py:83`.
+**С отличиями.** Парсеры перенесены; TL entities представлены Python-словарями, не Java объектами.
 
 ## menu_utils
 
@@ -5387,7 +4945,7 @@ parse_markdown(markdown: str) -> ParsedMessage
 add(plugin, item)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/menu_utils.py:13`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `menu_utils.remove`
 
@@ -5395,7 +4953,7 @@ add(plugin, item)
 remove(plugin, item_id=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/menu_utils.py:29`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## notification_utils
 
@@ -5405,7 +4963,7 @@ remove(plugin, item_id=None)
 class NotificationCenter
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/notification_utils.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `notification_utils.NotificationCenter.__init__`
 
@@ -5413,7 +4971,7 @@ class NotificationCenter
 __init__(self, account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/notification_utils.py:18`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `notification_utils.NotificationCenter.addObserver`
 
@@ -5421,7 +4979,7 @@ __init__(self, account)
 addObserver(self, observer, event)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/notification_utils.py:20`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `notification_utils.NotificationCenter.removeObserver`
 
@@ -5429,7 +4987,7 @@ addObserver(self, observer, event)
 removeObserver(self, observer, event)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/notification_utils.py:35`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `notification_utils.NotificationCenter.postNotificationName`
 
@@ -5437,7 +4995,7 @@ removeObserver(self, observer, event)
 postNotificationName(self, event, *args)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/notification_utils.py:41`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## plugin_settings
 
@@ -5447,7 +5005,7 @@ postNotificationName(self, event, *args)
 init(plugins_dir_path, all_shared_prefs=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:22`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `plugin_settings.get_setting`
 
@@ -5455,7 +5013,7 @@ init(plugins_dir_path, all_shared_prefs=None)
 get_setting(plugin_id, key, default=None)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:74`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `plugin_settings.set_setting`
 
@@ -5463,7 +5021,7 @@ get_setting(plugin_id, key, default=None)
 set_setting(plugin_id, key, value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:82`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `plugin_settings.clear_settings`
 
@@ -5471,7 +5029,7 @@ set_setting(plugin_id, key, value)
 clear_settings(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:95`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `plugin_settings.get_all_settings`
 
@@ -5479,7 +5037,7 @@ clear_settings(plugin_id)
 get_all_settings(plugin_id)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:102`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `plugin_settings.set_all_settings`
 
@@ -5487,7 +5045,7 @@ get_all_settings(plugin_id)
 set_all_settings(plugin_id, settings)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/plugin_settings.py:107`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## request_utils
 
@@ -5497,7 +5055,7 @@ set_all_settings(plugin_id, settings)
 class RPCError
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:46`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.RPCError.__init__`
 
@@ -5505,7 +5063,7 @@ class RPCError
 __init__(self, code, text, description='')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:47`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.add_hook`
 
@@ -5513,7 +5071,7 @@ __init__(self, code, text, description='')
 add_hook(plugin, name, match_substring=False, priority=0)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:51`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.remove_hook`
 
@@ -5521,7 +5079,7 @@ add_hook(plugin, name, match_substring=False, priority=0)
 remove_hook(plugin, name)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:61`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.remove_all`
 
@@ -5529,7 +5087,7 @@ remove_hook(plugin, name)
 remove_all(plugin)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:68`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.send_request`
 
@@ -5537,7 +5095,7 @@ remove_all(plugin)
 send_request(request, fn, account)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:149`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `request_utils.cancel_request`
 
@@ -5545,7 +5103,7 @@ send_request(request, fn, account)
 cancel_request(token)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/request_utils.py:181`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## tl
 
@@ -5555,7 +5113,7 @@ cancel_request(token)
 MAX_SIZE = 16 * 1024 * 1024
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:12`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.MAX_VECTOR`
 
@@ -5563,7 +5121,7 @@ MAX_SIZE = 16 * 1024 * 1024
 MAX_VECTOR = 1000000
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:13`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.MAX_DEPTH`
 
@@ -5571,7 +5129,7 @@ MAX_VECTOR = 1000000
 MAX_DEPTH = 128
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:14`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.TLObject`
 
@@ -5579,7 +5137,7 @@ MAX_DEPTH = 128
 class TLObject
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.TLObject.serialize`
 
@@ -5587,7 +5145,7 @@ class TLObject
 serialize(self)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:27`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.object`
 
@@ -5595,7 +5153,7 @@ serialize(self)
 object(name, /, **fields)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:31`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.dumps`
 
@@ -5603,7 +5161,7 @@ object(name, /, **fields)
 dumps(value)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:122`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.loads`
 
@@ -5611,7 +5169,7 @@ dumps(value)
 loads(data, result_type='Object')
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:220`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `tl.request_type`
 
@@ -5619,7 +5177,7 @@ loads(data, result_type='Object')
 request_type(request)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/tl.py:230`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ## ui.alert
 
@@ -5629,7 +5187,7 @@ request_type(request)
 ALERT_TYPE_MESSAGE = 0
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:6`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.ALERT_TYPE_SPINNER`
 
@@ -5637,7 +5195,7 @@ ALERT_TYPE_MESSAGE = 0
 ALERT_TYPE_SPINNER = 1
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:7`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.ALERT_TYPE_LINE_PROGRESS`
 
@@ -5645,7 +5203,7 @@ ALERT_TYPE_SPINNER = 1
 ALERT_TYPE_LINE_PROGRESS = 2
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:8`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.BUTTON_POSITIVE`
 
@@ -5653,7 +5211,7 @@ ALERT_TYPE_LINE_PROGRESS = 2
 BUTTON_POSITIVE = -1
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:9`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.BUTTON_NEGATIVE`
 
@@ -5661,7 +5219,7 @@ BUTTON_POSITIVE = -1
 BUTTON_NEGATIVE = -2
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:10`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.BUTTON_NEUTRAL`
 
@@ -5669,7 +5227,7 @@ BUTTON_NEGATIVE = -2
 BUTTON_NEUTRAL = -3
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:11`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder`
 
@@ -5677,7 +5235,7 @@ BUTTON_NEUTRAL = -3
 class AlertDialogBuilder
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:14`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.__init__`
 
@@ -5685,7 +5243,7 @@ class AlertDialogBuilder
 __init__(self, context=None, progress_style=ALERT_TYPE_MESSAGE, resources_provider=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:15`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_title`
 
@@ -5693,7 +5251,7 @@ __init__(self, context=None, progress_style=ALERT_TYPE_MESSAGE, resources_provid
 set_title(self, title)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:30`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_message`
 
@@ -5701,7 +5259,7 @@ set_title(self, title)
 set_message(self, message)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:31`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_positive_button`
 
@@ -5709,7 +5267,7 @@ set_message(self, message)
 set_positive_button(self, text, listener=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:32`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_negative_button`
 
@@ -5717,7 +5275,7 @@ set_positive_button(self, text, listener=None)
 set_negative_button(self, text, listener=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:34`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_neutral_button`
 
@@ -5725,7 +5283,7 @@ set_negative_button(self, text, listener=None)
 set_neutral_button(self, text, listener=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:36`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_on_dismiss_listener`
 
@@ -5733,7 +5291,7 @@ set_neutral_button(self, text, listener=None)
 set_on_dismiss_listener(self, listener=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:38`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_on_cancel_listener`
 
@@ -5741,7 +5299,7 @@ set_on_dismiss_listener(self, listener=None)
 set_on_cancel_listener(self, listener=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:39`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.create`
 
@@ -5749,7 +5307,7 @@ set_on_cancel_listener(self, listener=None)
 create(self)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:41`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.get_dialog`
 
@@ -5757,7 +5315,7 @@ create(self)
 get_dialog(self)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:42`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.show`
 
@@ -5765,7 +5323,7 @@ get_dialog(self)
 show(self)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:44`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.dismiss`
 
@@ -5773,23 +5331,7 @@ show(self)
 dismiss(self)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:76`.
-
-### `ui.alert.AlertDialogBuilder.get_context`
-
-```python
-get_context(self)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:82`.
-
-### `ui.alert.AlertDialogBuilder.set_view`
-
-```python
-set_view(self, view, height=-2)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:83`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_items`
 
@@ -5797,7 +5339,7 @@ set_view(self, view, height=-2)
 set_items(self, items, listener=None, icons=None)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:84`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_progress`
 
@@ -5805,87 +5347,7 @@ set_items(self, items, listener=None, icons=None)
 set_progress(self, progress)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:91`.
-
-### `ui.alert.AlertDialogBuilder.get_button`
-
-```python
-get_button(self, button_type)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:97`.
-
-### `ui.alert.AlertDialogBuilder.set_top_image`
-
-```python
-set_top_image(self, res_id, background_color)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:98`.
-
-### `ui.alert.AlertDialogBuilder.set_top_drawable`
-
-```python
-set_top_drawable(self, drawable, background_color)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:99`.
-
-### `ui.alert.AlertDialogBuilder.set_top_animation`
-
-```python
-set_top_animation(self, res_id, size, auto_repeat, background_color, layer_colors=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:100`.
-
-### `ui.alert.AlertDialogBuilder.set_top_animation_is_new`
-
-```python
-set_top_animation_is_new(self, is_new)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:101`.
-
-### `ui.alert.AlertDialogBuilder.set_blurred_background`
-
-```python
-set_blurred_background(self, blur, blur_behind_if_possible=True)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:102`.
-
-### `ui.alert.AlertDialogBuilder.set_dim_enabled`
-
-```python
-set_dim_enabled(self, enabled)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:103`.
-
-### `ui.alert.AlertDialogBuilder.set_dialog_button_color_key`
-
-```python
-set_dialog_button_color_key(self, theme_key)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:104`.
-
-### `ui.alert.AlertDialogBuilder.make_button_red`
-
-```python
-make_button_red(self, button_type)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:105`.
-
-### `ui.alert.AlertDialogBuilder.set_on_back_button_listener`
-
-```python
-set_on_back_button_listener(self, listener=None)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:106`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_cancelable`
 
@@ -5893,7 +5355,7 @@ set_on_back_button_listener(self, listener=None)
 set_cancelable(self, cancelable)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:107`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ### `ui.alert.AlertDialogBuilder.set_canceled_on_touch_outside`
 
@@ -5901,15 +5363,7 @@ set_cancelable(self, cancelable)
 set_canceled_on_touch_outside(self, cancel)
 ```
 
-**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog. `sdk/ui/alert.py:108`.
-
-### `ui.alert.AlertDialogBuilder.set_message_text_view_clickable`
-
-```python
-set_message_text_view_clickable(self, clickable)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/alert.py:109`.
+**С отличиями.** Текстовые Qt-диалоги; callback получает Python builder, не Java AlertDialog.
 
 ## ui.bulletin
 
@@ -5919,7 +5373,7 @@ set_message_text_view_clickable(self, clickable)
 DURATION_SHORT = 1500
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:4`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 ### `ui.bulletin.DURATION_LONG`
 
@@ -5927,7 +5381,7 @@ DURATION_SHORT = 1500
 DURATION_LONG = 2750
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:5`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 ### `ui.bulletin.DURATION_PROLONG`
 
@@ -5935,7 +5389,7 @@ DURATION_LONG = 2750
 DURATION_PROLONG = 5000
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:6`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 ### `ui.bulletin.BulletinHelper`
 
@@ -5943,7 +5397,7 @@ DURATION_PROLONG = 5000
 class BulletinHelper
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:9`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 ### `ui.bulletin.BulletinHelper.show_info`
 
@@ -5951,7 +5405,7 @@ class BulletinHelper
 show_info(cls, message, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:11`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -5961,7 +5415,7 @@ show_info(cls, message, fragment=None)
 show_error(cls, message, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:15`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -5971,7 +5425,7 @@ show_error(cls, message, fragment=None)
 show_success(cls, message, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:17`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -5981,7 +5435,7 @@ show_success(cls, message, fragment=None)
 show_simple(cls, text, icon_res_id=None, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:19`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -5991,7 +5445,7 @@ show_simple(cls, text, icon_res_id=None, fragment=None)
 show_two_line(cls, title, subtitle, icon_res_id=None, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:21`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6001,7 +5455,7 @@ show_two_line(cls, title, subtitle, icon_res_id=None, fragment=None)
 show_copied_to_clipboard(cls, message=None, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:24`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6011,7 +5465,7 @@ show_copied_to_clipboard(cls, message=None, fragment=None)
 show_link_copied(cls, is_private_link_info=False, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:27`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6021,7 +5475,7 @@ show_link_copied(cls, is_private_link_info=False, fragment=None)
 show_file_saved_to_gallery(cls, is_video=False, amount=1, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:30`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6031,7 +5485,7 @@ show_file_saved_to_gallery(cls, is_video=False, amount=1, fragment=None)
 show_file_saved_to_downloads(cls, file_type_enum_name='UNKNOWN', amount=1, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:33`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6041,7 +5495,7 @@ show_file_saved_to_downloads(cls, file_type_enum_name='UNKNOWN', amount=1, fragm
 show_with_button(cls, text, icon_res_id, button_text, on_click, fragment=None, duration=DURATION_PROLONG)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:36`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6051,7 +5505,7 @@ show_with_button(cls, text, icon_res_id, button_text, on_click, fragment=None, d
 show_undo(cls, text, on_undo, on_action=None, subtitle=None, fragment=None)
 ```
 
-**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются. `sdk/ui/bulletin.py:45`.
+**С отличиями.** Текст отображается нативным toast; Android fragment/drawable не используются.
 
 Декораторы: `@classmethod`.
 
@@ -6063,7 +5517,7 @@ show_undo(cls, text, on_undo, on_action=None, subtitle=None, fragment=None)
 class Switch
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:9`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6087,7 +5541,7 @@ link_alias: str = None
 class Selector
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:21`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6111,7 +5565,7 @@ link_alias: str = None
 class Input
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:33`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6135,7 +5589,7 @@ link_alias: str = None
 class Text
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:45`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6160,7 +5614,7 @@ link_alias: str = None
 class Header
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:58`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6177,7 +5631,7 @@ type: str = field(default='header', init=False)
 class Divider
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:63`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6194,7 +5648,7 @@ type: str = field(default='divider', init=False)
 class EditText
 ```
 
-**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся. `sdk/ui/settings.py:68`.
+**С отличиями.** Стандартные поля отображаются; Android drawable, long-click, вложенные экраны и маски не переносятся.
 
 Декораторы: `@dataclass`.
 
@@ -6211,38 +5665,6 @@ on_change: Callable[[str], None] = field(default=None, compare=False, repr=False
 type: str = field(default='edit_text', init=False)
 ```
 
-### `ui.settings.Custom`
-
-```python
-class Custom
-```
-
-**Недоступно.** Android View/UItem factories нельзя передать в Qt. `sdk/ui/settings.py:86`.
-
-### `ui.settings.Custom.__init__`
-
-```python
-__init__(self, **kwargs)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/settings.py:87`.
-
-### `ui.settings.SimpleSettingFactory`
-
-```python
-class SimpleSettingFactory
-```
-
-**Недоступно.** Android View/UItem factories нельзя передать в Qt. `sdk/ui/settings.py:90`.
-
-### `ui.settings.SimpleSettingFactory.__init__`
-
-```python
-__init__(self, create_view, bind_view, **kwargs)
-```
-
-**Недоступно.** Вызов явно поднимает UnsupportedAPIError; заглушка не выполняет операцию. `sdk/ui/settings.py:91`.
-
 ## update_utils
 
 ### `update_utils.register`
@@ -6251,7 +5673,7 @@ __init__(self, create_view, bind_view, **kwargs)
 register(plugin)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/update_utils.py:11`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
 ### `update_utils.unregister`
 
@@ -6259,4 +5681,4 @@ register(plugin)
 unregister(plugin)
 ```
 
-**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации. `sdk/update_utils.py:17`.
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.

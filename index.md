@@ -34,7 +34,6 @@ permalink: /
       <li><a href="{{ 'mtproto.html' | relative_url }}">MTProto<small>Полная схема, запросы и ответы</small></a></li>
       <li><a href="{{ 'native-services.html' | relative_url }}">Нативные сервисы<small>Модель данных, события, файлы, URL</small></a></li>
       <li><a href="{{ 'platform-sdk.html' | relative_url }}">Platform SDK<small>Наблюдатели и хранилище</small></a></li>
-      <li><a href="{{ 'local-pins.html' | relative_url }}">Локальные закрепления<small>UnlimPinnedChats на Desktop</small></a></li>
     </ul>
   </div>
   <div>
@@ -53,20 +52,9 @@ permalink: /
     <ul>
       <li><a href="{{ 'api-reference.html' | relative_url }}">Справочник API<small>Все публичные определения SDK</small></a></li>
       <li><a href="{{ 'extensibility.html' | relative_url }}">Namespace extera<small>Ядро расширений и панели</small></a></li>
-      <li><a href="{{ 'native-bridge.html' | relative_url }}">Нативный мост<small>Граница Python и C++</small></a></li>
-      <li><a href="{{ 'exterahook-analysis.html' | relative_url }}">exteraHook Android → Desktop<small>Что совпадает и что нет</small></a></li>
     </ul>
   </div>
 </div>
-
-## Что перенесено
-
-Переносимые части SDK: файловые функции, HTML/Markdown-парсеры, объекты entities, JSON-настройки,
-логирование, контексты аккаунтов, управляемые callbacks, lifecycle и последовательные фоновые очереди.
-Нативные интеграции: замена/отмена исходящего текста, полные TL updates/контейнеры, запросы MTProto
-по схеме клиента, pre/post hooks, отправка и редактирование текста/медиа, loaded-model queries,
-стандартные настройки, меню сообщений/чатов/профиля/главное меню, наблюдатели событий, clipboard,
-toast с действием/Undo, диалоги со списком/прогрессом, перехват открытий файлов и URL tg/internal.
 
 ## Что не перенесено
 
