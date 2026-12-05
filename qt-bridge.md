@@ -3,10 +3,10 @@ title: "extera.qt"
 nav_order: 13
 ---
 
-# Qt bridge (extera.qt, SDK 1.12)
+# Qt-мост (extera.qt, SDK 1.12)
 
-Plugins reach the client's Qt objects through Qt's own meta-object system: no per-class C++ code.
-Everything runs on the UI thread.
+Плагины получают доступ к Qt-объектам клиента через собственную мета-объектную систему Qt, без отдельного
+C++-кода под каждый класс. Всё выполняется в UI-потоке.
 
 ```python
 from extera import qt
@@ -15,10 +15,10 @@ window = qt.active_window()
 for child in window.children():
     print(child.class_name, child.object_name)
 
-label = qt.create("QLabel", parent=window, text="Hello")      # owned by the plugin
-button = qt.create("QPushButton", parent=window, text="Click")
-button.connect("clicked", lambda checked: print("clicked"))  # any signal, by name
-window.filter(["key_press"], lambda event: event["key"] == 0x01000000)  # True consumes Esc
+label = qt.create("QLabel", parent=window, text="Привет")       # принадлежит плагину
+button = qt.create("QPushButton", parent=window, text="Нажми")
+button.connect("clicked", lambda checked: print("нажали"))       # любой сигнал по имени
+window.filter(["key_press"], lambda event: event["key"] == 0x01000000)  # True поглощает Esc
 
 def paint(p):
     p.rounded_rect(8, 8, p.width - 16, 24, fill="#e83030", radius=6)
@@ -26,91 +26,82 @@ def paint(p):
 window.overlay(paint)
 ```
 
-## Objects
+## Объекты
 
-- `qt.find(class_name="", object_name="", scope="all"|"top")`, `qt.top_level()`, `qt.active_window()`,
-  `qt.focus_widget()`; `obj.parent()`, `obj.children()`, `obj.find_children(class_name, object_name)`.
-- `qt.from_native(handle)`: an `extera.native` object handle whose class derives from QObject
-  (checked with the type registry, the address adjusted to the QObject base).
-- Objects are ids guarded by `QPointer`: a destroyed object is never dereferenced; every call then
-  raises `RuntimeError` and `obj.alive` is False.
+- Поиск: `qt.find(class_name="", object_name="", scope="all"|"top")`, `qt.top_level()`,
+  `qt.active_window()`, `qt.focus_widget()`.
+- Дерево: `obj.parent()`, `obj.children()`, `obj.find_children(class_name, object_name)`.
+- `qt.from_native(handle)` превращает объект `extera.native`, класс которого наследует QObject, в объект
+  моста. Наследование проверяется по реестру типов, адрес сдвигается к базе QObject.
+- Объект моста — это ID под защитой `QPointer`: к уничтоженному объекту клиент никогда не обращается.
+  Любой вызов на нём бросает `RuntimeError`, а `obj.alive` становится `False`.
 
-## Universal injection points
+## Внедрение в любые виджеты
 
-Most Telegram widgets are C++ classes without `Q_OBJECT`, so Qt only sees them as `QWidget`. The
-bridge knows their real class:
+Большинство виджетов Telegram — C++-классы без `Q_OBJECT`, поэтому Qt видит их просто как `QWidget`.
+Мост знает их настоящий класс:
 
-- `obj.native_class` / `obj.native_classes`: the dynamic C++ class, from the MSVC RTTI Complete
-  Object Locator stored before the object's vtable (validated: signature and self-reference inside
-  the module) - available in Debug and Release. For code built without RTTI the `#vtables` section
-  of the symbol index (vftable symbol -> class) is the fallback.
-- `obj.to_native()`: the `extera.native` handle of the complete object (`"HistoryView::TopBarWidget*"`),
-  with the QObject offset from RTTI (multiple inheritance included), so fields, members and casts of
-  the type registry apply.
-- `qt.on_widget(class_name, callback)`: callback(widget) for every widget that is a `class_name`
-  (its native class, a native base class when the type registry is available, or a Qt class) -
-  the ones that already exist and every one created later, when Qt polishes it before it is first
-  shown, once per widget, also when the client recreates it (e.g. on every chat switch). An
-  application-wide event filter exists only while a plugin watches something. Inside the callback
-  a plugin attaches overlays, child widgets, event filters or signal connections; everything goes
-  away with the plugin.
+- `obj.native_class` и `obj.native_classes` — динамический C++-класс. Он берётся из RTTI MSVC (Complete
+  Object Locator перед таблицей виртуальных функций, с проверкой сигнатуры и ссылок внутри модуля) и
+  доступен и в Debug, и в Release. Если RTTI нет, используется раздел `#vtables` индекса символов.
+- `obj.to_native()` — объект `extera.native` для полного объекта (`"HistoryView::TopBarWidget*"`) с учётом
+  смещения QObject, в том числе при множественном наследовании. К нему применимы поля, методы и приведения
+  типов из реестра.
+- `qt.on_widget(class_name, callback)` вызывает `callback(widget)` для каждого виджета класса `class_name`.
+  Класс сравнивается по нативному классу, по нативному базовому классу (если доступен реестр типов) или
+  по Qt-классу. Колбэк получают уже существующие виджеты и каждый новый — один раз, перед первым показом,
+  в том числе когда клиент пересоздаёт виджет (например, при каждом переключении чата). Фильтр событий
+  на всё приложение есть только пока плагин что-то отслеживает.
+
+Внутри колбэка плагин может добавить слой отрисовки, дочерние виджеты, фильтры событий или подключить
+сигналы. Всё это убирается вместе с плагином.
 
 ```python
 def decorate(top_bar):
     top_bar.overlay(lambda p: p.ellipse(p.width - 14, 6, 8, 8, fill="#e83030"))
+
 qt.on_widget("HistoryView::TopBarWidget", decorate)
 ```
 
-## Reflection and calls
+## Свойства и методы
 
 - `obj.class_name`, `obj.object_name`, `obj.info()` (`class`, `name`, `visible`, `geometry`),
   `obj.inherits("QWidget")`.
-- Properties: `obj.properties()`, `obj["text"]`, `obj["text"] = "..."` (read-only ones refused).
-- Methods: `obj.methods()` (signals, slots, invokables), `obj.invoke("setText", "x")`. Overloads are
-  chosen by argument count; pass a signature (`"setValue(int)"`) when several share it.
-- Values: bool, int (range-checked), float, str, bytes, colors (`"#rrggbb"`, `"#aarrggbb"`),
-  QPoint/QSize/QRect as tuples, QStringList as list, QObject pointers as `qt.Object`, enums as int.
-  Unsupported argument types are refused; unsupported results come back as `"<TypeName>"`.
+- Свойства: `obj.properties()`, `obj["text"]`, `obj["text"] = "..."`. Запись в свойства только для чтения
+  отклоняется.
+- Методы: `obj.methods()` (сигналы, слоты и invokable-методы), `obj.invoke("setText", "x")`. Перегрузка
+  выбирается по числу аргументов; если подходит несколько, передайте сигнатуру: `"setValue(int)"`.
+- Типы значений: bool, int (с проверкой диапазона), float, str, bytes, цвета (`"#rrggbb"`,
+  `"#aarrggbb"`), QPoint, QSize и QRect как кортежи, QStringList как список, указатели на QObject как
+  `qt.Object`, перечисления как int. Неподдерживаемые типы аргументов отклоняются, а неподдерживаемые
+  результаты возвращаются строкой `"<TypeName>"`.
 
-## Signals and events
+## Сигналы и события
 
-- `obj.connect("clicked", callback)` connects any signal by name (a signal with default arguments is
-  connected in its full form). Implemented like QSignalSpy: a relay object overriding `qt_metacall`,
-  connected with `QMetaObject::connect`. Emissions from other threads are queued to the UI thread, so
-  callbacks always run there.
-- `obj.filter(["mouse_press", "key_press", ...], callback)`: callback gets a dict (`type`, `x`, `y`,
-  `button`, `key`, `text`, `modifiers`, `width`, `height`...); returning `True` consumes the event.
-  Events: mouse_press/release/double_click/move, wheel, key_press/release, enter, leave,
-  focus_in/out, show, hide, resize, move, close, context_menu.
-- Both return an attachment with `close()`.
+- `obj.connect("clicked", callback)` подключает любой сигнал по имени. Сигнал с аргументами по умолчанию
+  подключается в полной форме. Сигналы из других потоков ставятся в очередь UI-потока, так что колбэк
+  всегда выполняется там.
+- `obj.filter(["mouse_press", "key_press", ...], callback)` — колбэк получает словарь (`type`, `x`, `y`,
+  `button`, `key`, `text`, `modifiers`, `width`, `height` и т. д.). Если вернуть `True`, событие поглощается.
+  События: mouse_press, mouse_release, mouse_double_click, mouse_move, wheel, key_press, key_release,
+  enter, leave, focus_in, focus_out, show, hide, resize, move, close, context_menu.
+- Оба метода возвращают подключение с `close()`.
 
-## Painting
+## Рисование
 
-`obj.overlay(paint, interactive=False)` places a transparent layer over a widget (it follows the
-widget's size). `paint(p)` receives a `Painter` with `width`/`height` and records commands —
-`rect`, `rounded_rect`, `ellipse`, `line`, `text`, `image` (PNG/JPEG bytes), `opacity` — executed
-natively with QPainter after the callback returns; the QPainter never reaches Python.
-`qt.text_width(text, size, bold)` measures text for layout. `obj.update()` repaints.
+`obj.overlay(paint, interactive=False)` кладёт прозрачный слой поверх виджета; слой следует за его
+размером. `paint(p)` получает `Painter` с `width` и `height` и записывает команды: `rect`, `rounded_rect`,
+`ellipse`, `line`, `text`, `image` (байты PNG или JPEG), `opacity`. Команды выполняются нативно через
+QPainter после возврата из колбэка; сам QPainter в Python не передаётся.
+`qt.text_width(text, size, bold)` измеряет текст для раскладки. `obj.update()` перерисовывает виджет.
 
-## Widgets and layouts
+## Виджеты и раскладки
 
-`qt.create("QWidget"|"QLabel"|"QPushButton"|"QLineEdit"|"QCheckBox"|"QFrame", parent=None, **props)`,
-`qt.layout("vbox"|"hbox")`, `widget.set_layout(layout)`, `layout.add(item, stretch)`,
-`obj.delete()` (only objects the plugin created).
+- `qt.create("QWidget"|"QLabel"|"QPushButton"|"QLineEdit"|"QCheckBox"|"QFrame", parent=None, **props)`.
+- `qt.layout("vbox"|"hbox")`, `widget.set_layout(layout)`, `layout.add(item, stretch)`.
+- `obj.delete()` — только для объектов, созданных самим плагином.
 
-## Lifetime
+## Время жизни
 
-Everything a plugin creates or attaches (widgets, layouts, signal connections, event filters,
-overlays) belongs to it and is removed when it unloads; the bridge removes the rest at shutdown.
-
-## Tests
-
-`exteragram_qt_bridge_test` (client CMake, built on request in Release because the Debug PDB format
-cannot enumerate types): a real QApplication with widgets and the production SDK in an embedded
-interpreter — properties, tree, slots, overloads, a cross-thread signal delivered on the UI
-thread, an event filter consuming input, an overlay checked in a rendered image (background and
-text pixels), release on unload, destroyed objects, and `from_native` through the type registry.
-Injection scenarios: native classes of widgets without Q_OBJECT, `to_native` with QObject as a
-secondary base (offset 16, fields read correctly), `on_widget` for existing and new widgets once
-each, by native base class and by Qt class, release on unload, and an overlay attached from a
-watcher checked in a rendered image (10 scenarios in total).
+Всё, что плагин создал или подключил (виджеты, раскладки, сигналы, фильтры событий, слои отрисовки),
+принадлежит ему и удаляется при выгрузке плагина. Остальное мост убирает при закрытии клиента.

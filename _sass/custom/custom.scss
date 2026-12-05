@@ -84,6 +84,12 @@ body { caret-color: $ex-red-bright; font-feature-settings: "cv11", "ss01"; -webk
   .search-input { padding-left: 2.6rem !important; }
   .search-label { padding-left: 0.95rem !important; }
   .search-results { left: 1.5rem; top: calc(100% - 4px); width: min(560px, calc(100% - 3rem)); border-radius: 12px; }
+  // Keep the field the same width when search opens (the theme narrows it to 500px).
+  .search-input-wrap, .search-active .search-input-wrap { width: calc(100% - 3rem) !important; transition: none; box-shadow: none !important; }
+}
+.search-active .search-input-wrap { border-radius: 10px; }
+@media (max-width: 49.99rem) {
+  .search-active .search { padding: 0.5rem; }
 }
 .search-results {
   background: $ex-raised !important;

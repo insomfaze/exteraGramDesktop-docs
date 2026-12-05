@@ -82,26 +82,57 @@ ext.close()                                   # необязательно: вы
 
 ## Пример
 
-`test_plugin/native_extension_demo/` (готовый пакет `test_plugin/native_extension_demo.plugin`):
-- DLL на чистом C (`src/demo_extension.c`) со статической CRT, импортирует только `KERNEL32.dll`.
-- Функции `hash` (FNV-1a в C), `info` (версия клиента и ABI), `lookup` (поиск `Data::OnlineText` в
-  индексе символов) и `post` (callback в UI-потоке).
-- Ничего не хукает, ничего не отправляет, данные аккаунта не трогает.
+DLL на чистом C регистрирует функцию, которую плагин вызывает из Python. Аргументы и результат — JSON-строки,
+результат выделяется через `alloc_string` клиента.
 
-Сборка DLL: target `extera_demo_extension` в `tools/exterahook_cpp/CMakeLists.txt`. Он копирует
-результат в папку демо-плагина.
+```c
+#include "extera_native_extension.h"
+#include <stdio.h>
 
-## Тесты
+static const ExteraHostApi *Host;
 
-- `native_extension_test` (CTest движка, 33 проверки) загружает настоящие DLL через этот ABI и проверяет:
-  - политику доверия, папки и ABI (DLL для ABI 99 отклоняется и не остаётся загруженной);
-  - хук функции хоста, найденной в индексе символов: результат меняется и восстанавливается после выгрузки;
-  - JSON-функции, коды ошибок (`NOT_FOUND`, `CONFLICT`), `post_ui`, отмену callback выгруженного расширения;
-  - освобождение DLL;
-  - выгрузку под нагрузкой: 4 потока делают 11–13 млн вызовов через хук, ни одного неверного результата, а DLL освобождается только когда её код больше не исполняется;
-  - демо-DLL на C.
-- `test_plugin/test_extera_extensions.py` (8 тестов) проверяет Python API: голые имена файлов, JSON,
-  идемпотентный `close`, `PermissionError` до согласия, освобождение при выгрузке плагина и старые клиенты без поддержки.
+static char *Info(void *context, const char *json) {
+    char result[256];
+    snprintf(result, sizeof(result), "{\"client\": \"%s\", \"abi\": %u}",
+        Host->client_version, Host->abi_version);
+    return Host->alloc_string(Host->host, result);
+}
+
+__declspec(dllexport) int extera_extension_init(const ExteraHostApi *host, ExteraExtensionInfo *info) {
+    if (host->abi_version != EXTERA_NATIVE_ABI_VERSION || host->size < sizeof(ExteraHostApi))
+        return EXTERA_ERROR_UNSUPPORTED;
+    Host = host;
+    host->register_function(host->host, "info", Info, NULL);
+    info->abi_version = EXTERA_NATIVE_ABI_VERSION;
+    info->size = sizeof(ExteraExtensionInfo);
+    info->name = "My extension";
+    info->version = "1.0.0";
+    return EXTERA_OK;
+}
+```
+
+DLL кладётся в папку плагина рядом с `main.py`:
+
+```python
+import extera
+from extera import extensions
+from base_plugin import BasePlugin, MenuItemData, MenuItemType
+
+class MyPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.extension = None
+        try:
+            self.extension = extensions.load("my_extension.dll")
+        except PermissionError:
+            pass  # клиент спрашивает разрешение и после согласия перезапускает плагин
+        self.add_menu_item(MenuItemData(MenuItemType.MAIN_MENU, "Native info",
+                                        lambda context: self.show()))
+
+    def show(self):
+        if self.extension:
+            info = self.extension.call("info")          # {"client": "1.0.10", "abi": 1}
+            extera.ui.alert("Native", "Client %s, ABI %s" % (info["client"], info["abi"]))
+```
 
 ## Ограничения
 

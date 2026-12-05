@@ -3,341 +3,329 @@ title: "exteraHook C++"
 nav_order: 11
 ---
 
-# exteraHook C++ — Desktop hook engine, SDK 1.12
+# exteraHook C++: перехват функций клиента (SDK 1.12)
 
-exteraHook C++ is our Desktop hook engine, exposed to plugins as `extera.hooks`.
-It is a separate Desktop implementation, not the upstream Android exteraHook runtime.
-This is a generic interceptor engine. Host contract targets and plugin-defined calls run through it, and
-since SDK 1.11 host-declared C++ functions are redirected at machine-code level ("native:*" targets).
-It is not Java reflection, DEX execution or discovery of arbitrary C++ functions in the client. Architecture informed by the exteraHook audit;
-no LSPlant/ShadowHook/Android runtime code is included in this implementation.
+exteraHook C++ — наш движок хуков для Desktop, в плагинах он доступен как `extera.hooks`. Это отдельная
+реализация для Windows, а не Android-рантайм exteraHook. Через один и тот же движок работают:
 
-## Targets and ownership
+- цели, которые объявил клиент (отправка сообщения, меню, секции профиля);
+- цели, которые объявил сам плагин;
+- функции клиента на уровне машинного кода: объявленные в C++ (`native:*`) и найденные автоматически по
+  индексу символов.
 
-`extera.hooks.targets()` lists TargetInfo(name, origin, repeatable, description).
-`target(name)` resolves an available target or raises UnknownTargetError. Native targets are advertised
-by the running C++ bridge, not guessed from Java/C++ class names. Core target names cannot be shadowed.
+Java reflection, DEX и Android View здесь нет. Код LSPlant, ShadowHook и Android-рантайма в клиент не
+входит.
 
-`define(name, original, repeatable=False, description="")` creates a plugin-owned callable target.
-Use returned `Target.call(*args)` to enter the engine. Calling the original Python function directly
-is not intercepted. Closing/unloading the definition invalidates that target generation; re-registering
-the same name cannot redirect an old Target or its hooks. Closing a definition removes all hooks on
-that generation, including hooks owned by other plugins. Other plugins may hook a published target.
-Call arguments and rollback results must support deepcopy. Native transport additionally requires JSON values.
-
-## Installing hooks
+## Быстрый пример
 
 ```python
 import extera
 
 target = extera.hooks.define("my_plugin.format", lambda text: text.strip())
+
 before = extera.hooks.hook(target).priority(100).before(
     lambda call: call.args.__setitem__(0, call.args[0].upper()))
 after = extera.hooks.hook(target).after(
     lambda call: call.set_result("[" + call.result + "]"))
+
 assert target.call(" hello ") == "[HELLO]"
+
 before.unhook()
 after.close()
 ```
 
-Builders accept a Target or its name. Each supports priority(int), error_policy(ISOLATE/PROPAGATE),
-before(callback), after(callback), replace(callback), intercept(callback).
-Returned HookHandle has target, priority, active, unhook/close/cancel and context-manager support.
-Hooks belong to the registering plugin lifecycle. At most 64 hooks per target. Higher priorities enter
-first; ties follow registration order. After callbacks unwind in reverse nesting order. A newly added
-hook is not inserted into a call already in progress; a removed hook not yet entered is skipped.
-Callbacks run in the hook owner's plugin context, and the original in its provider context.
+## Цели и владение
 
-Before receives Call(target, args, account) with a mutable args list; use return_early(value) or
-throw_early(exception) to skip the remaining chain. After receives result/throwable; set_result clears
-an error, set_throwable replaces the outcome with an error. Replace returns the replacement result.
-Native target account is a Desktop slot, plugin-defined calls have account=None unless accessed via
-other account-aware APIs; account context is preserved independently.
+- `extera.hooks.targets()` возвращает список `TargetInfo(name, origin, repeatable, description)`.
+- `extera.hooks.target(name)` находит доступную цель или бросает `UnknownTargetError`. Нативные цели
+  объявляет работающий C++-мост, имена не угадываются по классам. Имена встроенных целей перекрыть нельзя.
+- `define(name, original, repeatable=False, description="")` создаёт цель, которой владеет плагин. Чтобы
+  вызов прошёл через хуки, вызывайте `Target.call(*args)`: прямой вызов исходной Python-функции не
+  перехватывается.
 
-An interceptor receives Chain:
+Когда определение закрыто или плагин выгружен, это поколение цели становится недействительным. Повторная
+регистрация того же имени не перенаправляет старый `Target` и его хуки. Закрытие определения снимает все
+хуки этого поколения, в том числе хуки других плагинов: другие плагины могут хукать опубликованную цель.
+Аргументы вызова и результаты отката должны поддерживать `deepcopy`, а для нативных целей — ещё и JSON.
 
-- proceed() continues with the same argument snapshot.
-- proceed(*args), or proceed_with(sequence), continues with changed arguments. Use proceed_with([])
-  to explicitly pass zero arguments to a previously nonempty call.
-- original()/original(*args)/original_with(sequence) bypass remaining hooks.
-- invoke_original(*args) does the same for the current active interceptor; explicit arguments required
-  (zero arguments means an empty argument list).
-- throw_to_caller(Exception) deliberately propagates an exception through the chain.
+## Установка хуков
 
-A nonrepeatable target allows at most one original invocation per frame, including original bypasses.
-`define(..., repeatable=True)` permits repeated proceed/original for a known repeatable callable.
-Chain objects expire when the synchronous call returns and reject execution from a different thread.
-They cannot be kept for asynchronous continuation. Callbacks/original side effects cannot be rolled back.
+Билдер принимает `Target` или его имя. Методы: `priority(int)`, `error_policy(ISOLATE | PROPAGATE)`,
+`before(callback)`, `after(callback)`, `replace(callback)`, `intercept(callback)`.
 
-## Error behavior
+Возвращённый `HookHandle` имеет `target`, `priority`, `active`, `unhook`, `close`, `cancel` и работает
+как контекстный менеджер. Хуком владеет lifecycle плагина, который его поставил.
 
-Default ISOLATE: a failed hook before proceed is logged and bypassed with the unmodified argument
-snapshot. A failed hook after proceed reuses the saved last result/error; it never automatically
-executes the original again. Mutations to rollback argument/result copies are discarded. Original
-exceptions are not mistaken for interceptor failures and are not retried. After hooks can recover an
-original error with set_result. PROPAGATE lets an interceptor error leave a plugin-defined Target.call.
-Only ordinary Exception is isolated, not SystemExit/KeyboardInterrupt. This is trusted in-process Python.
+- Не больше 64 хуков на цель.
+- Хуки с бо́льшим приоритетом входят первыми, при равенстве — в порядке установки. `after` разворачиваются
+  в обратном порядке.
+- Новый хук не попадает в уже идущий вызов. Снятый хук, до которого вызов ещё не дошёл, пропускается.
+- Колбэки выполняются в контексте плагина-владельца хука, оригинал — в контексте поставщика цели.
 
-## Native target: messages.prepare_send
+`before` получает `Call(target, args, account)` с изменяемым списком `args`. `return_early(value)` или
+`throw_early(exception)` пропускают оставшуюся цепочку. `after` получает `result` или `throwable`:
+`set_result` убирает ошибку, `set_throwable` заменяет результат ошибкой. `replace` возвращает результат
+вместо оригинала. У нативных целей `account` — слот аккаунта Desktop; у целей плагина `account=None`.
 
-The native registry now describes four real entry points. Targets share RunNativeHook and the
-production C++ argument/result validators from plugins_hook_contracts.h. Names, metadata and lookup
-come from one declarative definition table. No per-plugin C++ case is needed to hook an existing target.
-Additional entry points still require host integration; this is not arbitrary compiled-method hooking.
+### Interceptor
 
-| Target | Input | Output |
+`intercept` получает `Chain`:
+
+- `proceed()` продолжает цепочку с тем же снимком аргументов;
+- `proceed(*args)` или `proceed_with(sequence)` продолжает с новыми аргументами. `proceed_with([])` явно
+  передаёт пустой список аргументов;
+- `original()`, `original(*args)`, `original_with(sequence)` вызывают оригинал в обход оставшихся хуков;
+- `invoke_original(*args)` делает то же для текущего interceptor; аргументы нужно передать явно;
+- `throw_to_caller(Exception)` намеренно пробрасывает исключение через цепочку.
+
+```python
+def cache(chain):
+    key = chain.args[0]
+    if key in saved:
+        return saved[key]
+    saved[key] = chain.proceed()
+    return saved[key]
+
+extera.hooks.hook("my_plugin.lookup").intercept(cache)
+```
+
+Неповторяемая цель допускает не больше одного вызова оригинала за кадр, включая обходные вызовы.
+`define(..., repeatable=True)` разрешает повторные `proceed` и `original`. Объект `Chain` истекает, когда
+синхронный вызов завершился, и отклоняет вызов из другого потока: сохранить его на потом нельзя. Побочные
+эффекты колбэков и оригинала не откатываются.
+
+## Ошибки
+
+По умолчанию действует `ISOLATE`:
+
+- хук, упавший до `proceed`, записывается в лог и обходится с исходным снимком аргументов;
+- хук, упавший после `proceed`, получает сохранённый последний результат или ошибку, оригинал повторно
+  не вызывается;
+- изменения копий аргументов и результата отбрасываются;
+- исключение самого оригинала не путается с ошибкой хука и не повторяется. `after` может восстановиться
+  после него через `set_result`.
+
+`PROPAGATE` позволяет ошибке interceptor выйти из `Target.call` цели плагина. Изолируются только обычные
+`Exception`, но не `SystemExit` и `KeyboardInterrupt`.
+
+## Цели клиента
+
+Все четыре цели вызываются синхронно в UI-потоке и не допускают повторного вызова оригинала. Если цель
+никто не хукает, клиент вызывает оригинал напрямую, не заходя в Python.
+
+| Цель | Вход | Результат |
 | --- | --- | --- |
-| messages.prepare_send | Editable text in params; routing read-only | send_outcome |
-| ui.compose.actions | Read-only draft-menu context | action_list |
-| ui.profile.sections | Read-only profile context | profile_sections |
-| ui.menu.actions | Read-only plugin-menu context | action_list |
+| `messages.prepare_send` | Текст можно менять, адресат только для чтения | `send_outcome` |
+| `ui.compose.actions` | Контекст меню черновика, только чтение | `action_list` |
+| `ui.profile.sections` | Контекст профиля, только чтение | `profile_sections` |
+| `ui.menu.actions` | Контекст меню плагинов, только чтение | `action_list` |
 
-Native TargetInfo includes signature, result, thread, version and editable_arguments. All four native
-targets run synchronously on the UI thread and do not allow repeated original calls. Native interest
-publication is updated on install/unhook/unload: if no plugin hooks a target, the host calls its original
-directly without entering the additional Python hook-chain dispatcher. No registry mutex is held while
-executing the original/provider callbacks. diagnostics() reports target/owner/priority metadata only.
+`TargetInfo` нативных целей дополнительно содержит signature, result, thread, version и
+editable_arguments. `extera.hooks.diagnostics()` показывает только цели, владельцев и приоритеты.
 
-The section below describes the send target specifically.
+### messages.prepare_send
 
-Actual call path:
+Путь вызова: `ApiWrap::sendMessage → Engine::dispatchOnSendMessage → цепочка хуков → старые хуки отправки
+→ результат`.
 
-`ApiWrap::sendMessage -> Engine::dispatchOnSendMessage -> hook chain -> legacy send hooks -> outcome`
+Единственный аргумент — JSON-объект с `text` и `peer_id` (нативный ID строкой). Аккаунт берётся из
+отправляющей сессии. Оригинал выполняет обработку старыми хуками отправки, а не саму сетевую отправку.
+Результат: `{"strategy": "continue", "text": "..."}` или `{"strategy": "cancel"}`.
 
-One positional argument: JSON object with text and peer_id (native ID string). Account comes from the
-sending session and is available as Call.account/Chain.account and the normal account_scope.
-The original executes the existing legacy send-plugin pipeline, not the network send itself.
-Result is `{strategy: "continue", text: "..."}` or `{strategy: "cancel"}`.
-Before/intercept may change text; routing to a different peer is rejected at the native original boundary.
-Cancel skips sending. Native after means after preparation/legacy hooks, not server acknowledgment.
-Existing legacy MODIFY_FINAL still ends the legacy loop; outer native interceptors can process its result.
+```python
+import extera
 
-The original token is valid only on the UI thread during this native call and is consumed once.
-C++ validates arguments/results, enforces nonrepeatability, and removes the token before leaving.
-An invalid result or uncaught Python error cannot cross the void native send boundary: it falls back
-to the saved original outcome if called, otherwise runs the original once with initial arguments.
-Thus PROPAGATE reaches the native boundary but does not throw a Python exception into C++ or execute
-legacy side effects twice. Valid explicit cancel is honored. Text result limit: 32768 UTF-16 units;
-original JSON argument payload limit: 1 MiB. This target does not expose media captions or native text tags.
+def strip_prefix(chain):
+    params = dict(chain.args[0])
+    if params["text"].startswith(".up "):
+        params["text"] = params["text"][4:]
+        outcome = chain.proceed(params)
+        if outcome.get("strategy") == "continue":
+            outcome = {**outcome, "text": outcome["text"].upper()}
+        return outcome
+    return chain.proceed()
 
-## Not implemented
+extera.hooks.hook("messages.prepare_send").intercept(strip_prefix)
+```
 
-No arbitrary C++ method lookup in the client (only host-declared native methods), Java reflection/Xposed object compatibility,
-constructor hooks, receiver replacement, field/instruction partial hooks, JIT deoptimization or DEX runtime.
-hook_utils Java reflection, hook_all_methods and hook_all_constructors remain unavailable. BasePlugin.hook_method
-now accepts Desktop Target objects or registered names, with before/after callbacks or Python MethodHook;
-Android-style MethodHook subclasses (before_hooked_method/after_hooked_method with MethodHookParam) and
-MethodReplacement.replace_hooked_method are accepted since SDK 1.11; Java XC_MethodHook objects and Java filters are not. No ghost mode or deleted-message retention is added.
+- `before` и `intercept` могут менять текст; смена адресата отклоняется на границе оригинала.
+- `cancel` отменяет отправку. «После» здесь значит после подготовки, а не после подтверждения сервера.
+- Неверный результат или непойманная ошибка Python не попадают в C++: клиент использует сохранённый
+  результат оригинала, а если оригинал не вызывался, выполняет его один раз с исходными аргументами.
+- Лимит текста — 32768 единиц UTF-16, JSON-аргумента — 1 МиБ. Подписи к медиа и теги форматирования
+  этой целью не передаются.
 
-## Testing
+### Меню и секции профиля
 
-`test_plugin/test_extera_hooks.py` covers priority order, early returns/replacement, isolation,
-propagated/deliberate errors, original-error recovery, repeated-original prevention, exact target generations,
-recursion, unloading, cross-thread/expired chains, native account context, and an installable demo.
+Это пункты меню и секции профиля, которые добавляют плагины, а не все стандартные пункты Telegram.
+Контекст только для чтения: смена собеседника, аккаунта, черновика или маршрута отклоняется.
 
-Install `test_plugin/extera_hook_engine_demo.plugin` and open Hook Engine Demo from the main menu:
-the pure target should display [DEMO]. To manually test the actual C++ path, close the window and send
-`.hookdemo hello` to Saved Messages yourself: native interceptor strips the prefix, calls existing
-send plugins, and uppercases the resulting text. No message is sent by loading/opening the demo.
-Offline tests use a recording bridge and send no Telegram messages. Actual native delivery remains
-pending manual verification. Disabling/unloading the demo removes its hooks/definition automatically.
+Вызовите `proceed()`, чтобы получить исходные строки, затем переименуйте, переставьте или уберите их,
+сохранив токены колбэков. Поддельные токены, которых не было в исходном результате, клиент отклоняет.
+Пустой список до `proceed` допустим. Новые действия добавляйте через `compose.register` или
+`MenuItemData`.
 
-## UI result contracts (SDK 1.10)
+```python
+def rename(call):
+    for row in call.result:
+        if row["text"] == "Мой пункт":
+            row["text"] += " [hooked]"
 
-These are the existing **plugin-supplied** menu actions and profile sections; they do not expose all
-standard Telegram menu items or arbitrary QWidget internals. The context passed into UI originals is
-read-only: changing peer, account, draft, lease or message routing is rejected. Native input/output
-serialization limit: 1 MiB. Action labels are strings <=1024 UTF-16 units; callback tokens <=256.
-Compose results have at most 64 actions, menu results at most 1000.
+extera.hooks.hook("ui.menu.actions").after(rename)
+```
 
-Call proceed() to obtain original rows, then rename/reorder/remove them while retaining callback tokens.
-The C++ contract rejects forged tokens not present in the original result. Returning an empty list before
-proceed is allowed (original/provider conditions are skipped). New actions belong in compose.register or
-MenuItemData, not fabricated callback tokens.
+Результат профиля — `{view, sections}`. Идентификатор `view` после `proceed` менять нельзя. Не больше
+32 секций и 32 строк в секции. Чтобы скрыть всё без `proceed`, верните `{"view": "", "sections": []}`.
+Открытым профилям может понадобиться `profiles.refresh()` или повторное открытие.
 
-Profile results are {view, sections}. The original view identifier is read-only after proceed, preventing
-orphaned callback registrations. Preserve it while changing titles/labels/values or removing/reordering
-sections. At most 32 sections and 32 rows per section; nonempty callback tokens must come from the same
-original view. Early hiding without proceed uses {view:"", sections:[]}. Create new functional sections
-through profiles.register. Existing visible profiles may need profiles.refresh() or reopening.
+Лимиты: сериализация 1 МиБ, подписи действий до 1024 единиц UTF-16, токены до 256. Действий в меню
+поля ввода не больше 64, в остальных меню — не больше 1000.
 
-## Paired method adapter
+## Парный хук и MethodHook
 
-`hooks.hook(target).method(before=..., after=...)` installs a paired hook: its after callback runs even
-when its own before returned early. With ISOLATE, a failed before restores its argument snapshot and
-continues; a failed after restores the previous result/error without invoking an early-skipped original.
-PROPAGATE opts into propagation up to the native boundary. Original errors may be recovered with set_result.
+`hooks.hook(target).method(before=..., after=...)` ставит парный хук: его `after` выполняется, даже если
+его же `before` вернул результат досрочно. При `ISOLATE` упавший `before` восстанавливает снимок
+аргументов, упавший `after` — предыдущий результат или ошибку.
 
-`BasePlugin.hook_method(target_or_name, MethodHook(before=..., after=...), priority=50)` delegates to this
-paired hook. Explicit before=/after= keywords are supported as well. `unhook_method(handle)` accepts the
-returned Desktop HookHandle. Java filters, class lookup and constructor targets do not become supported.
+`BasePlugin.hook_method` принимает цель Desktop или её имя и `MethodHook`, а также явные `before=` и
+`after=`. Подклассы `MethodHook` в стиле Android (`before_hooked_method`, `after_hooked_method` с
+`MethodHookParam`) и `MethodReplacement.replace_hooked_method` поддерживаются с SDK 1.11.
+`unhook_method(handle)` снимает хук.
 
-## Native validator test and UI demo
+## Функции клиента в машинном коде (SDK 1.11)
 
-The standalone C++ test `server/native_test/hook_contracts.cpp` includes the same production contract
-header as the client. It checks routing/readonly arguments, schema types, early-empty results, view/token
-identity and size limits without launching Telegram. In the published client repo it is tests/native/.
-
-Install `test_plugin/extera_native_hooks_demo.plugin` (requires SDK 1.10), then look for [hooked] in
-its main-menu entry, its draft context-menu action and its profile section. The demo opens an inspector
-of actual native target contracts and checks the paired method adapter with a pure [DEMO] result.
-It sends no message and does not edit drafts. Real UI rendering/click routing needs manual validation.
-
-## Native methods: exteraHook C++ machine-code hooks (SDK 1.11)
-
-C++ functions declared by the host become targets `native:<name>`. A hook installs a real Detours
-redirection of the function's machine code; the last unhook removes it. All plugins share one chain
-per function, ordered exactly like Android exteraHook (priority descending, then installation order).
+Функции C++, объявленные клиентом, становятся целями `native:<имя>`. Хук ставит настоящее перенаправление
+машинного кода функции через Detours, последний снятый хук его убирает. Все плагины делят одну цепочку на
+функцию, в том же порядке, что и Android exteraHook: по убыванию приоритета, затем по порядку установки.
 
 ```python
 import extera
 from base_plugin import BasePlugin, MethodHook
 
 class Label(MethodHook):
-    def before_hooked_method(self, param):      # Android-style param
+    def before_hooked_method(self, param):
         param.args[0] = param.args[0] + " (patched)"
+
     def after_hooked_method(self, param):
         param.setResult(param.getResult() + "!")
 
 class Demo(BasePlugin):
     def on_plugin_load(self):
-        for method in extera.native.methods("*"):   # what the host declared
+        for method in extera.native.methods("*"):
             print(method.hook_name, method.signature, method.thread)
         self.hook_method(extera.native.find_method("settings.extera_header_version"), Label())
-        # equivalent: extera.hooks.hook("native:settings.extera_header_version").before(...)
 ```
 
-What the engine finds itself vs. what the client developer declares:
+Объявлено в этой сборке: `settings.extera_header_version` → `Settings::ExteraHeaderVersionText(const
+QString&) -> QString`, строка версии под «exteraGram Desktop» в Settings → exteraGram.
 
-- In the client every native method must be **declared in C++** (`plugins/plugins_native_hooks.cpp`,
-  `HostTargets::declare`). The compiler checks the real function type and generates the thunk; the developer
-  attests that the function runs only on the UI thread. Supported types: see tools/exterahook_cpp/README.md.
-- Automatic discovery by name/type from the PDB exists in the engine and is tested in isolation, but is not
-  enabled in the client: the Debug client's FASTLINK PDB makes in-process DbgHelp discovery take minutes and
-  about a gigabyte. A separate build-time index is required first.
+Отличия от Android, сделанные намеренно:
 
-Declared in this build: `settings.extera_header_version` → `Settings::ExteraHeaderVersionText(const QString&)
--> QString`, the version label under "exteraGram Desktop" in Settings > exteraGram.
+- нативный оригинал вызывается не больше одного раза за вызов (`RepeatedOriginalError`, клиент берёт
+  первый результат);
+- исключения не попадают в C++: клиент использует результат оригинала или выполняет его ровно один раз;
+- хуки срабатывают только в UI-потоке, вызовы из других потоков идут напрямую в оригинал;
+- функция, снятая во время выполнения, отсоединяется после возврата из неё;
+- `thisObject` у свободных функций — `None`.
 
-Semantics that intentionally differ from Android: the native original is single-use per invocation
-(`RepeatedOriginalError`, host reuses the first result); exceptions never propagate into C++ (the host uses
-the original's result or runs it exactly once); hooks only run on the UI thread (other threads bypass them);
-installation is accepted only on the UI thread; a function removed while it executes is detached after it
-returns (Qt timer `collect()`). `thisObject` is `None` for free functions.
+## Автоматический поиск: индекс символов
 
-Validation: `tools/exterahook_cpp` CTest (11 tests). `client_loader_test` runs the demo plugin through the client's own
-dynamic CPython loader and thunks with the bundled Python 3.11.9, calling the target from C++ without the GIL.
-`sdk_native_test` runs 18 scenarios through
-real Detours patches, the same bridge functions as the client and the production SDK with
-`BasePlugin._invoke_plugin_load/unload`. The Android mapping with sources is in docs/exterahook-analysis.md.
-
-## Automatic discovery: the symbol index (SDK 1.11)
-
-Functions no one declared are found automatically. After every client link a separate process,
-`symbol_indexer`, reads the PDB public symbols and writes `exteraGram.exe.exterahook-index` next to
-the EXE: the CodeView build identity plus, for every function whose MSVC decoration the engine
-parses, its public name, RVA and decorated name. The client never loads DbgHelp. It reads the file
-on first use (0.08 s for 354 666 entries) and refuses it unless the identity equals its own module.
+Функции, которые никто не объявлял, находятся автоматически. Клиент поставляется с файлом индекса
+`exteraGram.exe.exterahook-index`: если его нет рядом с EXE, он скачивается при первом использовании.
+В индексе — идентификатор сборки и для каждой поддерживаемой функции её имя, адрес и декорированное имя.
+Клиент читает файл при первом обращении (около 0,1 с) и отказывается от него, если идентификатор сборки
+не совпадает.
 
 ```python
 from extera import native, hooks
-print(native.index_status())                       # "ok (354666 functions)"
+
+print(native.index_status())                       # "ok (105719 functions)"
 for m in native.methods("Data::Session::pinnedChatsLimit*"):
     print(m.hook_name, m.signature, m.supported, m.reason)
-limit = native.find_method("Data::Session::pinnedChatsLimit", "int(const this,gsl::not_null<Data::Forum*>)")
+
+limit = native.find_method("Data::Session::pinnedChatsLimit",
+                           "int(const this,gsl::not_null<Data::Forum*>)")
 hooks.hook(limit).after(lambda call: call.set_result(call.result * 2))
 ```
 
-- Names are qualified C++ names; characters outside `[A-Za-z0-9_.:-]` become `_`; overloads get
-  `/1`, `/2`... (stable for a given build). `find_method(name, signature)` selects an overload.
-- Values: integers, bool, enums, float/double as Python numbers (range-checked); QString/QByteArray
-  (by value, `const&`, `&&`) as str/bytes, including results returned through the hidden buffer.
-  `const QString&`/`const QByteArray&` results are read as str/bytes (observable, not replaceable).
-  `this`, pointers, references and `gsl::not_null<T*>` are object handles (`extera.native.Opaque`,
-  typed like `"Data::Session*"`); other classes by value are opaque. Handles cannot be forged or
-  reordered and expire with their hook invocation (`Opaque.alive`).
-  For member functions the receiver is the first argument (`MethodHookParam.thisObject`).
-- Interception uses register-level thunks (`raw_patch.h`): every x64 argument is one 8-byte slot.
-  Up to 8 slots including `this` and the hidden result pointer.
-- Not installable (listed with a reason): function templates, constructors/destructors/operators,
-  variadic functions, results of unknown class type (their return ABI is not in the decoration),
-  the host's own engine/bridge/allocator code (`extera::`, `Plugins::`, `std::`, `operator new/delete`,
-  Detours), and functions whose code the linker folded with another symbol (`/OPT:ICF`, typical in
-  Release: a patch would affect all of them).
+```python
+from extera import hooks, native
 
-### Call contract and thread safety (SDK 1.12)
+online = native.find_method("Data::OnlineText")      # «в сети» / «был недавно» под именем
+hooks.hook(online).after(lambda call: call.set_result(call.result + " · exteraHook"))
+```
 
-SDK 1.11 allowed index hooks only in a fixed list of namespaces assumed to run on the UI thread.
-SDK 1.12 replaces that guess with a checked contract:
+- Имена — полные имена C++; символы вне `[A-Za-z0-9_.:-]` заменяются на `_`, перегрузки получают `/1`,
+  `/2` и т. д. (стабильно в пределах сборки). `find_method(name, signature)` выбирает перегрузку.
+- Значения: целые, bool, перечисления, float и double как числа Python (с проверкой диапазона);
+  QString и QByteArray (по значению, `const&`, `&&`) как str и bytes. Результаты `const QString&` и
+  `const QByteArray&` можно читать, но не заменять.
+- `this`, указатели, ссылки и `gsl::not_null<T*>` приходят как объекты `extera.native.Opaque` с типом
+  вроде `"Data::Session*"`. Подделать или переставить их нельзя, они истекают вместе с вызовом хука
+  (`Opaque.alive`). У методов класса получатель — первый аргумент (`MethodHookParam.thisObject`).
+- Не больше 8 слотов аргументов вместе с `this` и скрытым указателем на результат.
+- Нельзя хукать (такие функции есть в списке с причиной): шаблоны, конструкторы, деструкторы, операторы,
+  функции с переменным числом аргументов, функции, возвращающие неизвестный класс по значению, код самого
+  движка и моста (`extera::`, `Plugins::`, `std::`, `operator new/delete`, Detours) и функции, код которых
+  линкер объединил с другой функцией (в Release такой патч задел бы их все).
 
-- Installation and removal are written while every other thread of the process is suspended, and
-  only if none of them executes the bytes being rewritten, the trampoline being freed or the entry
-  of the thunk being retired; otherwise the attempt is refused (`PatchBusyError`) and retried. Before
-  suspending, the engine takes the allocator locks (process heap, and the debug CRT heap lock in
-  Debug), so no suspended thread can own a lock the commit needs.
-- Hooks run only for calls made on the UI thread that installed them (thread `"ui-calls"` in the
-  method rows). The same function called on another thread goes straight to the original; each
-  patch counts intercepted and passed-through calls.
-- Reentrant calls (a hook calling its own function) reach the original.
-- `thread_safety_test` checks this with four threads calling the target continuously while the UI
-  thread installs and removes the patch 100 times (131 million concurrent calls, no wrong result),
-  a thread parked at the target entry (refused), the allocator locks and the suspension itself.
+### Потоки и безопасность
 
-### Type registry: fields, upcasts and members (SDK 1.12)
+- Хук ставится и снимается, пока все остальные потоки процесса приостановлены, и только если ни один из них
+  не выполняет переписываемые байты. Иначе попытка отклоняется (`PatchBusyError`) и повторяется. Перед
+  приостановкой движок захватывает блокировки аллокатора, чтобы приостановленный поток не держал нужную ему
+  блокировку.
+- Хуки срабатывают только для вызовов в UI-потоке (поток `"ui-calls"` в списке методов). Та же функция,
+  вызванная в другом потоке, идёт сразу в оригинал.
+- Рекурсивный вызов (хук вызывает свою же функцию) попадает в оригинал.
 
-The symbol indexer also writes the layout of every class the indexed functions use (receivers,
-classes behind pointers/references/smart pointers, their bases and embedded members), read from the
-PDB type records after the build: size, non-virtual bases with offsets, and data members with their
-offset and kind. It is a `#types` section at the end of the same index file, so it ships and
-updates with the index (identity-checked like the functions).
+### Поля, приведения типов и методы
+
+Индекс также содержит раскладку классов, которые используют проиндексированные функции: размер, базовые
+классы со смещениями и поля с их смещениями и типами.
 
 ```python
 def show(call):
     user = call.args[0]                       # <native UserData*>
-    print(user["firstName"], user["id"])      # fields, including inherited ones (PeerData)
-    print(user.call("name"))                  # member found in the class or a base class
-    peer = user.cast("PeerData")              # explicit upcast (downcasts are refused)
+    print(user["firstName"], user["id"])      # поля, включая унаследованные от PeerData
+    print(user.call("name"))                  # метод класса или базового класса
+    peer = user.cast("PeerData")              # явное приведение к базе (к наследнику нельзя)
     print([f["name"] for f in user.fields()])
     print(native.layout("UserData")["bases"]) # [["PeerData", 0]]
 ```
 
-- Reads: numbers, bool, enums (`b1`, `i<n>`, `u<n>`, `f4/f8`, `e<n>`), QString/QByteArray as
-  str/bytes, pointers to classes and `gsl::not_null<T*>`, `std::unique_ptr<T>` (default deleter),
-  `std::shared_ptr<T>` as handles (`None` for null), embedded objects as handles of their address.
-  Field handles live exactly as long as the handle they were read from.
-- Writes: numbers, bool and enums (range-checked) and QString/QByteArray; anything else is refused.
-- Upcasts: wherever a base class is expected (`call` arguments, receivers), a handle of a derived
-  class is accepted and its address adjusted by the base offset, including multiple inheritance.
-  Virtual bases, bit-fields, statics and arrays are left out of the layouts.
-- Cost: Release index 105 719 functions + 50 384 class layouts in about 5 minutes (the DbgHelp type
-  enumeration takes ~200 s). `/DEBUG:FASTLINK` PDBs cannot enumerate types; the indexer then looks
-  every class up by name. Tested in `index_test` (TypeScenarios: layouts, inherited fields, writes,
-  upcasts with a non-zero base offset, smart pointers, embedded objects, expiry).
+- Чтение: числа, bool, перечисления, QString и QByteArray, указатели на классы, `gsl::not_null<T*>`,
+  `std::unique_ptr<T>` и `std::shared_ptr<T>` как объекты (`None` для пустых), вложенные объекты как
+  объекты по их адресу. Объект поля живёт столько же, сколько объект, из которого он прочитан.
+- Запись: числа, bool, перечисления (с проверкой диапазона), QString и QByteArray.
+- Там, где ожидается базовый класс, принимается объект наследника, адрес сдвигается на смещение базы,
+  в том числе при множественном наследовании. Виртуальные базы, битовые поля, статические поля и массивы
+  в раскладку не входят.
+- Раскладки классов есть в индексе Release-сборки. В Debug-сборке индекс содержит только функции.
 
-### Calling native methods (SDK 1.12)
+### Вызов функций клиента
 
 ```python
 def observe(call):
-    session, folder = call.args                     # handles, valid during this hook
+    session, folder = call.args                     # объекты, действительные во время хука
     print(native.call("Data::Session::title", session, "P", 3))
 ```
 
-`extera.native.call(name, *args)` calls a function from the symbol index on the UI thread through
-compiled slot-typed signatures (`invoke.h`, the counterpart of the interception thunks): integer
-slots, the first four floating slots in XMM registers, `this` first, the hidden result pointer after
-`this` for members (first for free functions). Checked like hook values: exact integer ranges, str/
-bytes for QString/QByteArray (by-value copies are destroyed by the callee, as MSVC requires),
-object handles of the exact type for pointers/references/`gsl::not_null`. Classes by value other
-than QString/QByteArray are refused. Object results become handles of the current hook invocation,
-or, outside a hook, of the current event-loop turn. Tested in `index_test` (call scenarios).
+`extera.native.call(name, *args)` вызывает функцию из индекса в UI-потоке. Аргументы проверяются так же, как
+в хуках: точные диапазоны целых, str и bytes для QString и QByteArray, объекты ровно нужного типа для
+указателей и ссылок. Другие классы по значению не принимаются. Объекты в результате действительны до конца
+текущего вызова хука, а вне хука — до следующего прохода цикла событий.
 
-Release notes: Release links without LTO (required by the build rules), so a function can only be
-inlined into callers in its own `.cpp`; calls from other translation units always reach the patched
-body. A function fully inlined everywhere disappears from the publics and from the index. Host-declared
-targets must be `__declspec(noinline)` when they have callers in their own translation unit.
-Identical-code folding also applies to declared targets: the client refuses to install a declared
-function whose body the index marks as folded. The demo target reads a private marker so that its
-body (a plain QString copy) stays unique; before that fix it was folded in Release.
-Measured on the Release client of 2026-11-30: 103 856 functions, 30 227 folded and refused, 31.6 s.
+### Release-сборка
 
-`index_query <exe> <pattern>` (tools/exterahook_cpp) browses an index offline.
+Release собирается без LTO, поэтому функцию можно встроить только в вызовы из её же `.cpp`: вызовы из
+других файлов всегда попадают в перехваченное тело. Функция, встроенная везде, исчезает из индекса.
+Объявленные клиентом цели помечены `__declspec(noinline)`, а функции, которые линкер объединил с другими,
+клиент не перехватывает.
+
+## Чего нет
+
+Нет Java reflection и совместимости с объектами Xposed, хуков конструкторов, замены получателя, хуков
+полей и отдельных инструкций, деоптимизации JIT и DEX-рантайма. `hook_utils` с Java reflection,
+`hook_all_methods` и `hook_all_constructors` недоступны; Java `XC_MethodHook` и Java-фильтры не
+поддерживаются. Режима призрака и сохранения удалённых сообщений нет.

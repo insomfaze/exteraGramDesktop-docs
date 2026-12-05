@@ -63,25 +63,22 @@ obj = memory.object(raw, "Data::Session*")       # и обратно: handle д�
 
 ## Пример
 
-`test_plugin/memory_demo/` (пакет `test_plugin/memory_demo.plugin`) работает только на чтение. Он показывает:
-- модуль клиента и его PE-заголовок;
-- защиту первой страницы кода;
-- поиск по шаблону;
-- первые байты `Data::OnlineText`, найденного по индексу символов.
+Только чтение: модуль клиента, PE-заголовок, защита страницы кода, поиск по шаблону и функция из индекса
+символов.
 
-## Тесты
+```python
+from extera import memory
 
-`memory_test` (CTest движка) прогоняет настоящий модуль SDK `extera.memory` через рабочие
-точки входа по реальной памяти процесса. 61 проверка в сценариях:
-- отказ без согласия;
-- чтение `.rdata`, кода и UTF-16;
-- строка, упирающаяся в no-access страницу;
-- ошибки на no-access, guard, reserved и никогда не отображённых страницах;
-- запрет записи в код и read-only данные;
-- атомарность 20 000 записей u64 под конкурентным чтением: ноль разорванных значений;
-- регионы и модули;
-- шаблоны с пропусками и диапазонами;
-- символы из индекса;
-- перевод адреса в handle и обратно, истечение handle.
+client = memory.main_module()
+pe = memory.read_u32(client.base + 0x3C)
+print(client.name, hex(client.base), memory.read(client.base + pe, 4))   # b"PE\x00\x00"
+print(memory.query(client.base + 0x1000).protect)                       # защита первой страницы кода
+print(len(memory.find("4D 5A 90 00", limit=4)))                          # поиск по шаблону
 
-Guard-страница после теста остаётся взведённой.
+online = memory.symbol("Data::OnlineText")
+if online is not None:
+    print(memory.read(online, 8).hex(" "))
+```
+
+Первое обращение бросает `PermissionError`, пока пользователь не разрешит доступ. После согласия клиент
+перезапускает плагин.

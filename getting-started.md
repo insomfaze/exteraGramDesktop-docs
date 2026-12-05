@@ -69,8 +69,6 @@ python -m zipfile -c my_plugin.plugin main.py metainfo.json
 Обычный Android `.plugin` является Python-текстом, а не ZIP: его сначала нужно адаптировать и упаковать.
 Копирование или переименование файла не переносит Java-зависимости.
 
-Готовый пример: `coin_flip_desktop.plugin`; исходники — `test_plugin/coin_flip`.
-Оригинальный `coin_flip.plugin` сохранён отдельно.
 
 ## Обновление
 

@@ -3,11 +3,11 @@ title: "extera.text"
 nav_order: 12
 ---
 
-# Inline decorations in message text (extera.text, SDK 1.12)
+# Встроенные объекты в тексте сообщений (extera.text, SDK 1.12)
 
-A plugin can show native objects inside message text without changing the text: a color square
-before a HEX code, for example. The message on the server and in the local database stays as it
-was; copying, quoting, forwarding and searching see the original text.
+Плагин может показывать нативные объекты прямо в тексте сообщения, не меняя сам текст. Например, квадратик
+цвета перед HEX-кодом. Сообщение на сервере и в локальной базе остаётся прежним: копирование, цитирование,
+пересылка и поиск видят исходный текст.
 
 ```python
 import re
@@ -21,48 +21,36 @@ def colors(message):
 extera.text.decorate("my_plugin.colors", colors)
 ```
 
+С версии 1.0.10 предпросмотр HEX встроен в клиент (Settings → exteraGram → Chats → HEX Color Preview).
+Если плагин рисует образец на том же месте, второй не добавляется.
+
 ## API
 
-- `extera.text.decorate(name, decorator, *, priority=0) -> Registration`: `decorator(text)` returns
-  decorations for one message text. Names are unique; the registration ends with `close()` or when
-  the plugin unloads, and loaded messages are laid out again without it.
-- `extera.text.Swatch(position, color, shape="rounded", border=True)`: a color square drawn before
-  `position` (index into the Python string, code points). `color`: `#RGB`, `#RGBA`, `#RRGGBB`,
-  `#RRGGBBAA` (with or without `#`) or `0xRRGGBB`; translucent colors are drawn on a checkerboard.
-  `shape`: `"rounded"`, `"circle"`, `"square"`. `border` draws a thin outline in the text color.
-- `extera.text.refresh()`: lays loaded messages out again, e.g. after the plugin's settings changed
-  (decorators should be pure functions of the text and the plugin's settings).
+- `extera.text.decorate(name, decorator, *, priority=0) -> Registration` — `decorator(text)` возвращает
+  объекты для текста одного сообщения. Имена уникальны. Регистрация заканчивается вызовом `close()`
+  или выгрузкой плагина, после чего загруженные сообщения раскладываются заново уже без неё.
+- `extera.text.Swatch(position, color, shape="rounded", border=True)` — квадратик цвета перед позицией
+  `position` (индекс в строке Python, в кодовых точках).
+  - `color`: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA` (с `#` или без) или `0xRRGGBB`. Полупрозрачные
+    цвета рисуются поверх шахматки.
+  - `shape`: `"rounded"`, `"circle"` или `"square"`.
+  - `border` рисует тонкую обводку цветом текста.
+- `extera.text.refresh()` раскладывает загруженные сообщения заново, например после изменения настроек
+  плагина. Поэтому декоратор должен зависеть только от текста и настроек плагина.
 - `extera.text.parse_color(value) -> "#rrggbbaa"`.
 
-Decorators run on the UI thread for every message laid out, so keep them fast. A decorator that
-raises or returns something other than decorations is skipped for that message (logged). At most
-256 decorations per text. A decoration strictly inside a link, mention, hashtag, cashtag, command,
-e-mail, phone, bank card, date or custom emoji is dropped; at an entity boundary it is allowed.
+Декораторы вызываются в UI-потоке для каждого раскладываемого сообщения, так что они должны работать
+быстро. Если декоратор бросил исключение или вернул не то, его результат для этого сообщения пропускается
+(с записью в лог). Не больше 256 объектов на текст. Объект строго внутри ссылки, упоминания, хэштега,
+кэштега, команды, e-mail, телефона, номера карты, даты или кастомного эмодзи отбрасывается; на границе
+такой сущности он допустим.
 
-## How it works
+## Как это работает
 
-The client inserts one placeholder character (U+FFFC) per decoration into the displayed copy of
-the text, covered by a custom emoji entity whose object is a native swatch. The swatch reports
-`CustomEmojiSemantics::decorative` (an addition to lib_ui's text engine):
+В отображаемую копию текста клиент вставляет по одному служебному символу (U+FFFC) на каждый объект и
+накрывает его сущностью кастомного эмодзи, которую рисует нативный объект. Для движка текста такой объект
+помечен как декоративный:
 
-- the text engine lays it out, wraps lines around it and hit-tests it like a glyph of one emoji
-  width;
-- the block parser records it as an *added modification*, so selections map back to positions in
-  the source text (quote replies, search highlights);
-- copy, quote and export (`toTextForMimeData`, `toString`, `toTextWithEntities`) skip it entirely.
-
-Code: `Telegram/lib_ui/ui/text/{text_custom_emoji.h,text_block_parser.cpp,text.cpp}` (the
-`decorative` flag), `exteragram/exteragram_text_decorations.*` (insertion, entity offsets, swatch),
-`plugins/plugins_text_decorations.*` (Python decorators, refresh), and the call in
-`HistoryView::Element::setTextWithLinks`.
-
-## Tests
-
-- `test_plugin/test_extera_text.py` — SDK and the HEX Color Preview finder (11 tests).
-- `exteragram_text_decorations_test` — the real lib_ui text engine (built on request:
-  `cmake --build out --config Debug --target exteragram_text_decorations_test`): entity offsets,
-  surrogate pairs, refused positions, copy without placeholders, modifications, layout width (one
-  emoji slot per square), wrapping, hit testing (`LookupSymbol`), and the square's color in a
-  rendered image (35 checks).
-
-Demo: `test_plugin/hex_color_preview` (`hex_color_preview.plugin`).
+- движок раскладывает его, переносит строки вокруг и попадает в него мышью как в обычный эмодзи;
+- выделение пересчитывается в позиции исходного текста, поэтому работают цитаты и подсветка поиска;
+- при копировании, цитировании и экспорте объект полностью пропускается.

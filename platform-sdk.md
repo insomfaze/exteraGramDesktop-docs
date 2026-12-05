@@ -3,30 +3,31 @@ title: "Platform SDK"
 nav_order: 9
 ---
 
-# extera platform SDK: working contracts and remaining layers
+# Platform SDK: данные, наблюдатели и хранилище
 
-The SDK is a Desktop extension platform, not an Android runtime. Java classes, DEX and Android Views
-are not available. Native features are exposed through explicit capability flags. Missing operations
-must fail explicitly; no no-op API stubs should be advertised as working.
+SDK — это платформа расширений для Desktop, а не Android runtime. Классов Java, DEX и Android View здесь
+нет. Нативные возможности объявляются явными флагами `capabilities`. Операция, которой нет, должна
+явно завершаться ошибкой, а не притворяться рабочей заглушкой.
 
-## Implemented in SDK 1.7
+## Клиент и аккаунты (SDK 1.7)
 
-- `extera.client.Peer(kind, id)` distinguishes user/group/channel IDs. `native_id` is the unsigned
-  Desktop PeerId; `telegram_id` is the signed Telegram/Bot API ID. `from_native` and `from_telegram`
-  perform checked conversions. Group here means a legacy group; supergroups use channel IDs.
-- `extera.client.Client(account)` binds operations to an explicit Desktop account slot. Slots can
-  be reused after logout: obtain a fresh account list and use Telegram user IDs for persisted data.
-- `extera.client.accounts(callback)` returns the existing native account result asynchronously.
-  Callback signature is `(result, RPCError_or_None)`; result has `accounts` with account/user_id/selected.
-- Client methods: `account_info`, `me`, `contacts`, `resolve`, `peer`, `message`, `open_chat`,
-  `history`, `request`, `send_text`, `send_file`. Native/model methods require a loaded peer where
-  specified by the existing Desktop service; resolve through MTProto for unknown users.
-- `history(Peer, callback, limit=50, offset_id=0)` returns a tuple of immutable Message snapshots,
-  up to 100 per page. Paginate explicitly; no automatic full-history download or permanent cache.
-- `request(TLObject, callback)` provides the full schema-based MTProto transport, including the
-  operations not wrapped above. Telegram authorization, permissions and rate limits still apply.
-  Use the existing request cancellation API for returned request tokens; native model queries
-  return cancellation handles. `send_text/send_file` retain the existing SDK send semantics.
+- `extera.client.Peer(kind, id)` различает ID пользователей, групп и каналов. `native_id` — беззнаковый
+  PeerId Desktop, `telegram_id` — знаковый ID Telegram и Bot API. `from_native` и `from_telegram`
+  выполняют проверенное преобразование. «Группа» здесь — обычная (legacy) группа: у супергрупп ID канала.
+- `extera.client.Client(account)` привязывает операции к конкретному слоту аккаунта Desktop. После выхода
+  из аккаунта слот может достаться другому: получайте свежий список аккаунтов, а для сохранённых данных
+  используйте Telegram ID пользователя.
+- `extera.client.accounts(callback)` асинхронно возвращает список аккаунтов. Сигнатура колбэка:
+  `(result, RPCError_or_None)`; в `result.accounts` есть поля account, user_id и selected.
+- Методы `Client`: `account_info`, `me`, `contacts`, `resolve`, `peer`, `message`, `open_chat`,
+  `history`, `request`, `send_text`, `send_file`. Методы модели требуют, чтобы собеседник был уже загружен
+  в клиент; неизвестных пользователей сначала находите через MTProto.
+- `history(Peer, callback, limit=50, offset_id=0)` возвращает кортеж неизменяемых снимков `Message`,
+  до 100 за страницу. Листайте страницы явно: автоматической загрузки всей истории и постоянного кэша нет.
+- `request(TLObject, callback)` — полный MTProto-транспорт по схеме, в том числе для операций, у которых нет
+  обёрток выше. Авторизация, права и лимиты Telegram действуют как обычно. Возвращённые токены запросов
+  отменяются через обычный API отмены, запросы к модели возвращают свои handles для отмены.
+  `send_text` и `send_file` работают так же, как в остальном SDK.
 
 ```python
 import extera
@@ -36,118 +37,146 @@ peer = extera.client.Peer.from_telegram(123456789)
 model.history(peer, lambda messages, error: print(messages if not error else error), limit=50)
 ```
 
-## Update observers
+## Наблюдатели обновлений
 
-`model.observe(callback, kinds=(), peer=None)` returns a lifecycle-owned Subscription with
-active/close/cancel/context-manager support. Registration requires an active plugin lifecycle.
-Supported kinds: message.new, message.edited, message.deleted, typing, history.read, other.
-Empty kinds observes all constructors, including those not normalized. Peer filters require Peer.
+`model.observe(callback, kinds=(), peer=None)` возвращает подписку `Subscription`, которой владеет
+lifecycle плагина. У неё есть `active`, `close`, `cancel`, и её можно использовать как контекстный
+менеджер. Подписываться можно только внутри активного lifecycle плагина.
 
-Callback receives immutable Update(account, kind, constructor, peer, message, message_ids).
-`update.data` decodes an independent copy of the complete TL update for access to every schema field.
-Message fields: id, peer, sender, date (Unix seconds), text, outgoing, has_media, service.
-Sender may be unknown (short outgoing updates do not identify it). Deletions carry IDs, not old bodies;
-private/group deletion events may have no peer. A peer filter excludes these ambiguous deletions.
-Raw fields such as typing actor/action, read max_id, entities and media remain in update.data.
+Поддерживаемые `kinds`: `message.new`, `message.edited`, `message.deleted`, `typing`, `history.read`,
+`other`. Пустой `kinds` означает все конструкторы, включая те, что не разобраны в типизированный вид.
+Фильтр по собеседнику принимает `Peer`.
 
-Events are observations of live server-delivered updates at the existing bridge stage, not a promise
-that native application has completed, a durable queue, or a replay of offline history. Updates can
-also come through RPC responses; query history when completeness matters. Container/child duplicates
-of identical message/deletion TL values are suppressed for 30 seconds (512 digests per subscription).
-No message bodies are retained by the deduplication structure. Non-message events are not suppressed.
+Колбэк получает неизменяемый `Update(account, kind, constructor, peer, message, message_ids)`.
+`update.data` декодирует независимую копию полного TL-обновления, так что доступно любое поле схемы.
+Поля `Message`: id, peer, sender, date (Unix-секунды), text, outgoing, has_media, service.
 
-Callbacks run synchronously on the delivery thread (normally UI), in plugin and account context.
-Errors are isolated. Observers cannot cancel or alter native updates; request/update hooks remain
-separate explicit APIs. Closing or unloading cancels delivery not already executing. UI refreshes
-must be marshalled with extera.ui.run when called from a worker.
+- Отправитель может быть неизвестен: короткие обновления об исходящих его не содержат.
+- Удаление приносит только ID, без старого текста. У удалений в личке и группах собеседника может не быть,
+  и фильтр по собеседнику такие неоднозначные события отбрасывает.
+- Остальные поля (кто печатает и что делает, max_id прочтения, entities, медиа) лежат в `update.data`.
 
-`panel.own(subscription)` attaches any close()-capable resource to a panel's lifetime. Attaching
-it after panel closure closes it immediately. Cleanup failures do not prevent other resources closing.
+```python
+import extera
+from base_plugin import BasePlugin
 
-## Persistent documents
+class Plugin(BasePlugin):
+    def on_plugin_load(self):
+        client = extera.client.Client(account=0)
+        self.sub = client.observe(self.on_update, kinds=("message.new",))
 
-`extera.storage.Document(name, account_id=None)` captures the owning plugin lifecycle. Document names
-are simple identifiers, max 96 characters. account_id is the Telegram account user ID, never a Desktop
-slot; omit it for plugin-wide shared preferences. Files live under the app files/extera-storage folder,
-with hashed plugin-owner subdirectories and separate account directories.
+    def on_update(self, update):
+        if update.message and not update.message.outgoing:
+            self.log(f"Новое сообщение {update.message.id} от {update.message.sender}")
+```
 
-- `read(default=None)` -> Snapshot(revision, value), revision 0 for a missing document.
-- `write(value, expected_revision=None)` -> new Snapshot; ConflictError on stale expected_revision.
-- `update(transform, default=None)` reads, transforms a defensive copy and commits with a revision check.
-- JSON values only, no NaN/Infinity; limit 2 MiB including envelope. Failed validation, corruption or
-  failed replacement preserves the existing document. Temporary files are cleaned. No deletion API.
+События — это наблюдение за живыми обновлениями от сервера на этапе моста. Они не означают, что клиент
+уже применил обновление, это не надёжная очередь и не повтор истории, пропущенной офлайн. Обновления
+приходят и через ответы на RPC, поэтому если важна полнота, запрашивайте историю. Одинаковые TL-значения
+сообщений и удалений из контейнера и его дочерних обновлений подавляются в течение 30 секунд
+(512 отпечатков на подписку). Текст сообщений при этом не сохраняется. Остальные события не подавляются.
+
+Колбэки вызываются синхронно в потоке доставки (обычно UI) в контексте плагина и аккаунта. Ошибки
+изолированы. Наблюдатель не может отменить или изменить нативное обновление: для этого есть отдельные хуки
+запросов и обновлений. Закрытие подписки или выгрузка плагина отменяет доставку, которая ещё не началась.
+Интерфейс из рабочего потока обновляйте через `extera.ui.run`.
+
+`panel.own(subscription)` привязывает любой ресурс с `close()` к времени жизни панели. Если панель уже
+закрыта, ресурс закрывается сразу. Ошибка при закрытии одного ресурса не мешает закрыть остальные.
+
+## Хранилище документов
+
+`extera.storage.Document(name, account_id=None)` запоминает плагин-владельца. Имя документа — простой
+идентификатор до 96 символов. `account_id` — Telegram ID пользователя, а не слот Desktop; без него
+документ общий для плагина. Файлы лежат в папке данных приложения `files/extera-storage`, в отдельной
+подпапке для каждого плагина и аккаунта.
+
+- `read(default=None)` → `Snapshot(revision, value)`; у отсутствующего документа revision 0.
+- `write(value, expected_revision=None)` → новый `Snapshot`; при устаревшем `expected_revision` —
+  `ConflictError`.
+- `update(transform, default=None)` читает, передаёт копию в `transform` и записывает результат с проверкой
+  ревизии.
+- Только JSON-значения, без NaN и Infinity; не больше 2 МиБ вместе со служебной обёрткой. Если проверка
+  не прошла, файл повреждён или замена не удалась, прежний документ сохраняется. Временные файлы
+  убираются. Удалять документы через API нельзя.
 
 ```python
 notes = extera.storage.Document("notes", account_id=123456789)
-notes.update(lambda current: {**current, "example": "A local note"}, default={})
+notes.update(lambda current: {**current, "example": "Локальная заметка"}, default={})
 ```
 
-Use worker queues for disk operations. Atomic temp-file replacement/fsync protects the previous file;
-revision locks coordinate documents in this client process, not simultaneous writes by other processes.
-There is no encryption or cross-process locking claim. This is trusted Python, not a filesystem sandbox.
-After unload document operations fail. Corrupt files raise StorageError and are not silently reset.
+Операции с диском выполняйте в рабочих очередях. Атомарная замена через временный файл и fsync защищает
+предыдущую версию. Блокировка по ревизиям согласует записи внутри одного процесса клиента, но не между
+разными процессами. Шифрования нет, и это не песочница файловой системы: плагин — доверенный Python-код.
+После выгрузки плагина операции с документами завершаются ошибкой. Повреждённый файл вызывает
+`StorageError` и не сбрасывается молча.
 
-## Platform coverage and next layers
+## Покрытие платформы
 
-| Layer | Available | Still missing |
+| Слой | Есть | Пока нет |
 | --- | --- | --- |
-| Transport | Full TL schema, RPC, hooks, cancellation | Version negotiation for external native extensions |
-| Models | Accounts, peers, messages, paged history, raw updates, typed observations | Local live model snapshots/diffs and session-bound handles |
-| UI | Settings, menus, native dialogs/forms, profile sections, state bindings | Compose slots, client pages, toolbars, list/table/image components |
-| Rendering | Native themed widgets | Name badges, chat-list/message/profile decorators, animation resources |
-| Actions | Send/edit/files/navigation, raw RPC and guarded draft replacement (1.8) | Global draft access/change events, selection API, explicit permission metadata |
-| Runtime | Lifecycle, queues, events/services/commands, atomic JSON documents | Resource registry, metrics/inspector, compatibility manifests |
+| Транспорт | Полная TL-схема, RPC, хуки, отмена | Согласование версий для внешних нативных расширений |
+| Модели | Аккаунты, собеседники, сообщения, постраничная история, сырые и типизированные обновления | Снимки и диффы живой модели, handles, привязанные к сессии |
+| Интерфейс | Настройки, меню, нативные диалоги и формы, секции профиля, привязка к состоянию | Слоты в поле ввода, страницы клиента, тулбары, компоненты списков, таблиц и изображений |
+| Отрисовка | Нативные виджеты в теме клиента, Qt-мост, элементы в тексте сообщений | Бейджи у имени, декораторы списка чатов и профиля, анимации |
+| Действия | Отправка, редактирование, файлы, навигация, сырой RPC, защищённая замена черновика | Доступ к черновику и события его изменения, API выделения, метаданные прав |
+| Среда выполнения | Lifecycle, очереди, события, сервисы, команды, атомарные JSON-документы, Plugin Inspector, hot reload | Реестр ресурсов, манифесты совместимости |
 
-Implement the missing layers as shared extension points, not special cases for individual plugins.
-Do not claim Android binaries or every third-party plugin run unchanged. No ghost mode, deleted-message
-retention/recovery or Telegram restriction bypass is part of the platform.
+Недостающие слои будут общими точками расширения, а не частными случаями под отдельные плагины. Android-
+бинарники и сторонние плагины без изменений не запускаются. Режима призрака, сохранения и восстановления
+удалённых сообщений и обхода ограничений Telegram в платформе нет.
 
-## Validation
+## Действия в поле ввода (SDK 1.8)
 
-`test_plugin/test_extera_platform.py` checks account filters, ID conversion, update deduplication,
-unknown fields, deletion ambiguity, cleanup, history adaptation, document conflicts/corruption/failures.
-`test_plugin/extera_platform_demo.plugin` is an installable ZIP: choose an account and enable a volatile
-counter of new-message observations. Closing its window stops observing. It sends no messages.
-Actual Telegram event delivery and native appearance require manual verification after a build.
+`extera.compose.register(name, title, callback, condition=None, priority=0)` добавляет действие в
+контекстное меню поля ввода (правый клик по черновику). Возвращённой `Registration` владеет плагин,
+у неё есть `close` и `cancel`. В одно меню попадает не больше 64 регистраций, по приоритету. Имена
+уникальны. `condition` вызывается при построении меню и должна работать быстро; её ошибка скрывает только
+это действие. Действие выполняется в контексте своего плагина и аккаунта; после выгрузки или повторной
+регистрации старый пункт меню не перенаправляется в новый код.
 
-## Compose actions and draft snapshots (SDK 1.8)
+Колбэк получает неизменяемый `Context`: account (слот Desktop), peer_id (PeerId Desktop), text,
+selection_start и selection_end (смещения в UTF-16, как у QTextCursor), has_formatting. Это снимок на момент
+открытия меню, а не живая ссылка и не глобальный «текущий чат». Чтение контекста не обращается к сети.
 
-`extera.compose.register(name, title, callback, condition=None, priority=0)` adds an action to the
-native context menu of the standard history input field (right-click the draft). Returned Registration
-is plugin-owned and supports close/cancel. At most 64 registrations are considered per menu, by priority.
-Names are unique. Conditions run during menu construction and must be fast. Failure hides only that action.
-Actions run in their original plugin and account scope; unloading/re-registering cannot redirect a stale token.
+`context.replace_text(text, callback=None, discard_formatting=False)` ставит в очередь главного потока
+защищённую замену всего черновика и возвращает отменяемый `DraftEdit`. Результат приходит в колбэк как
+`(applied, reason)`, где reason — `APPLIED`, `DRAFT_CHANGED` или `EXPIRED`. Повторной попытки на другом
+черновике не бывает.
 
-The callback receives immutable Context: account (Desktop slot), peer_id (native PeerId), text,
-selection_start/end (UTF-16 QTextCursor offsets), has_formatting. This is a menu-open snapshot,
-not a live pointer and not a global current-chat singleton. Reading it does not query the network.
+- Одна замена применяется не больше одного раза и истекает через 60 секунд после открытия меню.
+  Одновременно существует не больше 256 таких замен.
+- Незавершённые действия отменяются при выгрузке плагина. Отмена не откатывает уже выполненную замену.
+- Перед заменой клиент сверяет: тот же чат, тот же ответ или топик, тот же текст с теми же тегами
+  форматирования, поле видно и доступно, и это не редактирование сообщения. Если чат или черновик другие,
+  замена отклоняется.
+- Замена меняет локальный черновик и обычную историю отмены (Ctrl+Z). Она ничего не отправляет,
+  не помечает прочитанным и не шлёт статус «печатает».
+- Новый текст — обычный, без форматирования. Если в исходном черновике было форматирование, нужен
+  `discard_formatting=True`. Лимит 32768 единиц UTF-16, а не символов Python.
+- Плагин не получает ни QWidget, ни сырых указателей.
 
-`context.replace_text(text, callback=None, discard_formatting=False)` queues a guarded whole-draft
-replacement on the main thread. Returns a cancellable DraftEdit. Completion: `(applied, reason)` where
-reason is APPLIED, DRAFT_CHANGED or EXPIRED. No implicit retry against a different draft. One lease commits
-at most once, expires 60 seconds after the menu opens; at most 256 native leases coexist. Pending actions
-are cancelled on plugin unload. Cancellation cannot undo a replacement already performed.
+```python
+import extera
 
-Native comparison checks the original history, reply/topic target, current text plus formatting tags,
-editable visible field and non-edit-message mode. A different current chat/draft rejects replacement.
-The replacement updates the local draft and normal undo history; it does not send, submit or mark read,
-and does not generate a typing action from the setter. Explicit text replacement is plain text; a snapshot
-with existing formatting requires discard_formatting=True. Limit 32768 UTF-16 units, not Python characters.
-Completion runs in plugin/account context. SDK exposes no QWidget or raw pointer to the plugin.
+def upper(context):
+    context.replace_text(context.text.upper(),
+                         callback=lambda applied, reason: None,
+                         discard_formatting=context.has_formatting)
 
-This integration covers the standard HistoryWidget and normal ComposeControls draft fields, including
-the new chat view. ComposeControls validates the original DraftKey. Scheduled mode, media captions,
-rich editor and edit-message mode are not advertised as supported.
-There is no persistent button next to the field yet, nor active-chat/draft change subscriptions or a
-client-wide draft getter. These remain shared surface API work, not a per-plugin workaround.
+extera.compose.register("upper", "В верхний регистр", upper,
+                        condition=lambda context: bool(context.text))
+```
 
-Install `test_plugin/extera_compose_demo.plugin`, enter text in a normal chat, then right-click the field:
-Plugin: uppercase draft or Plugin: edit draft with preview. Preview applies only after pressing Replace
-draft. Changing the chat or text while preview is open must produce DRAFT_CHANGED instead of overwriting it.
-Python tests exercise registration/ownership/permissions and completion; real native CAS/undo/appearance
-still require manual client validation. The plugin sends no message.
+Поддерживаются обычное поле ввода чата и поле нового вида чатов. Отложенные сообщения, подписи к медиа,
+расширенный редактор и режим редактирования сообщения не поддерживаются. Постоянной кнопки рядом с полем,
+подписки на смену чата или черновика и глобального доступа к черновику пока нет.
+
+Если пользователь сменит чат или текст до того, как замена применится, она вернёт `DRAFT_CHANGED` и ничего
+не перезапишет.
 
 ## exteraHook C++ (SDK 1.10)
 
-Generic chains now use a shared native registry with send, compose-action, profile-section and plugin-menu targets.
-See [hook-engine.md](hook-engine.md) for exact semantics, original-call limits and remaining backend gaps.
+Общие цепочки хуков используют единый нативный реестр с целями отправки, действий в поле ввода, секций
+профиля и меню плагинов. Точная семантика, ограничения вызова оригинала и оставшиеся пробелы описаны
+в [exteraHook C++](hook-engine.md).

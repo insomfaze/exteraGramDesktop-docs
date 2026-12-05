@@ -81,23 +81,31 @@ with diagnostics.measure("my_plugin", "my_plugin.expensive_step"):
 - Перезагрузка из кнопки или изнутри самого плагина (`plugin_reload`) выполняется на следующем ходе
   цикла событий, а не внутри работающего колбэка.
 
-## Демо
+## Пример
 
-`test_plugin/inspector_demo/` (пакет `test_plugin/inspector_demo.plugin`) добавляет в главное меню три пункта:
-- медленное действие (120 мс);
-- действие с намеренной ошибкой;
-- быстрое действие.
+Три действия в главном меню: медленное, с ошибкой и быстрое. После нескольких нажатий видно, как это
+отражается в инспекторе (Settings → exteraGram → Plugins → Plugin Inspector).
 
-После нескольких нажатий видно, как это отражается в инспекторе. Для hot reload поменяйте `GREETING` в установленном
-`<plugins>/inspector_demo/main.py` при включённом переключателе: плагин перезапустится и покажет новый текст.
+```python
+import time
+from base_plugin import BasePlugin, MenuItemData, MenuItemType
+from ui.bulletin import BulletinHelper
 
-## Тесты
+GREETING = "Плагин загружен"
 
-`test_plugin/test_extera_inspector.py` (12 тестов) проверяет:
-- профилирование: вложенность, ошибки с трейсбеками, медленные вызовы, служебные области, предел ошибок;
-- встраивание в `lifecycle`: имена bound callbacks и вызывающей функции SDK, запись ошибок;
-- панели инспектора: сводку, карточку, переключатель hot reload, отчёт в буфере обмена, перезагрузку,
-  отзыв доступа, сброс и отключённые действия.
+class InspectorDemo(BasePlugin):
+    def on_plugin_load(self):
+        self.add_menu_item(MenuItemData(MenuItemType.MAIN_MENU, "Медленное действие",
+                                        lambda context: time.sleep(0.12)))
+        self.add_menu_item(MenuItemData(MenuItemType.MAIN_MENU, "Действие с ошибкой",
+                                        lambda context: self.fail()))
+        self.add_menu_item(MenuItemData(MenuItemType.MAIN_MENU, "Быстрое действие",
+                                        lambda context: None))
+        BulletinHelper.show_info(GREETING)
 
-C++-часть (слежение за файлами, очистка `sys.modules`, функции моста) проверена компиляцией. В
-живом клиенте её проверяет пользователь после финальной сборки.
+    def fail(self):
+        raise RuntimeError("Намеренная ошибка")
+```
+
+Для hot reload включите переключатель в карточке плагина и поменяйте `GREETING` в установленном
+`<plugins>/<id>/main.py`: после сохранения плагин перезапустится и покажет новый текст.
