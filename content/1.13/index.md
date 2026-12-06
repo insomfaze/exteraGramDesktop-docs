@@ -1,6 +1,5 @@
 ---
 layout: home
-search: false
 hero:
   name: exteraGram Desktop
   text: Plugin API 1.13 · превью

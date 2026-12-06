@@ -1,7 +1,3 @@
----
-search: false
----
-
 # extera.widgets: нативные компоненты в интерфейсе клиента
 
 `extera.widgets` вставляет настоящие компоненты Telegram Desktop (lib_ui) в экраны клиента: главное

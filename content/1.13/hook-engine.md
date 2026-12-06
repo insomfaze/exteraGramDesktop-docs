@@ -1,7 +1,3 @@
----
-search: false
----
-
 # exteraHook C++: перехват функций клиента
 
 exteraHook C++ — наш движок хуков для Desktop, в плагинах он доступен как `extera.hooks`. Это отдельная

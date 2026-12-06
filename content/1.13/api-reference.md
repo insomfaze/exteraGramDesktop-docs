@@ -1,7 +1,3 @@
----
-search: false
----
-
 # Полный справочник Desktop SDK
 
 

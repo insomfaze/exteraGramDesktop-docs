@@ -38,6 +38,15 @@ const sidebar: DefaultTheme.Sidebar = {}
 for (const version of PREVIEWS) sidebar[prefixFor(version)] = sidebarFor(version)
 sidebar['/'] = sidebarFor(RELEASED)
 
+// One search index for all versions; results are limited to the version of the open page.
+// VitePress sends this function to the browser as source text, so it cannot use closures:
+// the preview list is baked into the body.
+const searchFilter = new Function('result', `
+  const previews = ${JSON.stringify(PREVIEWS)}
+  const versionOf = (path) => previews.find((v) => path.includes('/' + v + '/')) || ''
+  return versionOf(String(result.id)) === versionOf(window.location.pathname)
+`) as (result: { id: string }) => boolean
+
 export default defineConfig({
   lang: 'ru-RU',
   title: 'exteraGram Desktop Plugin API',
@@ -84,6 +93,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: { searchOptions: { filter: searchFilter } },
         translations: {
           button: { buttonText: 'Поиск', buttonAriaLabel: 'Поиск' },
           modal: {

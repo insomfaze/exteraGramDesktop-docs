@@ -1,7 +1,3 @@
----
-search: false
----
-
 # Namespace extera
 
 Новые API Desktop собраны в пакете `import extera`, модули в стиле Android продолжают работать.

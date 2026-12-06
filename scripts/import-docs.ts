@@ -119,7 +119,6 @@ function homePage(): string {
   const head = [
     '---',
     'layout: home',
-    ...(preview ? ['search: false'] : []),
     'hero:',
     '  name: exteraGram Desktop',
     `  text: Plugin API ${version}${version === RELEASED ? '' : ' · превью'}`,
@@ -162,19 +161,18 @@ if (existsSync(outDir)) {
 }
 mkdirSync(outDir, { recursive: true })
 
-const extra = preview ? { search: false } : {}
 writeFileSync(join(outDir, 'index.md'), homePage())
 let count = 1
 for (const slug of slugs) {
-  writeFileSync(join(outDir, `${slug}.md`), (preview ? frontMatter(extra) : '') + convert(slug))
+  writeFileSync(join(outDir, `${slug}.md`), convert(slug))
   count++
 }
 if (preview && existsSync(join(docsDir, `${changes}.md`))) {
-  writeFileSync(join(outDir, 'whats-new.md'), frontMatter(extra) + convert(changes))
+  writeFileSync(join(outDir, 'whats-new.md'), convert(changes))
   count++
   // The page used to be published as whats-new-<version>.html: keep old links working.
   writeFileSync(join(outDir, `${changes}.md`), frontMatter({
-    ...extra,
+    search: false,
     head: [['meta', { 'http-equiv': 'refresh', content: '0; url=./whats-new' }]],
   }) + `Страница переехала: [Обновления ${version}](./whats-new.md).
 `)

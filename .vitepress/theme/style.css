@@ -80,9 +80,6 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title, .VPFeature .tit
   background: rgba(232, 48, 48, 0.28);
 }
 
-/* Previews are not in the search index. */
-html.ex-preview .VPNavBarSearch { display: none; }
-
 .vp-doc table { display: table; width: 100%; }
 .vp-doc :not(pre) > code { white-space: nowrap; }
 .vp-doc td :not(pre) > code { white-space: normal; }

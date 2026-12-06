@@ -1,7 +1,3 @@
----
-search: false
----
-
 # Plugin Inspector, профилирование и hot reload
 
 **Settings → exteraGram → Plugins → Plugin Inspector.** Это нативная панель со всеми
