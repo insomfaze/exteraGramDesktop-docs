@@ -32,22 +32,25 @@ class Example(BasePlugin):
         self.log(f"Enabled: {value}")
 ```
 
+Настройки плагина открываются отдельной страницей в Settings → exteraGram → Plugins (иконка шестерёнки),
+так же, как PluginSettingsActivity в exteraGram Android.
+
 | Android-класс | Desktop-отображение |
 |---|---|
-| `Header(text)` | Заголовок секции |
-| `Switch(key, text, default, subtext=None, …)` | Checkbox с сохранением boolean |
-| `Selector(key, text, default, items, …)` | Группа radio; значение — индекс с нуля |
-| `Input(key, text, default="", subtext=None, …)` | Однострочное поле текста |
-| `Text(text, subtext=None, …)` | Текст или кнопка, если задан `on_click` |
-| `Divider(text=None)` | Промежуток между блоками |
-| `EditText(key, hint, default="", …)` | Простое однострочное поле; расширенные режимы не реализованы |
+| `Header(text)` | Заголовок секции; блок перед ним закрывается разделителем |
+| `Switch(key, text, default, subtext=None, …)` | Строка с переключателем справа, `subtext` — серая подпись под ней |
+| `Selector(key, text, default, items, …)` | Строка с текущим вариантом справа; по нажатию — окно выбора. Значение — индекс с нуля |
+| `Input(key, text, default="", subtext=None, …)` | Строка с текущим значением справа; по нажатию — окно ввода |
+| `Text(text, subtext=None, accent=False, red=False, …)` | Строка-кнопка, если задан `on_click`. `accent` — цвет ссылки, `red` — красный (опасное действие) |
+| `Divider(text=None)` | Разделитель блоков; с `text` — серый поясняющий текст |
+| `EditText(key, hint, default="", …)` | Как `Input`: строка со значением и окно ввода; расширенные режимы не реализованы |
 
-`on_change` вызывается при изменении через редактор. `Text.on_click` получает `None` вместо Android View.
-`set_setting` из кода не вызывает `on_change` повторно. Переоткрытие редактора читает актуальные значения;
-`reload_settings` принимается для совместимости, но не выполняет реактивную перестройку уже открытого окна.
+`on_change` вызывается при изменении на странице настроек. `Text.on_click` получает `None` вместо Android View.
+`set_setting` из кода не вызывает `on_change` повторно. Страница перестраивается при выключении, перезагрузке
+и удалении плагина; `reload_settings` принимается для совместимости, но сам по себе страницу не перестраивает.
 
 Не реализованы `Custom`, `SimpleSettingFactory`, Android widgets/UItem, drawable/icons,
-long-click, `create_sub_fragment`, маски, multiline/max_length EditText и Android-цвета accent/red.
+long-click, `create_sub_fragment`, маски и multiline/max_length EditText.
 Часть метаданных стандартных dataclass принимается, но не отображается. Эти типы помечены
 «с отличиями», а не полной совместимостью.
 
