@@ -23,7 +23,7 @@ export default {
       })
     }
     return h(DefaultTheme.Layout, null, {
-      'nav-bar-title-after': () => h('span', {
+      'nav-bar-content-before': () => h('span', {
         class: ['ex-version', version() !== RELEASED && 'ex-version-preview'],
       }, version() === RELEASED ? `Plugin API ${RELEASED}` : `Plugin API ${version()} · превью`),
     })

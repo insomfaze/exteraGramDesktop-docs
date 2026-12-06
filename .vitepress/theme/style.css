@@ -46,7 +46,8 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title, .VPFeature .tit
 
 /* Version next to the site title. */
 .ex-version {
-  margin-left: 10px;
+  margin-right: 12px;
+  align-self: center;
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 12px;
@@ -57,7 +58,7 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title, .VPFeature .tit
   white-space: nowrap;
 }
 .ex-version-preview { color: #fff; background: rgba(232, 48, 48, 0.45); }
-@media (max-width: 420px) { .ex-version { display: none; } }
+@media (max-width: 767px) { .ex-version { display: none; } }
 
 /* "What is new" of a preview version: a button at the top of its sidebar. */
 .VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href$="whats-new.html"],
