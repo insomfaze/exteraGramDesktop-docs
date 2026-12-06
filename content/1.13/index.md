@@ -3,8 +3,8 @@ layout: home
 search: false
 hero:
   name: exteraGram Desktop
-  text: Plugin API
-  tagline: Python SDK для плагинов exteraGram Desktop. SDK 1.13, Python 3.11, Windows x64.
+  text: Plugin API 1.13 · превью
+  tagline: Python SDK для плагинов exteraGram Desktop. Python 3.11, Windows x64.
   image:
     src: /logo.svg
     alt: exteraGram

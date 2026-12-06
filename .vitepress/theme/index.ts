@@ -22,10 +22,6 @@ export default {
         document.documentElement.classList.toggle('ex-preview', version() !== RELEASED)
       })
     }
-    return h(DefaultTheme.Layout, null, {
-      'nav-bar-title-after': () => h('span', {
-        class: ['ex-version', version() !== RELEASED && 'ex-version-preview'],
-      }, version() === RELEASED ? `v${RELEASED}` : `v${version()} превью`),
-    })
+    return h(DefaultTheme.Layout)
   },
 } satisfies Theme
