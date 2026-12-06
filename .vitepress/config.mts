@@ -7,7 +7,7 @@ const SITE = 'https://insomfaze.github.io/exteraGramDesktop-docs'
 function sidebarFor(version: string): DefaultTheme.SidebarItem[] {
   const prefix = prefixFor(version)
   const items: DefaultTheme.SidebarItem[] = []
-  if (version !== RELEASED) {
+  {
     // Styled as a button by the theme (see style.css, .ex-updates).
     items.push({ text: `Обновления ${version}`, link: `${prefix}whats-new` })
   }

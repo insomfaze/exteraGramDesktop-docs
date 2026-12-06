@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: exteraGram Desktop
-  text: Plugin API 1.12
+  text: Plugin API 1.13
   tagline: Python SDK для плагинов exteraGram Desktop. Python 3.11, Windows x64.
   image:
     src: /logo.svg
@@ -11,6 +11,9 @@ hero:
     - theme: brand
       text: Первый плагин
       link: ./getting-started
+    - theme: alt
+      text: Что нового в 1.13
+      link: ./whats-new
     - theme: alt
       text: Справочник API
       link: ./api-reference
@@ -42,6 +45,12 @@ features:
   - title: "exteraHook C++"
     details: "Перехват функций клиента из Python"
     link: ./hook-engine
+  - title: "extera.widgets"
+    details: "Нативные компоненты в меню, настройках и профиле"
+    link: ./native-ui
+  - title: "extera.graphics"
+    details: "Холст, окна, оверлеи и события"
+    link: ./graphics
   - title: "extera.qt"
     details: "Qt-объекты, сигналы, события и рисование"
     link: ./qt-bridge
@@ -67,19 +76,19 @@ features:
 
 Это Python 3.11 SDK для Windows-версии клиента. Android runtime в него не входит: Java, Xposed и Android View недоступны, плагины для Android нужно адаптировать.
 
-## Что не перенесено
+## Что важно знать
 
-Java controllers заменяются отдельными Desktop-сервисами с другим контрактом. Xposed/reflection/Dex,
-Android View/UItem factories, Android resources/Lottie/theme keys и Android remote debugger
-не входят в SDK. Метод может присутствовать для диагностики,
-но поднимать `UnsupportedAPIError`. Это не считается рабочей реализацией.
+- Плагин — доверенный код. Он работает в процессе клиента с правами пользователя: у него есть доступ к
+  файлам и сети. Песочницы нет, поэтому устанавливайте плагины только из источников, которым доверяете.
+- Хуки и колбэки интерфейса выполняются в UI-потоке. Сеть, диск и долгие вычисления выносите в фоновые
+  очереди (`client_utils.run_on_queue`), иначе клиент будет зависать.
+- Проверяйте возможности клиента через `extera.get_capabilities()`, а не по номеру версии.
+- Если функция недоступна на Desktop, она завершается ошибкой `UnsupportedAPIError` и не притворяется
+  рабочей.
+- Режима призрака, сохранения удалённых сообщений и обхода ограничений Telegram в SDK нет.
 
-Не все параметры Android-методов поддержаны. Смотрите статус каждой операции в справочнике.
-Неизвестные параметры отправки отклоняются, а не молча игнорируются.
+## Лицензии
 
-## Лицензии и происхождение
-
-Desktop-клиент основан на Telegram Desktop, а переносимые парсеры, lifecycle и формы настроек —
-на [exteraGram Android SDK](https://github.com/exteraSquad/exteraGram).
-Сохранены исходные notices, `SDK_LICENSE` и `SDK_ADDITIONAL_TERMS.md` в каталоге SDK.
-Desktop-перенос отличается от исходной Android-версии и не заявляет её поддержку всех API.
+Клиент основан на Telegram Desktop. Парсеры текста, lifecycle и формы настроек перенесены из
+[exteraGram Android SDK](https://github.com/exteraSquad/exteraGram); исходные уведомления, `SDK_LICENSE`
+и `SDK_ADDITIONAL_TERMS.md` лежат в каталоге SDK.

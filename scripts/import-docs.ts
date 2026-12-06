@@ -52,7 +52,7 @@ function fixLink(whole: string, text: string, target: string): string {
   const name = path.replace(/^\.\//, '').replace(/\.md$/, '')
   if (path.endsWith('.md') && !name.includes('/')) {
     if (name === 'README') return `[${text}](./${anchor ? '#' + anchor : ''})`
-    if (name === changes && preview) return `[${text}](./whats-new.md${anchor ? '#' + anchor : ''})`
+    if (name === changes) return `[${text}](./whats-new.md${anchor ? '#' + anchor : ''})`
     if (slugs.has(name)) return `[${text}](./${name}.md${anchor ? '#' + anchor : ''})`
   }
   if (/^(\.\.\/|Telegram\/|tools\/|tdesktop\/)/.test(path)) {
@@ -130,7 +130,7 @@ function homePage(): string {
     '    - theme: brand',
     '      text: Первый плагин',
     '      link: ./getting-started',
-    ...(preview ? ['    - theme: alt', `      text: Что нового в ${version}`, '      link: ./whats-new'] : []),
+    ...(existsSync(join(docsDir, `${changes}.md`)) ? ['    - theme: alt', `      text: Что нового в ${version}`, '      link: ./whats-new'] : []),
     '    - theme: alt',
     '      text: Справочник API',
     '      link: ./api-reference',
@@ -167,7 +167,7 @@ for (const slug of slugs) {
   writeFileSync(join(outDir, `${slug}.md`), convert(slug))
   count++
 }
-if (preview && existsSync(join(docsDir, `${changes}.md`))) {
+if (existsSync(join(docsDir, `${changes}.md`))) {
   writeFileSync(join(outDir, 'whats-new.md'), convert(changes))
   count++
   // The page used to be published as whats-new-<version>.html: keep old links working.

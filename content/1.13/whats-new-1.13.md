@@ -1,6 +1,6 @@
 ---
 search: false
-head: [["meta",{"http-equiv":"refresh","content":"0; url=./whats-new"}]]
+head: [["meta", {"http-equiv": "refresh", "content": "0; url=../whats-new"}], ["meta", {"name": "robots", "content": "noindex"}]]
 ---
 
-Страница переехала: [Обновления 1.13](./whats-new.md).
+Документация 1.13 теперь на главной: [перейти](../whats-new.md).

@@ -1,86 +1,103 @@
 # Хуки и жизненный цикл
 
-## Отправка текста
+Хук — метод плагина, который клиент вызывает в определённый момент: перед отправкой сообщения,
+при получении обновления, перед запросом к серверу. Хук возвращает `HookResult` и этим решает, что
+делать дальше.
+
+## HookResult
+
+```python
+from base_plugin import HookResult, HookStrategy
+
+return HookResult()                                         # ничего не менять
+return HookResult(HookStrategy.MODIFY, {"text": "новый"})   # изменить
+return HookResult(HookStrategy.CANCEL)                      # отменить
+```
+
+| Стратегия | Что происходит |
+|---|---|
+| `DEFAULT` | Продолжить как обычно, изменения не применяются |
+| `MODIFY` | Применить изменения и передать результат следующим плагинам |
+| `MODIFY_FINAL` | Применить изменения, остальные плагины хук не получат |
+| `CANCEL` | Отменить действие |
+
+Хуки нескольких плагинов вызываются по порядку их загрузки. Изменить переданные параметры без
+возврата `MODIFY` недостаточно: изменения применяются только вместе со стратегией.
+
+## Отправка сообщения
 
 ```python
 def on_send_message_hook(self, account, params):
-    # account: реальный индекс аккаунта Desktop
-    # params: HookParams, совместимый с dict
-    text = params["text"]
-    peer_id = params["peer_id"]  # десятичная строка внутреннего Desktop PeerId
+    text = params["text"]        # текст сообщения
+    peer_id = params["peer_id"]  # получатель: PeerId Desktop, строкой
+    if text == ".time":
+        import time
+        return HookResult(HookStrategy.MODIFY, {"text": time.strftime("%H:%M")})
+    return HookResult()
 ```
 
-`params.message` — alias `params["text"]`, `params.peer` — числовой alias `peer_id`.
-Это адаптер данных, не Android SendMessagesHelper.SendMessageParams и не Java TLObject.
-Параметры reply/topic/silent не экспортируются в Python; при замене текста они остаются
-в исходном нативном запросе. Старые formatting tags удаляются, если текст изменён.
+- `account` — индекс аккаунта Desktop (не Telegram ID).
+- `params` ведёт себя как `dict`; `params.message` и `params.peer` — то же, что `text` и `peer_id`.
+- Изменить можно только `text`. Сменить получателя через `peer_id` нельзя.
+- Ответ, топик и «без звука» сохраняются из исходного сообщения. Форматирование исходного текста
+  сбрасывается, если текст изменён.
+- Вариант в стиле Android тоже работает: `params.message = "..."`, затем
+  `return HookResult(strategy=HookStrategy.MODIFY, params=params)`.
 
-| Стратегия | Поведение |
+Не отправляйте из этого хука новые сообщения через `send_text` без необходимости: такое сообщение
+снова пройдёт через хуки и не унаследует ответ и топик.
+
+## Входящие обновления
+
+```python
+def on_update_hook(self, name, account, update):
+    # name — имя конструктора, например "updateNewMessage"
+    return HookResult()
+
+def on_updates_hook(self, account, updates):
+    # контейнер updates целиком
+    return HookResult()
+```
+
+`update` и `updates` — полные объекты Telegram API (TL): словари с доступом через атрибуты, `bytes`
+остаются `bytes`, 64-битные числа не теряют точность. Чтобы заменить обновление, верните
+`HookResult(HookStrategy.MODIFY, update=...)` или `HookResult(HookStrategy.MODIFY, updates=...)`.
+Объект проверяется по схеме, неверный отклоняется. `CANCEL` отбрасывает обновление.
+
+## Запросы к серверу
+
+`pre_request_hook` и `post_request_hook` перехватывают запросы MTProto клиента и других плагинов.
+Описаны в [MTProto](./mtproto.md#хуки-запросов).
+
+## Жизненный цикл
+
+| Метод | Когда вызывается |
 |---|---|
-| `DEFAULT` | Продолжить отправку; не применять изменения |
-| `MODIFY` | Объединить `data` с текущими параметрами и передать следующим плагинам |
-| `MODIFY_FINAL` | Применить изменения и прекратить дальнейшие хуки |
-| `CANCEL` | Прекратить отправку исходного сообщения |
+| `on_plugin_load()` | После загрузки плагина. Аккаунт в этот момент может быть ещё не готов |
+| `create_settings()` | Когда клиенту нужен список настроек, например перед открытием их страницы |
+| `on_app_event(event)` | `AppEvent.START`, `STOP`, `PAUSE`, `RESUME`: запуск и остановка движка, сворачивание и разворачивание клиента. `START` не значит, что есть сеть или вход в аккаунт |
+| `on_plugin_unload()` | Перед выгрузкой: при выключении, удалении или перезагрузке плагина |
 
-Реально изменяемое поле сейчас — **`text`**. Изменение `peer_id` не перенаправляет сообщение.
-Не используйте это поле для смены получателя. Порядок вызова — порядок загруженных плагинов;
-ненулевой приоритет регистрации не реализован и отклоняется.
-
-```python
-return HookResult(HookStrategy.MODIFY, {"text": "replacement"})
-```
-
-Android-совместимый вариант:
-
-```python
-params.message = "replacement"
-return HookResult(strategy=HookStrategy.MODIFY, params=params)
-```
-
-Одной мутации `params` без возвращённой стратегии недостаточно. Каждый callback получает собственный
-адаптер. Возвращённый `data` — Python JSON-совместимый словарь. Для идентификаторов используйте строки:
-JSON-числа не обеспечивают произвольную 64-битную точность на всех границах.
-
-Не отправляйте результат через `send_text` из такого хука без необходимости: это отдельное сообщение,
-которое снова проходит хуки и не наследует исходный reply/topic.
-
-## Входящие updates и запросы
-
-SDK 1.3 передаёт полные TLObject в `on_update_hook(name, account, update)` и
-`on_updates_hook(account, updates)`. Это dict с доступом через атрибуты; bytes остаются bytes,
-64-bit integers сохраняют точность. Работают DEFAULT, CANCEL, MODIFY, MODIFY_FINAL.
-Для замены используйте `HookResult(update=...)` / `HookResult(updates=...)`.
-Невалидный объект отклоняется по TL-схеме, мутации копии без возвращённой стратегии игнорируются.
-Container hook вызывается на `Api::Updates::applyUpdates`, individual hook — на `feedUpdate`.
-Служебные пути, обходящие эти функции, не являются отдельной точкой вызова.
-
-`pre_request_hook`, `post_request_hook`, `add_hook` и `remove_hook` подключены к native layer
-request boundary. Полный контракт — [mtproto.md](./mtproto.md). TL hooks отличаются от JSON-адаптера
-исходящего текста выше: вложенные TL-объекты нельзя передавать через старый JSON hook.
-
-## Lifecycle
-
-- `on_plugin_load()` — после создания экземпляра и присвоения метаданных. Может выполняться до готовности аккаунта.
-- `create_settings()` — получение списка стандартных настроек, в том числе перед показом редактора.
-- `on_plugin_unload()` — перед освобождением экземпляра.
-- `on_app_event(AppEvent.START/STOP/PAUSE/RESUME)` — старт/остановка движка и изменение активности приложения.
-  `START` не означает готовое сетевое соединение или вход в аккаунт. `PAUSE` не является остановкой Python.
-
-`stop_event` — `threading.Event`, выставляемый при выгрузке. Длительные задачи должны сами проверять его.
-`register_cleanup(fn)` регистрирует очистку; функции вызываются в обратном порядке.
-Lifecycle scopes отменяют управляемые отложенные callbacks при выгрузке.
+Для фоновой работы есть `self.stop_event` (`threading.Event`, выставляется при выгрузке) и
+`self.register_cleanup(fn)` (функции очистки вызываются в обратном порядке). Отложенные колбэки
+SDK при выгрузке отменяются сами.
 
 ```python
 from client_utils import run_on_queue
 
 def on_plugin_load(self):
-    self.job = run_on_queue(self.work, delay=1000)  # миллисекунды
+    self.job = run_on_queue(self.work, delay=1000)  # задержка в миллисекундах
 
 def work(self):
     if self.stop_event.is_set():
         return
-    # длительная работа, без прямого доступа к Qt widgets
+    ...  # долгая работа в фоновом потоке, без обращения к виджетам Qt
 ```
 
-Callbacks хуков и lifecycle выполняются в потоке интерфейса. Используйте фоновые очереди для долгой работы.
-Не блокируйте UI ожиданием фоновой задачи, которая сама ожидает UI callback.
+## Потоки
+
+Хуки и колбэки жизненного цикла выполняются в UI-потоке. Пока они работают, интерфейс клиента стоит.
+
+- Сеть, диск и долгие вычисления выносите в `run_on_queue`.
+- Из фонового потока возвращайтесь в UI через `run_on_ui_thread` или `extera.ui.run`.
+- Не ждите в UI-потоке фоновую задачу, которая сама ждёт UI-поток: это взаимная блокировка.

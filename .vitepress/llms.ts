@@ -45,7 +45,7 @@ export function writeLlmsFiles(srcDir: string, outDir: string, site: string) {
     }
     const full: string[] = [index[0], '', index[2], '']
     const pages: string[] = []
-    if (version !== RELEASED && existsSync(join(source, 'whats-new.md'))) pages.push('whats-new')
+    if (existsSync(join(source, 'whats-new.md'))) pages.push('whats-new')
     for (const group of groupsFor(version)) {
       index.push(`## ${group.title}`, '')
       for (const page of group.pages) {
@@ -55,7 +55,7 @@ export function writeLlmsFiles(srcDir: string, outDir: string, site: string) {
       index.push('')
     }
     if (pages[0] === 'whats-new') {
-      index.push('## Optional', '', `- [Что нового в ${version}](${url('whats-new')}): изменения по сравнению с ${RELEASED}`, '')
+      index.push('## Optional', '', `- [Что нового в ${version}](${url('whats-new')}): изменения по сравнению с предыдущей версией`, '')
     }
     for (const slug of pages) {
       const path = join(source, `${slug}.md`)

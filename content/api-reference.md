@@ -1,7 +1,7 @@
 # Полный справочник Desktop SDK
 
 
-**Наличие имени не означает работу Android-функции.** Статус указан у каждого определения. Общая модель и примеры — на главной странице. Значения констант/enum определены в связанных исходниках.
+**Наличие имени не означает работу Android-функции.** Статус указан у каждого определения. Общая модель и примеры — на [главной странице](./). Значения констант/enum определены в связанных исходниках.
 
 ## android_utils
 
@@ -1886,6 +1886,1391 @@ loaded()
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+## extera.graphics
+
+### `extera.graphics.MAGIC`
+
+```python
+MAGIC = b'EXGD'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.FORMAT_VERSION`
+
+```python
+FORMAT_VERSION = 1
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.BLEND_MODES`
+
+```python
+BLEND_MODES = ('normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color_dodge', 'color_burn', 'hard_light', 'soft_light', 'difference', 'exclusion', 'plus', 'source', 'source_in', 'source_out', 'source_atop', 'destination_over', 'destination_in', 'destination_out', 'destination_atop', 'xor', 'clear')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.CURSORS`
+
+```python
+CURSORS = ('default', 'pointer', 'text', 'crosshair', 'move', 'resize_h', 'resize_v', 'forbidden', 'grab', 'grabbing', 'wait', 'resize_fdiag', 'resize_bdiag', 'none')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.rgba`
+
+```python
+rgba(r, g, b, a=1.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.hsla`
+
+```python
+hsla(h, s, l, a=1.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.color`
+
+```python
+color(value)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.LinearGradient`
+
+```python
+class LinearGradient
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.LinearGradient.__init__`
+
+```python
+__init__(self, x1, y1, x2, y2, stops, spread='pad')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.RadialGradient`
+
+```python
+class RadialGradient
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.RadialGradient.__init__`
+
+```python
+__init__(self, cx, cy, r, stops, focal=None, spread='pad')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.ConicGradient`
+
+```python
+class ConicGradient
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.ConicGradient.__init__`
+
+```python
+__init__(self, cx, cy, stops, angle=0.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Pattern`
+
+```python
+class Pattern
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Pattern.__init__`
+
+```python
+__init__(self, source, transform=(1, 0, 0, 1, 0, 0))
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Path`
+
+```python
+class Path
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList`
+
+```python
+class DrawList
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+reset_transform = set_transform
+```
+
+### `extera.graphics.DrawList.__init__`
+
+```python
+__init__(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.reset`
+
+```python
+reset(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.to_bytes`
+
+```python
+to_bytes(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.extend`
+
+```python
+extend(self, other)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.save`
+
+```python
+save(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.restore`
+
+```python
+restore(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.translate`
+
+```python
+translate(self, x, y)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.scale`
+
+```python
+scale(self, sx, sy=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.rotate`
+
+```python
+rotate(self, degrees, cx=None, cy=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.transform`
+
+```python
+transform(self, a, b, c, d, e, f)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.set_transform`
+
+```python
+set_transform(self, a=1, b=0, c=0, d=1, e=0, f=0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.opacity`
+
+```python
+opacity(self, alpha)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.blend`
+
+```python
+blend(self, mode)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.clip_rect`
+
+```python
+clip_rect(self, x, y, w, h)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.clip_path`
+
+```python
+clip_path(self, path=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.antialias`
+
+```python
+antialias(self, on=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.smoothing`
+
+```python
+smoothing(self, on=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.fill`
+
+```python
+fill(self, style)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.stroke`
+
+```python
+stroke(self, style, width=None, cap=None, join=None, dash=None, dash_offset=None, miter=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.stroke_style`
+
+```python
+stroke_style(self, width=None, cap=None, join=None, dash=None, dash_offset=None, miter=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.no_fill`
+
+```python
+no_fill(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.no_stroke`
+
+```python
+no_stroke(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.font`
+
+```python
+font(self, font)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.fill_rule`
+
+```python
+fill_rule(self, rule)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.line`
+
+```python
+line(self, x1, y1, x2, y2, color=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.rect`
+
+```python
+rect(self, x, y, w, h, radius=0, fill=_KEEP, stroke=_KEEP, width=None, ry=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.ellipse`
+
+```python
+ellipse(self, cx, cy, rx, ry, fill=_KEEP, stroke=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.circle`
+
+```python
+circle(self, cx, cy, r, fill=_KEEP, stroke=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.arc`
+
+```python
+arc(self, cx, cy, r, start, sweep, mode='open', fill=_KEEP, stroke=_KEEP, width=None, ry=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.polygon`
+
+```python
+polygon(self, points, fill=_KEEP, stroke=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.polyline`
+
+```python
+polyline(self, points, color=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.bezier`
+
+```python
+bezier(self, x0, y0, c1x, c1y, c2x, c2y, x, y, color=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.quad_bezier`
+
+```python
+quad_bezier(self, x0, y0, cx, cy, x, y, color=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.begin_path`
+
+```python
+begin_path(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.add_path`
+
+```python
+add_path(self, path)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.fill_path`
+
+```python
+fill_path(self, path=None, fill=_KEEP, rule=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.stroke_path`
+
+```python
+stroke_path(self, path=None, color=_KEEP, width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.text`
+
+```python
+text(self, text, x, y, font=None, align='left', baseline='alphabetic', color=_KEEP)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.text_box`
+
+```python
+text_box(self, text, x, y, w, h, font=None, align='left', valign='top', wrap='word', color=_KEEP)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.image`
+
+```python
+image(self, image, x, y, w=None, h=None, src=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.svg`
+
+```python
+svg(self, svg, x, y, w=None, h=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.layer`
+
+```python
+layer(self, layer, x, y, w=None, h=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.clear`
+
+```python
+clear(self, color_value='transparent')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.hit_rect`
+
+```python
+hit_rect(self, target, x, y, w, h, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.hit_path`
+
+```python
+hit_path(self, target, path=None, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.DrawList.hit_circle`
+
+```python
+hit_circle(self, target, cx, cy, r, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.TextMetrics`
+
+```python
+class TextMetrics
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+width = property(lambda self: self[0])
+height = property(lambda self: self[1])
+ascent = property(lambda self: self[2])
+descent = property(lambda self: self[3])
+line_height = property(lambda self: self[4])
+lines = property(lambda self: self[5])
+bounds = property(lambda self: self[6])
+```
+
+### `extera.graphics.Font`
+
+```python
+class Font
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+family
+size
+ascent
+descent
+line_height
+x_height
+cap_height
+```
+
+### `extera.graphics.Font.__init__`
+
+```python
+__init__(self, family=None, size=14, weight=400, italic=False, underline=False, strike=False, letter_spacing=None, path=None, data=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Font.measure`
+
+```python
+measure(self, text, max_width=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Font.width`
+
+```python
+width(self, text)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Font.elide`
+
+```python
+elide(self, text, width, mode='right')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Font.offsets`
+
+```python
+offsets(self, text)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Image`
+
+```python
+class Image
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+width
+height
+pixel_width
+pixel_height
+```
+
+### `extera.graphics.Image.__init__`
+
+```python
+__init__(self, _info=None, _owner_id=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Image.load`
+
+```python
+load(cls, path)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@classmethod`.
+
+### `extera.graphics.Image.from_bytes`
+
+```python
+from_bytes(cls, data)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@classmethod`.
+
+### `extera.graphics.Image.from_rgba`
+
+```python
+from_rgba(cls, width, height, data)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@classmethod`.
+
+### `extera.graphics.Svg`
+
+```python
+class Svg
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+width
+height
+```
+
+### `extera.graphics.Svg.__init__`
+
+```python
+__init__(self, data=None, path=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Layer`
+
+```python
+class Layer
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+width
+height
+dpr
+pixel_width
+pixel_height
+```
+
+### `extera.graphics.Layer.__init__`
+
+```python
+__init__(self, width, height, dpr=1.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Layer.draw`
+
+```python
+draw(self, commands, clear=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Layer.read`
+
+```python
+read(self, format='png')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Layer.snapshot`
+
+```python
+snapshot(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Frame`
+
+```python
+class Frame
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+surface
+view
+width
+height
+dpr
+dt
+time
+index
+draw
+```
+
+### `extera.graphics.Frame.__init__`
+
+```python
+__init__(self, surface, view, width, height, dpr, dt, index)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Event`
+
+```python
+class Event
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type
+view
+surface
+```
+
+### `extera.graphics.Event.__init__`
+
+```python
+__init__(self, surface, view, data)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Event.get`
+
+```python
+get(self, name, default=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Event.as_dict`
+
+```python
+as_dict(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View`
+
+```python
+class View
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+id
+surface
+kind
+x
+y
+width
+height
+dpr
+visible
+closed
+```
+
+### `extera.graphics.View.__init__`
+
+```python
+__init__(self, surface, view_id, kind, rect=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.show`
+
+```python
+show(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.hide`
+
+```python
+hide(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.close`
+
+```python
+close(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.move`
+
+```python
+move(self, x, y)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.resize`
+
+```python
+resize(self, width, height)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_rect`
+
+```python
+set_rect(self, x, y, width, height)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.fill_parent`
+
+```python
+fill_parent(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_opacity`
+
+```python
+set_opacity(self, opacity)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_input`
+
+```python
+set_input(self, mode)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_cursor`
+
+```python
+set_cursor(self, cursor)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_focusable`
+
+```python
+set_focusable(self, focusable)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_title`
+
+```python
+set_title(self, title)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_on_top`
+
+```python
+set_on_top(self, on_top)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.set_resizable`
+
+```python
+set_resizable(self, resizable)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.raise_`
+
+```python
+raise_(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.lower`
+
+```python
+lower(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.focus`
+
+```python
+focus(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.start_move`
+
+```python
+start_move(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.start_resize`
+
+```python
+start_resize(self, edges)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.minimize`
+
+```python
+minimize(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.toggle_maximized`
+
+```python
+toggle_maximized(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.request_frame`
+
+```python
+request_frame(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.View.submit`
+
+```python
+submit(self, draw_list)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface`
+
+```python
+class Surface
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+invalidate = request_frame
+```
+
+### `extera.graphics.Surface.__init__`
+
+```python
+__init__(self, fps=None, on_render=None, on_event=None, auto_redraw=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.closed`
+
+```python
+closed(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.graphics.Surface.views`
+
+```python
+views(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.graphics.Surface.fps`
+
+```python
+fps(self)
+fps(self, value)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`, `@fps.setter`.
+
+### `extera.graphics.Surface.on_render`
+
+```python
+on_render(self)
+on_render(self, callback)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`, `@on_render.setter`.
+
+### `extera.graphics.Surface.resume`
+
+```python
+resume(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.on`
+
+```python
+on(self, event_type, handler=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.request_frame`
+
+```python
+request_frame(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.submit`
+
+```python
+submit(self, draw_list)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.window`
+
+```python
+window(self, width, height, title='', x=None, y=None, frameless=False, translucent=False, on_top=False, tool=False, resizable=True, input='all', focusable=True, opacity=1.0, visible=True, activate=True, min_size=None, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.overlay`
+
+```python
+overlay(self, target=None, input='none', rect=None, focusable=False, opacity=1.0, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.embed`
+
+```python
+embed(self, parent, x, y, width, height, input='all', focusable=False, opacity=1.0, cursor='default')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.Surface.close`
+
+```python
+close(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.window`
+
+```python
+window(width, height, title='', fps=None, on_render=None, on_event=None, **options)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.overlay`
+
+```python
+overlay(target=None, fps=None, on_render=None, on_event=None, **options)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.embed`
+
+```python
+embed(parent, x, y, width, height, fps=None, on_render=None, on_event=None, **options)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.theme`
+
+```python
+theme()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.screens`
+
+```python
+screens()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.stats`
+
+```python
+stats()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.validate`
+
+```python
+validate(draw_list)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics.owned`
+
+```python
+owned(plugin_id)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+## extera.graphics_kit
+
+### `extera.graphics_kit.clamp`
+
+```python
+clamp(value, low, high)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.lerp`
+
+```python
+lerp(a, b, t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.lerp_color`
+
+```python
+lerp_color(a, b, t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.linear`
+
+```python
+linear(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_in_quad`
+
+```python
+ease_in_quad(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_out_quad`
+
+```python
+ease_out_quad(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_in_out_quad`
+
+```python
+ease_in_out_quad(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_in_cubic`
+
+```python
+ease_in_cubic(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_out_cubic`
+
+```python
+ease_out_cubic(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_in_out_cubic`
+
+```python
+ease_in_out_cubic(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_out_back`
+
+```python
+ease_out_back(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.ease_out_elastic`
+
+```python
+ease_out_elastic(t)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.spring`
+
+```python
+spring(position, velocity, target, dt, stiffness=170.0, damping=26.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Tween`
+
+```python
+class Tween
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Tween.__init__`
+
+```python
+__init__(self, value=0.0, duration=0.2, easing=ease_out_cubic)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Tween.done`
+
+```python
+done(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.graphics_kit.Tween.target`
+
+```python
+target(self, value)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Tween.set`
+
+```python
+set(self, value)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Tween.step`
+
+```python
+step(self, dt)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Pointer`
+
+```python
+class Pointer
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Pointer.__init__`
+
+```python
+__init__(self, drag_threshold=3.0)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Pointer.feed`
+
+```python
+feed(self, event)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.graphics_kit.Pointer.consumed`
+
+```python
+consumed(self, event)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ## extera.hooks
 
 ### `extera.hooks.ISOLATE`
@@ -3534,6 +4919,326 @@ command_palette(*, title='Plugin commands', prefix='')
 
 ```python
 alert(title, message)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+## extera.widgets
+
+### `extera.widgets.CONTAINERS`
+
+```python
+CONTAINERS = ('main_menu', 'settings/main', 'settings/exteragram', 'profile')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.ANCHORS`
+
+```python
+ANCHORS = ('main_menu/my_profile', 'main_menu/new_group', 'main_menu/new_channel', 'main_menu/contacts', 'main_menu/calls', 'main_menu/saved_messages', 'main_menu/wallet', 'main_menu/settings', 'main_menu/night_mode', 'settings/exteragram/general', 'settings/exteragram/appearance', 'settings/exteragram/chats', 'settings/exteragram/plugins', 'settings/exteragram/check_updates', 'profile/plugin_sections')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Toggle`
+
+```python
+class Toggle
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'toggle'
+```
+
+### `extera.widgets.Toggle.__init__`
+
+```python
+__init__(self, id, text, *, value=False, icon=None, on_change=None, style='default', visible=True, enabled=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Button`
+
+```python
+class Button
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'button'
+```
+
+### `extera.widgets.Button.__init__`
+
+```python
+__init__(self, id, text, *, on_click=None, icon=None, label=None, style='default', visible=True, enabled=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.IconButton`
+
+```python
+class IconButton
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'icon_button'
+```
+
+### `extera.widgets.IconButton.__init__`
+
+```python
+__init__(self, id, icon, *, text='', on_click=None, align='left', visible=True, enabled=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Label`
+
+```python
+class Label
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'label'
+```
+
+### `extera.widgets.Label.__init__`
+
+```python
+__init__(self, id, text, *, visible=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Header`
+
+```python
+class Header
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'header'
+```
+
+### `extera.widgets.Header.__init__`
+
+```python
+__init__(self, id, text, *, visible=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Divider`
+
+```python
+class Divider
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'divider'
+```
+
+### `extera.widgets.Divider.__init__`
+
+```python
+__init__(self, id, *, visible=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Slider`
+
+```python
+class Slider
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'slider'
+```
+
+### `extera.widgets.Slider.__init__`
+
+```python
+__init__(self, id, text, *, min=0, max=100, step=1, value=None, format='{}', on_change=None, visible=True, enabled=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Selector`
+
+```python
+class Selector
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'selector'
+```
+
+### `extera.widgets.Selector.__init__`
+
+```python
+__init__(self, id, text, options, *, value=0, icon=None, title=None, on_change=None, visible=True, enabled=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Canvas`
+
+```python
+class Canvas
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type = 'canvas'
+```
+
+### `extera.widgets.Canvas.__init__`
+
+```python
+__init__(self, id, surface, height, *, visible=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Injection`
+
+```python
+class Injection
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+remove = close
+```
+
+### `extera.widgets.Injection.__init__`
+
+```python
+__init__(self, injection_id, owner, components)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Injection.closed`
+
+```python
+closed(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.widgets.Injection.component`
+
+```python
+component(self, component_id)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Injection.value`
+
+```python
+value(self, component_id)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Injection.update`
+
+```python
+update(self, component_id, **fields)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.Injection.close`
+
+```python
+close(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.inject`
+
+```python
+inject(container, components, *, after=None, before=None, index=None, at=None, flavor='settings')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.containers`
+
+```python
+containers()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.icons`
+
+```python
+icons()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.injections`
+
+```python
+injections()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.widgets.owned`
+
+```python
+owned(plugin_id)
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
