@@ -87,3 +87,9 @@ html.ex-preview .VPNavBarSearch { display: none; }
 .vp-doc table { display: table; width: 100%; }
 .vp-doc :not(pre) > code { white-space: nowrap; }
 .vp-doc td :not(pre) > code { white-space: normal; }
+
+/* Sidebar scrollbar: thin and only visible while the pointer is over the sidebar.
+   Classic Windows scrollbars otherwise draw a bright line through the top bar. */
+.VPSidebar { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.VPSidebar:hover { scrollbar-color: rgba(255, 255, 255, 0.18) transparent; }
+html:not(.dark) .VPSidebar:hover { scrollbar-color: rgba(0, 0, 0, 0.2) transparent; }

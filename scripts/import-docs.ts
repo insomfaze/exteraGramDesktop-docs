@@ -175,7 +175,7 @@ if (preview && existsSync(join(docsDir, `${changes}.md`))) {
   // The page used to be published as whats-new-<version>.html: keep old links working.
   writeFileSync(join(outDir, `${changes}.md`), frontMatter({
     ...extra,
-    head: [['meta', { 'http-equiv': 'refresh', content: '0; url=./whats-new.html' }]],
+    head: [['meta', { 'http-equiv': 'refresh', content: '0; url=./whats-new' }]],
   }) + `Страница переехала: [Обновления ${version}](./whats-new.md).
 `)
 }

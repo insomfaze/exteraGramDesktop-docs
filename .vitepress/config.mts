@@ -44,6 +44,8 @@ export default defineConfig({
   titleTemplate: ':title · exteraGram Desktop Plugin API',
   description: 'Python SDK для плагинов exteraGram Desktop',
   base: '/exteraGramDesktop-docs/',
+  // Addresses without .html; GitHub Pages serves /page as page.html, old .html links still work.
+  cleanUrls: true,
   srcDir: 'content',
   lastUpdated: false,
   appearance: 'dark',
