@@ -23,9 +23,9 @@ export default {
       })
     }
     return h(DefaultTheme.Layout, null, {
-      'nav-bar-content-before': () => h('span', {
+      'nav-bar-title-after': () => h('span', {
         class: ['ex-version', version() !== RELEASED && 'ex-version-preview'],
-      }, version() === RELEASED ? `Plugin API ${RELEASED}` : `Plugin API ${version()} · превью`),
+      }, version() === RELEASED ? `v${RELEASED}` : `v${version()} превью`),
     })
   },
 } satisfies Theme
