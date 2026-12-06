@@ -1,0 +1,22 @@
+{
+  "name": "exteragram-desktop-docs",
+  "private": true,
+  "type": "module",
+  "description": "exteraGram Desktop Plugin API documentation (VitePress)",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "typecheck": "tsc --noEmit",
+    "import": "node scripts/import-docs.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0"
+  }
+}

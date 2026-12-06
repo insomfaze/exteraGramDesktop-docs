@@ -1,0 +1,88 @@
+/* exteraGram Desktop docs: warm near-black, brand red #e83030, icon pink #fad6d6 / #f7b6b6. */
+
+:root {
+  --vp-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ex-display: 'Manrope', 'Inter', system-ui, sans-serif;
+
+  --vp-c-brand-1: #d62a2a;
+  --vp-c-brand-2: #e83030;
+  --vp-c-brand-3: #e83030;
+  --vp-c-brand-soft: rgba(232, 48, 48, 0.12);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #e83030 10%, #f7b6b6 90%);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(232, 48, 48, 0.35) 0%, rgba(232, 48, 48, 0) 70%);
+  --vp-home-hero-image-filter: blur(48px);
+}
+
+.dark {
+  --vp-c-bg: #111113;
+  --vp-c-bg-alt: #151518;
+  --vp-c-bg-elv: #1b1b1f;
+  --vp-c-bg-soft: #1b1b1f;
+  --vp-c-divider: #26252b;
+  --vp-c-gutter: #0c0c0e;
+  --vp-c-text-1: #f5f3f6;
+  --vp-c-text-2: #d0ccd4;
+  --vp-c-text-3: #8f8a96;
+  --vp-c-brand-1: #ff6b6b;
+  --vp-c-brand-2: #ff8585;
+  --vp-c-brand-3: #e83030;
+  --vp-c-brand-soft: rgba(232, 48, 48, 0.16);
+  --vp-code-block-bg: #18181c;
+  --vp-sidebar-bg-color: #151518;
+  --vp-c-warning-1: #ff8a8a;
+  --vp-c-warning-2: #ff6b6b;
+  --vp-c-warning-3: #e83030;
+  --vp-c-warning-soft: rgba(232, 48, 48, 0.14);
+}
+
+h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title, .VPFeature .title {
+  font-family: var(--ex-display);
+  letter-spacing: -0.015em;
+}
+
+::selection { background: rgba(232, 48, 48, 0.38); color: #fff; }
+
+/* Version next to the site title. */
+.ex-version {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #f7b6b6;
+  background: rgba(232, 48, 48, 0.14);
+  white-space: nowrap;
+}
+.ex-version-preview { color: #fff; background: rgba(232, 48, 48, 0.45); }
+@media (max-width: 420px) { .ex-version { display: none; } }
+
+/* "What is new" of a preview version: a button at the top of its sidebar. */
+.VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href$="whats-new.html"],
+.VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href$="whats-new"] {
+  display: flex;
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 48, 48, 0.45);
+  background: linear-gradient(135deg, rgba(232, 48, 48, 0.22), rgba(232, 48, 48, 0.06));
+}
+.VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href*="whats-new"] .text {
+  color: #fad6d6;
+  font-family: var(--ex-display);
+  font-weight: 700;
+}
+.VPSidebar .VPSidebarItem.level-0:first-child.is-active a.VPLink[href*="whats-new"],
+.VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href*="whats-new"]:hover {
+  border-color: #e83030;
+  background: rgba(232, 48, 48, 0.28);
+}
+
+/* Previews are not in the search index. */
+html.ex-preview .VPNavBarSearch { display: none; }
+
+.vp-doc table { display: table; width: 100%; }
+.vp-doc :not(pre) > code { white-space: nowrap; }
+.vp-doc td :not(pre) > code { white-space: normal; }
