@@ -74,6 +74,10 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title, .VPFeature .tit
   font-family: var(--ex-display);
   font-weight: 700;
 }
+/* Light theme: the pale pink is unreadable on white. */
+html:not(.dark) .VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href*="whats-new"] .text {
+  color: #c41f1f;
+}
 .VPSidebar .VPSidebarItem.level-0:first-child.is-active a.VPLink[href*="whats-new"],
 .VPSidebar .VPSidebarItem.level-0:first-child a.VPLink[href*="whats-new"]:hover {
   border-color: #e83030;
