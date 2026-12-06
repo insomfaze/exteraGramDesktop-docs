@@ -1,7 +1,9 @@
 ---
 title: "Первый плагин"
 nav_order: 2
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Первый плагин

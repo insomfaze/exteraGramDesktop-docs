@@ -1,8 +1,10 @@
 ---
-title: "SDK 1.13 (предварительно)"
-nav_order: 100
-has_children: true
+title: "Главная"
+nav_order: 1
 permalink: /1.13/
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 <div class="ex-hero" markdown="0">
@@ -12,12 +14,13 @@ permalink: /1.13/
   <div class="ex-hero-actions">
     <a class="btn btn-primary" href="{{ '1.13/getting-started.html' | relative_url }}">Первый плагин</a>
     <a class="btn btn-outline" href="{{ '1.13/api-reference.html' | relative_url }}">Справочник API</a>
+    <a class="btn btn-outline" href="{{ '1.13/whats-new-1.13.html' | relative_url }}">Что нового в 1.13</a>
   </div>
   <div class="ex-meta"><span>SDK <b>1.13</b></span><span>Python <b>3.11</b></span><span>Windows x64</span></div>
 </div>
 
 {: .warning }
-Документация версии 1.13, которая ещё не вышла в релизе: описанное здесь появится в следующей сборке клиента. Текущий релиз описан на [основной странице]({{ '/' | relative_url }}).
+Документация версии 1.13, которая ещё не вышла в релизе: описанное здесь появится в следующей сборке клиента. Список изменений — в разделе [Обновления](whats-new-1.13.md). Текущий релиз описан на [основной странице]({{ '/' | relative_url }}).
 
 Это Python 3.11 SDK для Windows-версии клиента, а не Android runtime: Java, Xposed и Android View в него не встроены. Плагины для Android нужно адаптировать.
 

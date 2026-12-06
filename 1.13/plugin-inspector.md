@@ -1,7 +1,9 @@
 ---
 title: "Plugin Inspector"
 nav_order: 18
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Plugin Inspector, профилирование и hot reload
@@ -19,6 +21,8 @@ parent: "SDK 1.13 (предварительно)"
 - **Recent errors**: последние ошибки (тип, где, сообщение). Полные трейсбеки попадают в отчёт;
 - **Registrations**: хуки (`extera.hooks`, включая `native:*`), число живых lifecycle-ресурсов
   (bound callbacks и cleanups: подписки, панели, таймеры, хуки), native access и загруженные DLL-расширения;
+- **Native UI**: компоненты, встроенные через `extera.widgets`, и где они стоят;
+- **Graphics**: поверхности `extera.graphics` и их виды;
 - папка плагина;
 - действия:
   - **Hot reload when files change** — следить за файлами плагина;

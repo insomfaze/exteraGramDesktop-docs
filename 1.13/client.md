@@ -1,7 +1,9 @@
 ---
 title: "Аккаунты и сообщения"
 nav_order: 4
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Сообщения и аккаунты

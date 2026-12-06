@@ -1,7 +1,9 @@
 ---
 title: "extera.graphics"
 nav_order: 14
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # extera.graphics: низкоуровневая графика

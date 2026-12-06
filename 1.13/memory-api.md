@@ -1,7 +1,9 @@
 ---
 title: "extera.memory"
 nav_order: 17
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Доверенный доступ к памяти (extera.memory)

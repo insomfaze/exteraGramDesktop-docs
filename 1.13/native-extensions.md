@@ -1,7 +1,9 @@
 ---
 title: "extera.extensions"
 nav_order: 16
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Нативные расширения: DLL плагина со стабильным C ABI (extera.extensions)

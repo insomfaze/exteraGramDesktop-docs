@@ -20,6 +20,7 @@ search:
   button: true
   heading_level: 3
   previews: 2
+ex_api_version: "1.12"
 footer_content: "exteraGram Desktop Plugin API 1.12. Не является документацией Telegram или exteraGram Android."
 exclude:
   - README.md

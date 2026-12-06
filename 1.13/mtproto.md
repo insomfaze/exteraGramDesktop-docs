@@ -1,7 +1,9 @@
 ---
 title: "MTProto"
 nav_order: 5
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # MTProto API 1.3

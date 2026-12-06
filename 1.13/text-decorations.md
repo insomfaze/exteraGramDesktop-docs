@@ -1,7 +1,9 @@
 ---
 title: "extera.text"
 nav_order: 12
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Встроенные объекты в тексте сообщений (extera.text, SDK 1.12)

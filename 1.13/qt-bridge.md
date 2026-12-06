@@ -1,7 +1,9 @@
 ---
 title: "extera.qt"
 nav_order: 15
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Qt-мост (extera.qt, SDK 1.12)

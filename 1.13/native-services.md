@@ -1,7 +1,9 @@
 ---
 title: "Нативные сервисы"
 nav_order: 6
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Нативные сервисы SDK 1.3

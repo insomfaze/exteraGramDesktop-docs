@@ -1,7 +1,9 @@
 ---
 title: "exteraHook C++"
 nav_order: 11
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # exteraHook C++: перехват функций клиента (SDK 1.12)

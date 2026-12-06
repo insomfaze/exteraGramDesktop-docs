@@ -1,7 +1,9 @@
 ---
 title: "Справочник API"
 nav_order: 19
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Полный справочник Desktop SDK

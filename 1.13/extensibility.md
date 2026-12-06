@@ -1,7 +1,9 @@
 ---
 title: "Namespace extera"
 nav_order: 10
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # extera: ядро расширений SDK 1.5

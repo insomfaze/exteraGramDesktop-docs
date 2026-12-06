@@ -52,6 +52,30 @@ body { caret-color: $ex-red-bright; font-feature-settings: "cv11", "ss01"; -webk
 }
 .site-footer { color: #77727e; font-size: 0.72rem !important; }
 
+// Navigation of an unreleased version: "what is new" button on top, link to the release below.
+.ex-updates {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0.5rem 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba($ex-red, 0.45);
+  background: linear-gradient(135deg, rgba($ex-red, 0.2), rgba($ex-red, 0.06));
+  color: $ex-pink;
+  font-family: $ex-display;
+  font-weight: 700;
+  font-size: 0.9rem !important;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  svg { width: 16px; height: 16px; flex: none; fill: $ex-red-bright; }
+  span { flex: 1; }
+  b { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba($ex-red, 0.28); color: $ex-pink; }
+}
+.ex-updates:hover { border-color: $ex-red; color: #fff; text-decoration: none; }
+.ex-updates.active { border-color: $ex-red; background: rgba($ex-red, 0.26); color: #fff; }
+.ex-release-link { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid $ex-line; }
+
 // ---------- Header and search ----------
 .main-header { position: relative; z-index: 20; background: $ex-bg; border-bottom: 0; }
 .search { z-index: 20; }

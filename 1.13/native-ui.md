@@ -1,7 +1,9 @@
 ---
 title: "extera.widgets"
 nav_order: 13
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # extera.widgets: нативные компоненты в интерфейсе клиента

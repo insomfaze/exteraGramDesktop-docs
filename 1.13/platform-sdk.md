@@ -1,7 +1,9 @@
 ---
 title: "Platform SDK"
 nav_order: 9
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Platform SDK: данные, наблюдатели и хранилище

@@ -1,7 +1,9 @@
 ---
 title: "Хуки и жизненный цикл"
 nav_order: 3
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Хуки и жизненный цикл

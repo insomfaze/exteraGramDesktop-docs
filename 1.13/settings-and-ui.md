@@ -1,7 +1,9 @@
 ---
 title: "Настройки и интерфейс"
 nav_order: 7
-parent: "SDK 1.13 (предварительно)"
+ex_version: "1.13"
+nav_exclude: true
+search_exclude: true
 ---
 
 # Настройки и интерфейс
