@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: exteraGram Desktop
-  text: Plugin API 1.13
+  text: Plugin API 1.14
   tagline: Python SDK для плагинов exteraGram Desktop. Python 3.11, Windows x64.
   image:
     src: /logo.svg
@@ -12,7 +12,7 @@ hero:
       text: Первый плагин
       link: ./getting-started
     - theme: alt
-      text: Что нового в 1.13
+      text: Что нового в 1.14
       link: ./whats-new
     - theme: alt
       text: Справочник API
@@ -51,6 +51,12 @@ features:
   - title: "extera.graphics"
     details: "Холст, окна, оверлеи и события"
     link: ./graphics
+  - title: "extera.pages"
+    details: "Свои страницы и страницы сообщений в главном окне"
+    link: ./pages
+  - title: "extera.menus"
+    details: "Свои пункты в меню клиента"
+    link: ./menus
   - title: "extera.qt"
     details: "Qt-объекты, сигналы, события и рисование"
     link: ./qt-bridge

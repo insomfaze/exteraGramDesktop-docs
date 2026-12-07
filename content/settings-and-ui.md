@@ -40,6 +40,24 @@ class Example(BasePlugin):
 - Не поддерживаются: `Custom`, `SimpleSettingFactory`, вложенные страницы (`create_sub_fragment`), иконки,
   долгое нажатие, маски и многострочный `EditText`.
 
+### Открыть страницу из кода
+
+> Появится в следующей версии SDK (после 1.13). Проверка: `get_capabilities().get("plugin_settings_page")`.
+
+Чтобы открыть эту же страницу из своего пункта меню или команды, не рисуйте отдельное окно с настройками:
+
+```python
+from base_plugin import MenuItemData, MenuItemType
+
+def on_plugin_load(self):
+    self.add_menu_item(MenuItemData(MenuItemType.MAIN_MENU, "Настройки", lambda context: self.open_settings()))
+```
+
+- `self.open_settings()` открывает страницу текущего плагина.
+- `extera.ui.open_plugin_settings(plugin_id=None)` делает то же для любого загруженного плагина; без `plugin_id` берётся плагин, из которого идёт вызов.
+- Страница открывается в активном окне сразу после возврата из вызова. Без вошедшего аккаунта ничего не открывается.
+- Неизвестный `plugin_id` — `KeyError`, выключенный плагин — `RuntimeError`.
+
 ## Хранение значений
 
 ```python

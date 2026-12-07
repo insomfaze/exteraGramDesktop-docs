@@ -534,6 +534,14 @@ set_setting(self, key, value, reload_settings=False)
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+### `base_plugin.BasePlugin.open_settings`
+
+```python
+open_settings(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ### `base_plugin.BasePlugin.export_settings`
 
 ```python
@@ -3814,6 +3822,24 @@ object(address, type_name)
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+## extera.menus
+
+### `extera.menus.ANCHORS`
+
+```python
+ANCHORS = ('reply', 'edit', 'pin', 'copy_text', 'copy_link', 'forward', 'delete', 'select', 'report')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.menus.insert`
+
+```python
+insert(menu, text, callback, *, icon='', before=None, after=None, index=None, at=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ## extera.native
 
 ### `extera.native.PREFIX`
@@ -3927,6 +3953,103 @@ call(self, method, *args)
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+### `extera.native.Ref`
+
+```python
+class Ref
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+type
+```
+
+### `extera.native.Ref.__init__`
+
+```python
+__init__(self, value=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.Ref.value`
+
+```python
+value(self)
+value(self, value)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`, `@value.setter`.
+
+### `extera.native.Ref.bound`
+
+```python
+bound(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.native.constructors`
+
+```python
+constructors(cls)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.new`
+
+```python
+new(cls, *args, signature=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.delete`
+
+```python
+delete(obj)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.release`
+
+```python
+release(obj)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.NativeFunction`
+
+```python
+class NativeFunction
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Поля:
+
+```python
+signature
+```
+
+### `extera.native.NativeFunction.__init__`
+
+```python
+__init__(self, capsule, signature)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ### `extera.native.layout`
 
 ```python
@@ -3963,6 +4086,96 @@ call(method, *args)
 
 ```python
 find_method(name, signature=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+## extera.pages
+
+### `extera.pages.Page`
+
+```python
+class Page
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.pages.Page.__init__`
+
+```python
+__init__(self, title, components=())
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.pages.Page.container`
+
+```python
+container(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.pages.open`
+
+```python
+open(title, components=())
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.pages.MessagePage`
+
+```python
+class MessagePage
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.pages.MessagePage.__init__`
+
+```python
+__init__(self, peer, messages, *, title='', empty='', searchable=False, avatars=None, names=None, header=(), footer=(), on_action=None, userpic=True)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.pages.MessagePage.container`
+
+```python
+container(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.pages.MessagePage.header_container`
+
+```python
+header_container(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.pages.MessagePage.footer_container`
+
+```python
+footer_container(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.pages.messages`
+
+```python
+messages(peer, messages, *, title='', empty='', searchable=False, avatars=None, names=None, header=(), footer=(), on_action=None, userpic=True)
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
@@ -4911,6 +5124,14 @@ run(callback, delay_ms=0)
 
 ```python
 command_palette(*, title='Plugin commands', prefix='')
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.ui.open_plugin_settings`
+
+```python
+open_plugin_settings(plugin_id=None)
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.

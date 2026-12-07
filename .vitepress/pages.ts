@@ -16,7 +16,7 @@ export interface Group {
 }
 
 // The version described at the site root. Older versions are not kept.
-export const RELEASED = '1.13'
+export const RELEASED = '1.14'
 
 // Versions that are not released yet: reachable only by a direct link (/<version>/),
 // hidden from the main navigation, the search and search engines.
@@ -47,6 +47,8 @@ export const GROUPS: Group[] = [
       { slug: 'hook-engine', title: 'exteraHook C++', summary: 'Перехват функций клиента из Python' },
       { slug: 'native-ui', title: 'extera.widgets', summary: 'Нативные компоненты в меню, настройках и профиле', since: '1.13' },
       { slug: 'graphics', title: 'extera.graphics', summary: 'Холст, окна, оверлеи и события', since: '1.13' },
+      { slug: 'pages', title: 'extera.pages', summary: 'Свои страницы и страницы сообщений в главном окне', since: '1.14' },
+      { slug: 'menus', title: 'extera.menus', summary: 'Свои пункты в меню клиента', since: '1.14' },
       { slug: 'qt-bridge', title: 'extera.qt', summary: 'Qt-объекты, сигналы, события и рисование' },
       { slug: 'text-decorations', title: 'extera.text', summary: 'Встроенные элементы в тексте сообщений' },
       { slug: 'native-extensions', title: 'extera.extensions', summary: 'DLL-расширения со стабильным C ABI' },
