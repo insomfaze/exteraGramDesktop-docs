@@ -16,11 +16,11 @@ export interface Group {
 }
 
 // The version described at the site root. Older versions are not kept.
-export const RELEASED = '1.14'
+export const RELEASED = '1.15'
 
 // Versions that are not released yet: reachable only by a direct link (/<version>/),
 // hidden from the main navigation, the search and search engines.
-export const PREVIEWS: string[] = ['1.15']
+export const PREVIEWS: string[] = []
 
 export const GROUPS: Group[] = [
   {

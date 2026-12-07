@@ -1723,6 +1723,235 @@ list_commands()
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+## extera.compat
+
+### `extera.compat.OK`
+
+```python
+OK = 'ok'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.MISSING`
+
+```python
+MISSING = 'missing'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.SIGNATURE_CHANGED`
+
+```python
+SIGNATURE_CHANGED = 'signature_changed'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.RENUMBERED`
+
+```python
+RENUMBERED = 'renumbered'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.UNSUPPORTED`
+
+```python
+UNSUPPORTED = 'unsupported'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.UNKNOWN`
+
+```python
+UNKNOWN = 'unknown'
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.IncompatibleClientError`
+
+```python
+class IncompatibleClientError
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.IncompatibleClientError.__init__`
+
+```python
+__init__(self, report)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.Requirement`
+
+```python
+class Requirement
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@dataclass(frozen=True)`.
+
+Поля:
+
+```python
+kind: str
+name: str
+signature: str = None
+symbol: str = None
+member: str = None
+type: str = None
+optional: bool = False
+```
+
+### `extera.compat.Requirement.label`
+
+```python
+label(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.compat.method`
+
+```python
+method(name, signature=None, *, symbol=None, optional=False)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.field`
+
+```python
+field(cls, name, type=None, *, optional=False)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.cls`
+
+```python
+cls(name, *, optional=False)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.Item`
+
+```python
+class Item
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@dataclass(frozen=True)`.
+
+Поля:
+
+```python
+requirement: Requirement
+status: str
+detail: str = ''
+found: tuple = ()
+resolved: str = None
+```
+
+### `extera.compat.Item.ok`
+
+```python
+ok(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.compat.Report`
+
+```python
+class Report
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@dataclass(frozen=True)`.
+
+Поля:
+
+```python
+items: tuple
+index: str = ''
+```
+
+### `extera.compat.Report.ok`
+
+```python
+ok(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.compat.Report.failed`
+
+```python
+failed(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.compat.Report.resolve`
+
+```python
+resolve(self, requirement)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.Report.text`
+
+```python
+text(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.check`
+
+```python
+check(*requirements)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.require`
+
+```python
+require(*requirements)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.compat.fingerprint`
+
+```python
+fingerprint(*names)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ## extera.compose
 
 ### `extera.compose.Context`
@@ -3850,6 +4079,22 @@ PREFIX = 'native:'
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
 
+### `extera.native.NativeFault`
+
+```python
+class NativeFault
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.faults`
+
+```python
+faults()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ### `extera.native.NativeMethod`
 
 ```python
@@ -3913,6 +4158,50 @@ alive(self)
 
 Декораторы: `@property`.
 
+### `extera.native.Opaque.kept`
+
+```python
+kept(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.native.Opaque.owned`
+
+```python
+owned(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+Декораторы: `@property`.
+
+### `extera.native.Opaque.keep`
+
+```python
+keep(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.Opaque.delete`
+
+```python
+delete(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.Opaque.release`
+
+```python
+release(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
 ### `extera.native.Opaque.fields`
 
 ```python
@@ -3949,6 +4238,30 @@ cast(self, class_name)
 
 ```python
 call(self, method, *args)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.scope`
+
+```python
+class scope
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.scope.__init__`
+
+```python
+__init__(self)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.native.stats`
+
+```python
+stats()
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
@@ -4007,7 +4320,7 @@ constructors(cls)
 ### `extera.native.new`
 
 ```python
-new(cls, *args, signature=None)
+new(cls, *args, signature=None, auto_delete=True)
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
@@ -5036,6 +5349,64 @@ write(self, value, *, expected_revision=None)
 
 ```python
 update(self, transform, *, default=None)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+## extera.stubs
+
+### `extera.stubs.identifier`
+
+```python
+identifier(cls)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.parse_signature`
+
+```python
+parse_signature(signature)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.python_type`
+
+```python
+python_type(cpp, known=())
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.class_stub`
+
+```python
+class_stub(cls, known=())
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.generate`
+
+```python
+generate(classes)
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.default_directory`
+
+```python
+default_directory()
+```
+
+**Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.
+
+### `extera.stubs.write`
+
+```python
+write(classes, path=None)
 ```
 
 **Работает.** Реализовано в Desktop SDK; описание поведения — в тематической документации.

@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: exteraGram Desktop
-  text: Plugin API 1.14
+  text: Plugin API 1.15
   tagline: Python SDK для плагинов exteraGram Desktop. Python 3.11, Windows x64.
   image:
     src: /logo.svg
@@ -12,7 +12,7 @@ hero:
       text: Первый плагин
       link: ./getting-started
     - theme: alt
-      text: Что нового в 1.14
+      text: Что нового в 1.15
       link: ./whats-new
     - theme: alt
       text: Справочник API
@@ -45,6 +45,18 @@ features:
   - title: "exteraHook C++"
     details: "Перехват функций клиента из Python"
     link: ./hook-engine
+  - title: "Владение памятью"
+    details: "Время жизни объектов клиента, keep, scope, native.new"
+    link: ./memory-ownership
+  - title: "Сбои и совместимость"
+    details: "Изоляция нативных сбоев и проверка версий клиента"
+    link: ./native-safety
+  - title: "Автодополнение в IDE"
+    details: "Стабы SDK и классов клиента"
+    link: ./native-stubs
+  - title: "Рецепты exteraHook C++"
+    details: "Готовые схемы работы с объектами клиента"
+    link: ./native-cookbook
   - title: "extera.widgets"
     details: "Нативные компоненты в меню, настройках и профиле"
     link: ./native-ui
