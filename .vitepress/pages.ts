@@ -20,7 +20,7 @@ export const RELEASED = '1.14'
 
 // Versions that are not released yet: reachable only by a direct link (/<version>/),
 // hidden from the main navigation, the search and search engines.
-export const PREVIEWS: string[] = []
+export const PREVIEWS: string[] = ['1.15']
 
 export const GROUPS: Group[] = [
   {
@@ -45,6 +45,10 @@ export const GROUPS: Group[] = [
     title: 'Платформа',
     pages: [
       { slug: 'hook-engine', title: 'exteraHook C++', summary: 'Перехват функций клиента из Python' },
+      { slug: 'memory-ownership', title: 'Владение памятью', summary: 'Время жизни объектов клиента, keep, scope, native.new', since: '1.15' },
+      { slug: 'native-safety', title: 'Сбои и совместимость', summary: 'Изоляция нативных сбоев и проверка версий клиента', since: '1.15' },
+      { slug: 'native-stubs', title: 'Автодополнение в IDE', summary: 'Стабы SDK и классов клиента', since: '1.15' },
+      { slug: 'native-cookbook', title: 'Рецепты exteraHook C++', summary: 'Готовые схемы работы с объектами клиента', since: '1.15' },
       { slug: 'native-ui', title: 'extera.widgets', summary: 'Нативные компоненты в меню, настройках и профиле', since: '1.13' },
       { slug: 'graphics', title: 'extera.graphics', summary: 'Холст, окна, оверлеи и события', since: '1.13' },
       { slug: 'pages', title: 'extera.pages', summary: 'Свои страницы и страницы сообщений в главном окне', since: '1.14' },
