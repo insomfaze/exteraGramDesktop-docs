@@ -184,7 +184,7 @@ extera.hooks.hook("ui.menu.actions").after(rename)
 
 `BasePlugin.hook_method` принимает цель Desktop или её имя и `MethodHook`, а также явные `before=` и
 `after=`. Подклассы `MethodHook` в стиле Android (`before_hooked_method`, `after_hooked_method` с
-`MethodHookParam`) и `MethodReplacement.replace_hooked_method` поддерживаются с SDK 1.11.
+`MethodHookParam`) и `MethodReplacement.replace_hooked_method` поддерживаются.
 `unhook_method(handle)` снимает хук.
 
 ## Функции клиента в машинном коде
@@ -491,6 +491,8 @@ hooks.hook(fill).after(add_item)
 перегрузок, выбирайте нужную по имени (`"Cls::method/1"`) или через `native.find_method(name, signature)`,
 а не по индексу в `native.methods()`.
 
+Для пунктов меню есть API проще: [extera.menus](./menus.md).
+
 ## Чего нет
 
 Колбэки через указатели на функции (`void (*)(int)`) и указатели на методы не поддерживаются, только
@@ -501,4 +503,4 @@ hooks.hook(fill).after(add_item)
 полей и отдельных инструкций, деоптимизации JIT и DEX-рантайма. `hook_utils` с Java reflection,
 `hook_all_methods` и `hook_all_constructors` недоступны (конструкторы перехватываются по одному,
 через индекс); Java `XC_MethodHook` и Java-фильтры не
-поддерживаются. Режима призрака и сохранения удалённых сообщений нет.
+поддерживаются.

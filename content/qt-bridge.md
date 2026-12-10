@@ -90,6 +90,8 @@ qt.on_widget("HistoryView::TopBarWidget", decorate)
 QPainter после возврата из колбэка; сам QPainter в Python не передаётся.
 `qt.text_width(text, size, bold)` измеряет текст для раскладки. `obj.update()` перерисовывает виджет.
 
+Полноценный холст с путями, градиентами, картинками и анимацией — [extera.graphics](./graphics.md).
+
 ## Виджеты и раскладки
 
 - `qt.create("QWidget"|"QLabel"|"QPushButton"|"QLineEdit"|"QCheckBox"|"QFrame", parent=None, **props)`.

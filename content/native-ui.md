@@ -6,7 +6,7 @@
 клиенте, с теми же стилями. Поэтому компоненты сами подстраиваются под светлую, тёмную и любую
 пользовательскую тему.
 
-Требуется SDK 1.13: `extera.get_capabilities()["native_ui_components"]`.
+Проверка наличия: `extera.get_capabilities()["native_ui_components"]`.
 
 ## Быстрый пример: переключатель под Night Mode
 

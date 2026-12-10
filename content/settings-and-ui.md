@@ -42,8 +42,6 @@ class Example(BasePlugin):
 
 ### Открыть страницу из кода
 
-> Появится в следующей версии SDK (после 1.13). Проверка: `get_capabilities().get("plugin_settings_page")`.
-
 Чтобы открыть эту же страницу из своего пункта меню или команды, не рисуйте отдельное окно с настройками:
 
 ```python
@@ -126,5 +124,5 @@ from ui.alert import AlertDialogBuilder
 - Колбэки вызываются в UI-потоке. `dismiss()` закрывает окно асинхронно.
 
 Для своих окон с переключателями, полями и кнопками есть панели `extera.ui.Panel`
-([Namespace extera](./extensibility.md#нативные-диалоговые-панели)), а для встраивания элементов в экраны
+([Namespace extera](./extensibility.md#окна-панели)), а для встраивания элементов в экраны
 клиента — [extera.widgets](./native-ui.md).

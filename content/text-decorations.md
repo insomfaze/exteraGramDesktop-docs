@@ -16,7 +16,7 @@ def colors(message):
 extera.text.decorate("my_plugin.colors", colors)
 ```
 
-С версии 1.0.10 предпросмотр HEX встроен в клиент (Settings → exteraGram → Chats → HEX Color Preview).
+Предпросмотр HEX уже встроен в клиент (Settings → exteraGram → Chats → HEX Color Preview).
 Если плагин рисует образец на том же месте, второй не добавляется.
 
 ## API

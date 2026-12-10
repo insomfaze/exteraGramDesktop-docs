@@ -18,7 +18,7 @@ python tools/generate_sdk_stubs.py --out sdk-stubs
 - Приватные имена (с `_`) в стабы не попадают, кроме специальных методов классов.
 - Каждый стаб проверяется на корректность синтаксиса.
 
-Готовые стабы текущей версии лежат в репозитории клиента, в папке `sdk-stubs/`. Подключите папку в IDE:
+Готовые стабы текущей версии лежат в папке `sdk-stubs/`. Подключите папку в IDE:
 
 - **VS Code / Pylance**: `settings.json` → `"python.analysis.extraPaths": ["путь/к/sdk-stubs"]`.
 - **PyCharm**: правый клик по папке → *Mark Directory as* → *Sources Root* (или добавьте её в

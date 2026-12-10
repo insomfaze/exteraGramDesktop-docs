@@ -26,6 +26,7 @@ function write(path: string, text: string) {
 }
 
 export function writeLlmsFiles(srcDir: string, outDir: string, site: string) {
+  writeEnglish(srcDir, outDir, site)
   for (const version of [RELEASED, ...PREVIEWS]) {
     const prefix = prefixFor(version)
     const source = join(srcDir, prefix)
@@ -36,7 +37,7 @@ export function writeLlmsFiles(srcDir: string, outDir: string, site: string) {
       '',
       '> Python 3.11 SDK for plugins of exteraGram Desktop, a Telegram Desktop based client for Windows x64. ' +
         'Plugins are ZIP archives (.plugin) with metainfo.json and main.py; a plugin class derives from base_plugin.BasePlugin. ' +
-        'The documentation is in Russian; identifiers and code are in English. This is not the Android exteraGram runtime: ' +
+        'The documentation is in Russian; an English translation is at /en/llms.txt. This is not the Android exteraGram runtime: ' +
         'Java, Xposed and Android View are not available.',
       '',
     ]
@@ -67,4 +68,40 @@ export function writeLlmsFiles(srcDir: string, outDir: string, site: string) {
     write(join(target, 'llms.txt'), index.join('\n'))
     write(join(target, 'llms-full.txt'), full.join('\n'))
   }
+}
+
+// The English translation of the released version, under /en/.
+function writeEnglish(srcDir: string, outDir: string, site: string) {
+  const source = join(srcDir, 'en')
+  if (!existsSync(source)) return
+  const target = join(outDir, 'en')
+  const url = (slug: string) => `${site}/en/${slug}.md`
+  const title = `# exteraGram Desktop Plugin API ${RELEASED}`
+  const about = '> Python 3.11 SDK for plugins of exteraGram Desktop, a Telegram Desktop based client for Windows x64. ' +
+    'Plugins are ZIP archives (.plugin) with metainfo.json and main.py; a plugin class derives from base_plugin.BasePlugin. ' +
+    'This is not the Android exteraGram runtime: Java, Xposed and Android View are not available.'
+  const index: string[] = [title, '', about, '']
+  const full: string[] = [title, '', about, '']
+  const pages: string[] = []
+  for (const group of groupsFor(RELEASED)) {
+    index.push(`## ${group.titleEn}`, '')
+    for (const page of group.pages) {
+      index.push(`- [${page.titleEn}](${url(page.slug)}): ${page.summaryEn}`)
+      pages.push(page.slug)
+    }
+    index.push('')
+  }
+  if (existsSync(join(source, 'whats-new.md'))) {
+    index.push('## Optional', '', `- [What's new in ${RELEASED}](${url('whats-new')}): changes since the previous version`, '')
+    pages.unshift('whats-new')
+  }
+  for (const slug of pages) {
+    const path = join(source, `${slug}.md`)
+    if (!existsSync(path)) continue
+    const text = plain(readFileSync(path, 'utf8'))
+    write(join(target, `${slug}.md`), text)
+    full.push(`<!-- ${url(slug)} -->`, '', text.trim(), '')
+  }
+  write(join(target, 'llms.txt'), index.join('\n'))
+  write(join(target, 'llms-full.txt'), full.join('\n'))
 }

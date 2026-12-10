@@ -15,7 +15,7 @@
 - **Ресурсы:** `Image`, `Svg`, `Font`, `Layer` (offscreen-растр) и переиспользуемые `Path` и
   `DrawList`.
 
-Требуется SDK 1.13: `extera.get_capabilities()["graphics"]`. Тяжёлых зависимостей нет: всё
+Проверка наличия: `extera.get_capabilities()["graphics"]`. Тяжёлых зависимостей нет: всё
 построено на Qt (QPainter, QSvgRenderer, QFontDatabase).
 
 ## Быстрый пример

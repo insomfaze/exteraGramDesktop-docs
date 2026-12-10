@@ -68,6 +68,9 @@ function apiReference(text: string): string {
   text = text.replace(/^Генерируется из исходников.*\n/m, '')
   text = text.replace('Общая модель и примеры: [README](README.md).', 'Общая модель и примеры — на [главной странице](README.md).')
   text = text.replace(/ ?\[Исходник\]\([^)]*\)\.?/g, '')
+  // "Works" is the default: only definitions with differences keep a status line.
+  text = text.replace(/\n\*\*Работает\.\*\* [^\n]*\n/g, '\n')
+  text = text.replace('# Полный справочник Desktop SDK', '# Справочник API')
   const parts = text.split(/^(?=#{2,3} )/m)
   const kept = parts.filter((part) => !(part.startsWith('### ') && part.includes('**Недоступно.**')))
   return kept

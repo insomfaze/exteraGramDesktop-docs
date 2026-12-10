@@ -4,18 +4,16 @@ import { writeLlmsFiles } from './llms.ts'
 
 const SITE = 'https://insomfaze.github.io/exteraGramDesktop-docs'
 
-function sidebarFor(version: string): DefaultTheme.SidebarItem[] {
-  const prefix = prefixFor(version)
+function sidebarFor(version: string, en = false): DefaultTheme.SidebarItem[] {
+  const prefix = (en ? '/en' : '') + prefixFor(version)
   const items: DefaultTheme.SidebarItem[] = []
-  {
-    // Styled as a button by the theme (see style.css, .ex-updates).
-    items.push({ text: `Обновления ${version}`, link: `${prefix}whats-new` })
-  }
-  items.push({ text: 'Главная', link: prefix })
+  // Styled as a button by the theme (see style.css, .ex-updates).
+  items.push({ text: en ? `What's new in ${version}` : `Обновления ${version}`, link: `${prefix}whats-new` })
+  items.push({ text: en ? 'Home' : 'Главная', link: prefix })
   for (const group of groupsFor(version)) {
     items.push({
-      text: group.title,
-      items: group.pages.map((page) => ({ text: page.title, link: `${prefix}${page.slug}` })),
+      text: en ? group.titleEn : group.title,
+      items: group.pages.map((page) => ({ text: en ? page.titleEn : page.title, link: `${prefix}${page.slug}` })),
     })
   }
   if (version !== RELEASED) {
@@ -36,6 +34,7 @@ function slugify(text: string): string {
 
 const sidebar: DefaultTheme.Sidebar = {}
 for (const version of PREVIEWS) sidebar[prefixFor(version)] = sidebarFor(version)
+sidebar['/en/'] = sidebarFor(RELEASED, true)
 sidebar['/'] = sidebarFor(RELEASED)
 
 // One search index for all versions; results are limited to the version of the open page.
@@ -94,6 +93,18 @@ export default defineConfig({
       provider: 'local',
       options: {
         miniSearch: { searchOptions: { filter: searchFilter } },
+        locales: {
+          en: {
+            translations: {
+              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
+              modal: {
+                noResultsText: 'No results',
+                resetButtonTitle: 'Clear',
+                footer: { selectText: 'select', navigateText: 'navigate', closeText: 'close' },
+              },
+            },
+          },
+        },
         translations: {
           button: { buttonText: 'Поиск', buttonAriaLabel: 'Поиск' },
           modal: {
@@ -108,8 +119,29 @@ export default defineConfig({
     darkModeSwitchLabel: 'Тема',
     sidebarMenuLabel: 'Меню',
     returnToTopLabel: 'Наверх',
+    langMenuLabel: 'Язык',
     footer: {
       message: `exteraGram Desktop Plugin API ${RELEASED}. Не является документацией Telegram или exteraGram Android.`,
+    },
+  },
+  locales: {
+    root: { label: 'Русский', lang: 'ru-RU' },
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      link: '/en/',
+      description: 'Python SDK for exteraGram Desktop plugins',
+      themeConfig: {
+        outline: { level: [2, 3], label: 'On this page' },
+        docFooter: { prev: 'Previous', next: 'Next' },
+        darkModeSwitchLabel: 'Theme',
+        sidebarMenuLabel: 'Menu',
+        returnToTopLabel: 'Back to top',
+        langMenuLabel: 'Language',
+        footer: {
+          message: `exteraGram Desktop Plugin API ${RELEASED}. Not documentation of Telegram or exteraGram for Android.`,
+        },
+      },
     },
   },
   async buildEnd(config) {

@@ -82,9 +82,10 @@ widgets.inject(page.footer_container, widgets.Canvas("chart", 120, render=draw))
 `pages.messages()` возвращает `MessagePage` с методами панели: `patch` для компонентов шапки и подвала,
 `bind`, `own`, `close` (уводит со страницы). `page.header_container` и `page.footer_container` —
 контейнеры `extera.widgets`: в них можно вставить любые компоненты и холсты `extera.graphics`.
-- Страница хранит копию данных и ничего никуда не отправляет.
 
-Пример: плагин `test_plugin/message_history_demo` сохраняет старые версии отредактированных
-сообщений в SQLite и открывает их такой страницей из меню сообщения.
+Страница хранит копию данных и ничего никуда не отправляет.
+
+Пример использования: плагин истории правок хранит старые версии отредактированных сообщений в SQLite
+и открывает их такой страницей из пункта меню сообщения (см. [extera.menus](./menus.md)).
 
 Страница сообщений перенесена из AyuGram Desktop (`ayu/ui/message_history`, © @Radolyn, GPLv3).
